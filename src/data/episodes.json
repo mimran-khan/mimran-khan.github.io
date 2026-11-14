@@ -848,7 +848,19 @@
     "day": "Wed",
     "date": "Dec 16",
     "readTime": "5 min",
-    "published": false,
+    "published": true,
     "image": "/series/ep71-evolver-agent-experience.png"
+  },
+  {
+    "number": 72,
+    "slug": "agentabstain",
+    "title": "AgentAbstain: Do Agents Know When Not to Act?",
+    "hook": "NeurIPS 2026 oral. Best frontier agent: 59.5% paired accuracy. Scaling task success does not teach stopping.",
+    "category": "research-paper",
+    "day": "Sat",
+    "date": "Dec 19",
+    "readTime": "5 min",
+    "published": false,
+    "image": "/series/ep72-agentabstain.png"
   }
 ]
