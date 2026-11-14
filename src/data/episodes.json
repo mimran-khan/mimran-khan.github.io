@@ -800,7 +800,19 @@
     "day": "Mon",
     "date": "Dec 7",
     "readTime": "5 min",
-    "published": false,
+    "published": true,
     "image": "/series/ep67-chatgpt-wallet.png"
+  },
+  {
+    "number": 68,
+    "slug": "continual-harness-forgetting",
+    "title": "Continual Harness Evolution Forgets Hard",
+    "hook": "Meta-Harness hits 94% on SWE-Bench - then FeatureBench evolution drops it to 32%. Verification conflicts can wipe a prior task type to 0%.",
+    "category": "research-paper",
+    "day": "Wed",
+    "date": "Dec 9",
+    "readTime": "5 min",
+    "published": false,
+    "image": "/series/ep68-continual-harness-forgetting.png"
   }
 ]

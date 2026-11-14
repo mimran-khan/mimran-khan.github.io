@@ -1,0 +1,413 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import ShareButtons from '../../../components/ShareButtons.astro';
+import NextEpisodeTeaser from '../../../components/NextEpisodeTeaser.astro';
+---
+
+<BaseLayout
+  title="ChatGPT Wallet: Agents Pay Without the Real Card | Demystifying AI in 5 Minutes"
+  description="Nov 13, 2026: OpenAI ChatGPT Wallet for US Pro dots - Face ID every purchase, network payment token, agent never sees the real PAN. Merchants still control decline risk."
+  image="/og-series-ep67-chatgpt-wallet.png"
+  keywords="ChatGPT Wallet, OpenAI, dots, agentic payments, Face ID, payment token, Visa, Mastercard, American Express, agent commerce"
+  publishedDate="2026-12-07"
+  articleSection="Demystifying AI"
+  articleTags={["ChatGPT Wallet", "OpenAI", "Dots", "Agentic Payments", "Hot Topic", "Commerce"]}
+>
+
+  <style>
+    .stat-card { transition: all 0.3s ease; }
+    .stat-card:hover { transform: scale(1.02); box-shadow: 0 0 20px rgba(34, 197, 94, 0.1); }
+    .viz-card { transition: all 0.3s ease; }
+    .viz-card:hover { transform: translateY(-2px); box-shadow: 0 0 16px rgba(34, 197, 94, 0.1); }
+    .bar-fill { transition: width 0.6s ease; }
+    .try-card { transition: all 0.3s ease; }
+    .try-card:hover { transform: translateY(-2px); box-shadow: 0 0 16px rgba(34, 197, 94, 0.12); }
+  </style>
+
+  <section class="relative overflow-hidden border-b border-border">
+    <div class="absolute inset-0 bg-gradient-to-b from-green/[0.04] via-background to-background"></div>
+    <div class="absolute inset-0 bg-[radial-gradient(ellipse_at_top,rgba(34,197,94,0.06)_0%,transparent_60%)]"></div>
+
+    <div class="relative container-main max-w-4xl pt-20 pb-10">
+      <a href="/series/demystifying-ai" class="inline-flex items-center gap-2 text-xs text-secondary hover:text-green transition-colors mb-8 font-mono">
+        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"/></svg>
+        cd ~/series/demystifying-ai
+      </a>
+
+      <div class="rounded-xl overflow-hidden border border-border mb-8">
+        <img src="/series/ep67-chatgpt-wallet.png" alt="ChatGPT Wallet: Agents Pay Without the Real Card" class="w-full h-auto block" />
+      </div>
+
+      <div class="flex flex-wrap items-center gap-2 md:gap-3 mb-4">
+        <span class="flex items-center gap-1.5 text-[10px] text-green font-mono bg-green/5 border border-green/20 px-2 py-1 rounded-full">
+          <span class="w-1.5 h-1.5 rounded-full bg-green animate-pulse"></span>
+          EP 67
+        </span>
+        <span class="inline-flex items-center gap-1 px-2 py-1 text-[10px] font-mono bg-green/10 border border-green/20 text-green rounded-full">
+          <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
+          HOT TOPIC
+        </span>
+        <a href="https://openai.com/index/introducing-chatgpt-wallet/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 px-2 py-1 text-[10px] font-mono bg-green/10 border border-green/20 text-green rounded-full hover:bg-green/20 transition-colors">
+          OpenAI blog
+          <svg class="w-2.5 h-2.5 opacity-60" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
+        </a>
+        <a href="https://help.openai.com/en/articles/20001654-making-purchases-with-chatgpt-wallet" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 px-2 py-1 text-[10px] font-mono bg-green/20 border border-green/40 text-green rounded-full hover:bg-green/30 transition-colors">
+          Help: how to buy
+          <svg class="w-2.5 h-2.5 opacity-60" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
+        </a>
+        <span class="text-[10px] text-secondary font-mono">Dec 7, 2026</span>
+        <span class="text-[10px] text-secondary font-mono">5 min</span>
+      </div>
+
+      <h1 class="text-2xl md:text-3xl font-bold text-foreground leading-tight mb-3">
+        ChatGPT Wallet: Agents Pay Without the Real Card
+      </h1>
+      <p class="text-sm md:text-base text-secondary max-w-2xl mb-2">
+        OpenAI's <strong class="text-foreground/90">Nov 13</strong> launch: dots check out after Face ID, networks mint a payment token, and the agent never sees the real PAN. Agentic commerce just got a rails story.
+      </p>
+
+      <ShareButtons title="ChatGPT Wallet: Agents Pay Without the Real Card" url="/series/demystifying-ai/chatgpt-wallet" />
+    </div>
+  </section>
+
+  <article class="container-main max-w-4xl py-8 md:py-10 overflow-hidden">
+
+    <!-- TL;DR -->
+    <div class="rounded-xl border border-green/20 bg-green/[0.03] p-4 md:p-6 mb-8 md:mb-10 max-w-3xl">
+      <span class="text-xs font-mono text-green font-bold">// TL;DR</span>
+      <p class="text-sm text-foreground/90 leading-relaxed mt-3 mb-2">
+        On <strong>Nov 13, 2026</strong>, OpenAI launched <strong>ChatGPT Wallet</strong> inside <strong>dots</strong> for <strong>US ChatGPT Pro</strong> users (18+, eligible US-issued Amex / Chase / Mastercard / Visa).
+      </p>
+      <p class="text-sm text-foreground/90 leading-relaxed mb-2">
+        Flow: review cart → <strong>Face ID / Touch ID</strong> → network issues a <strong>payment token</strong> (PAN + CVV + expiry substitute). OpenAI says the <strong>agent and merchant do not get the real card details</strong>. Rewards and eligible dispute protections stay with the card.
+      </p>
+      <p class="text-sm text-foreground/90 leading-relaxed mb-0">
+        Not in Chat / Work / Codex threads. Merchants can still block agents or decline tokens. OpenAI's "first wallet" claim is marketing - quote as OpenAI's framing.
+      </p>
+    </div>
+
+    <!-- Stats -->
+    <div class="grid grid-cols-2 md:grid-cols-4 gap-3 md:gap-4 mb-8 md:mb-10 max-w-3xl">
+      <div class="rounded-xl border border-green/20 bg-green/[0.03] p-4 text-center stat-card">
+        <div class="text-xl md:text-2xl font-bold text-green mb-1">Nov 13</div>
+        <div class="text-[10px] text-secondary font-mono">2026 launch</div>
+      </div>
+      <div class="rounded-xl border border-green/20 bg-green/[0.03] p-4 text-center stat-card">
+        <div class="text-xl md:text-2xl font-bold text-green mb-1">Pro US</div>
+        <div class="text-[10px] text-secondary font-mono">dots only</div>
+      </div>
+      <div class="rounded-xl border border-green/20 bg-green/[0.03] p-4 text-center stat-card">
+        <div class="text-xl md:text-2xl font-bold text-green mb-1">Biometric</div>
+        <div class="text-[10px] text-secondary font-mono">every purchase</div>
+      </div>
+      <div class="rounded-xl border border-green/20 bg-green/[0.03] p-4 text-center stat-card">
+        <div class="text-xl md:text-2xl font-bold text-green mb-1">Token</div>
+        <div class="text-[10px] text-secondary font-mono">not real PAN</div>
+      </div>
+    </div>
+
+    <!-- Why it matters -->
+    <div class="max-w-3xl mb-10 md:mb-12">
+      <h2 class="text-lg font-bold text-foreground mb-3 flex items-center gap-2">
+        <span class="text-green font-mono text-sm">#</span> Why Engineers Should Care
+      </h2>
+      <p class="text-sm text-secondary leading-relaxed mb-5">
+        Agents that can browse still die at checkout. Wallet is OpenAI's answer: keep PCI-sensitive data out of the agent loop, keep the human in the approve loop, reuse existing card rails.
+      </p>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-3 mb-4">
+        <div class="rounded-xl border border-green/30 bg-green/[0.04] p-4 viz-card">
+          <div class="text-[10px] font-mono text-green font-bold mb-2">AGENT</div>
+          <p class="text-[11px] text-foreground/70 mb-0">Shops and fills checkout with a <strong>network payment token</strong> - not the user's real card number.</p>
+        </div>
+        <div class="rounded-xl border border-green/30 bg-green/[0.04] p-4 viz-card">
+          <div class="text-[10px] font-mono text-green font-bold mb-2">HUMAN</div>
+          <p class="text-[11px] text-foreground/70 mb-0">Reviews merchant, items, total, card - then biometrics. Clear auth record per buy.</p>
+        </div>
+        <div class="rounded-xl border border-green/30 bg-green/[0.04] p-4 viz-card">
+          <div class="text-[10px] font-mono text-green font-bold mb-2">MERCHANT</div>
+          <p class="text-[11px] text-foreground/70 mb-0">Stays merchant of record. Pricing, fulfillment, returns, support unchanged.</p>
+        </div>
+      </div>
+
+      <div class="rounded-xl border border-yellow-500/25 bg-yellow-500/[0.04] p-4">
+        <div class="text-[10px] font-mono text-yellow-400 font-bold mb-2">NOT AUTOPILOT YET</div>
+        <p class="text-[11px] text-foreground/70 mb-0">Today: approve every purchase. OpenAI's stated future: spend limits / categories / time windows with pre-approval. Do not write as if delegated spend is live.</p>
+      </div>
+    </div>
+
+    <!-- Architecture flow -->
+    <div class="max-w-3xl mb-10 md:mb-12">
+      <h2 class="text-lg font-bold text-foreground mb-3 flex items-center gap-2">
+        <span class="text-green font-mono text-sm">#</span> Architecture: One Purchase
+      </h2>
+      <p class="text-sm text-secondary leading-relaxed mb-5">
+        Help Center + OpenAI blog describe the same pipeline. "Ready to check out" ≠ merchant confirmation.
+      </p>
+
+      <div class="rounded-xl border border-green/20 bg-[#161b22] p-4 md:p-6 mb-5">
+        <div class="text-[10px] font-mono text-green font-bold mb-4">CHECKOUT PIPELINE</div>
+        <div class="hidden md:grid grid-cols-5 gap-2 items-stretch">
+          <div class="rounded-lg border border-border bg-elevated p-3 text-center">
+            <div class="text-[10px] font-mono text-secondary mb-1">01</div>
+            <div class="text-xs font-bold text-foreground">Dot shops</div>
+            <p class="text-[9px] text-secondary mt-1 mb-0">Find / cart / hotel</p>
+          </div>
+          <div class="rounded-lg border border-border bg-elevated p-3 text-center">
+            <div class="text-[10px] font-mono text-secondary mb-1">02</div>
+            <div class="text-xs font-bold text-foreground">Review sheet</div>
+            <p class="text-[9px] text-secondary mt-1 mb-0">Items · total · card</p>
+          </div>
+          <div class="rounded-lg border border-green/40 bg-green/10 p-3 text-center">
+            <div class="text-[10px] font-mono text-green mb-1">03</div>
+            <div class="text-xs font-bold text-foreground">Face ID</div>
+            <p class="text-[9px] text-secondary mt-1 mb-0">or Touch ID</p>
+          </div>
+          <div class="rounded-lg border border-green/40 bg-green/10 p-3 text-center">
+            <div class="text-[10px] font-mono text-green mb-1">04</div>
+            <div class="text-xs font-bold text-foreground">Network token</div>
+            <p class="text-[9px] text-secondary mt-1 mb-0">PAN+CVV+exp sub</p>
+          </div>
+          <div class="rounded-lg border border-border bg-elevated p-3 text-center">
+            <div class="text-[10px] font-mono text-secondary mb-1">05</div>
+            <div class="text-xs font-bold text-foreground">Merchant pay</div>
+            <p class="text-[9px] text-secondary mt-1 mb-0">Existing checkout</p>
+          </div>
+        </div>
+        <div class="md:hidden space-y-2">
+          <div class="rounded-lg border border-border bg-elevated p-3 flex gap-3"><span class="text-[10px] font-mono text-green font-bold">01</span><div><div class="text-xs font-bold text-foreground">Dot shops</div><p class="text-[10px] text-secondary mb-0">Cart / book</p></div></div>
+          <div class="rounded-lg border border-border bg-elevated p-3 flex gap-3"><span class="text-[10px] font-mono text-green font-bold">02</span><div><div class="text-xs font-bold text-foreground">Review sheet</div><p class="text-[10px] text-secondary mb-0">Merchant · total · card</p></div></div>
+          <div class="rounded-lg border border-green/40 bg-green/10 p-3 flex gap-3"><span class="text-[10px] font-mono text-green font-bold">03</span><div><div class="text-xs font-bold text-foreground">Biometric approve</div><p class="text-[10px] text-secondary mb-0">Face ID / Touch ID</p></div></div>
+          <div class="rounded-lg border border-green/40 bg-green/10 p-3 flex gap-3"><span class="text-[10px] font-mono text-green font-bold">04</span><div><div class="text-xs font-bold text-foreground">Network token</div><p class="text-[10px] text-secondary mb-0">Not real card details</p></div></div>
+          <div class="rounded-lg border border-border bg-elevated p-3 flex gap-3"><span class="text-[10px] font-mono text-green font-bold">05</span><div><div class="text-xs font-bold text-foreground">Merchant checkout</div><p class="text-[10px] text-secondary mb-0">Confirm with merchant</p></div></div>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-3 mb-4">
+        <div class="rounded-xl border border-green/25 bg-green/[0.03] p-4 viz-card">
+          <div class="text-[10px] font-mono text-green font-bold mb-2">WHAT THE AGENT SEES</div>
+          <p class="text-[11px] text-foreground/70 mb-0">A <strong>virtual / tokenized</strong> credential for that checkout. Help Center: number at checkout may differ from the physical card. Real PAN stays out.</p>
+        </div>
+        <div class="rounded-xl border border-border bg-elevated p-4 viz-card">
+          <div class="text-[10px] font-mono text-secondary font-bold mb-2">WHAT MERCHANTS MUST NOT DO</div>
+          <p class="text-[11px] text-foreground/70 mb-0">OpenAI commerce docs: do <strong>not</strong> reuse or save that credential for a <strong>separate</strong> purchase. Consent is for the approved transaction.</p>
+        </div>
+      </div>
+
+      <div class="rounded-xl border border-yellow-500/25 bg-yellow-500/[0.04] p-4">
+        <div class="text-[10px] font-mono text-yellow-400 font-bold mb-2">RECURRING GOTCHA</div>
+        <p class="text-[11px] text-foreground/70 mb-0">If the review sheet includes recurring / continuous-payment terms and the user approves, the merchant may store the credential and charge again under those terms. Read the sheet. Cancel with the merchant.</p>
+      </div>
+    </div>
+
+    <!-- Who / where -->
+    <div class="max-w-3xl mb-10 md:mb-12">
+      <h2 class="text-lg font-bold text-foreground mb-3 flex items-center gap-2">
+        <span class="text-green font-mono text-sm">#</span> Availability Matrix
+      </h2>
+      <p class="text-sm text-secondary leading-relaxed mb-5">
+        Narrow on purpose. OpenAI is learning with Pro before expanding.
+      </p>
+
+      <div class="rounded-xl border border-border overflow-hidden mb-4 hidden md:block">
+        <table class="w-full text-sm">
+          <thead>
+            <tr class="bg-elevated text-left">
+              <th class="px-4 py-3 text-[10px] font-mono text-secondary">Gate</th>
+              <th class="px-4 py-3 text-[10px] font-mono text-secondary">Requirement</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-border">
+            <tr>
+              <td class="px-4 py-3 text-xs font-bold text-foreground">Product</td>
+              <td class="px-4 py-3 text-secondary text-xs">dots only - not Chat, Work, or standalone Codex</td>
+            </tr>
+            <tr>
+              <td class="px-4 py-3 text-xs font-bold text-foreground">Plan / geo</td>
+              <td class="px-4 py-3 text-secondary text-xs">ChatGPT Pro · US · age 18+ · US billing address</td>
+            </tr>
+            <tr>
+              <td class="px-4 py-3 text-xs font-bold text-foreground">Cards</td>
+              <td class="px-4 py-3 text-secondary text-xs">Eligible US-issued Amex, Chase, Mastercard, Visa</td>
+            </tr>
+            <tr>
+              <td class="px-4 py-3 text-xs font-bold text-foreground">Chase quirk</td>
+              <td class="px-4 py-3 text-secondary text-xs">Primary cardholder only - not authorized user</td>
+            </tr>
+            <tr>
+              <td class="px-4 py-3 text-xs font-bold text-foreground">Approve UX</td>
+              <td class="px-4 py-3 text-secondary text-xs">Biometrics on supported device; QR / link handoff if needed</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="md:hidden space-y-2 mb-4">
+        <div class="rounded-lg border border-green/25 bg-green/[0.03] p-3"><div class="text-[10px] font-mono text-green mb-1">IN</div><p class="text-[11px] text-secondary mb-0">US Pro · dots · eligible US cards · biometrics</p></div>
+        <div class="rounded-lg border border-border p-3"><div class="text-[10px] font-mono text-secondary mb-1">OUT</div><p class="text-[11px] text-secondary mb-0">Chat / Work / Codex · non-US · authorized Chase users</p></div>
+      </div>
+
+      <p class="text-[11px] text-secondary mb-0">Partners named by OpenAI: Amex, Mastercard, Visa. Fraud / PSP stack cited: Forter, Riskified, Sardine, Signifyd · Adyen, Checkout.com, Stripe.</p>
+    </div>
+
+    <!-- Merchant reality -->
+    <div class="max-w-3xl mb-10 md:mb-12">
+      <h2 class="text-lg font-bold text-foreground mb-3 flex items-center gap-2">
+        <span class="text-green font-mono text-sm">#</span> Merchant Reality Check
+      </h2>
+      <p class="text-sm text-secondary leading-relaxed mb-5">
+        Token ≠ guaranteed accept. Risk engines still decline agent traffic. Some sites block agents outright (Verge notes Amazon blocked Meta's Muse earlier in 2026).
+      </p>
+
+      <div class="space-y-2 mb-5">
+        <div class="rounded-xl border border-border bg-elevated p-3 flex items-center gap-3 viz-card">
+          <div class="w-8 shrink-0 text-[10px] font-mono text-green font-bold">01</div>
+          <div class="flex-1">
+            <div class="text-xs font-bold text-foreground">Product feed / claim business</div>
+            <p class="text-[10px] text-secondary mb-0">Accurate price + availability in ChatGPT</p>
+          </div>
+        </div>
+        <div class="rounded-xl border border-border bg-elevated p-3 flex items-center gap-3 viz-card">
+          <div class="w-8 shrink-0 text-[10px] font-mono text-green font-bold">02</div>
+          <div class="flex-1">
+            <div class="text-xs font-bold text-foreground">Web Bot Auth on CDN / WAF</div>
+            <p class="text-[10px] text-secondary mb-0">Stop accidental agent blocks on browse</p>
+          </div>
+        </div>
+        <div class="rounded-xl border border-green/40 bg-green/10 p-3 flex items-center gap-3 viz-card">
+          <div class="w-8 shrink-0 text-[10px] font-mono text-green font-bold">03</div>
+          <div class="flex-1">
+            <div class="text-xs font-bold text-foreground">Risk + PSP allowlists</div>
+            <p class="text-[10px] text-secondary mb-0">Recognize Wallet tokens as legitimate agent pays</p>
+          </div>
+        </div>
+        <div class="rounded-xl border border-border bg-elevated p-3 flex items-center gap-3 viz-card">
+          <div class="w-8 shrink-0 text-[10px] font-mono text-green font-bold">04</div>
+          <div class="flex-1">
+            <div class="text-xs font-bold text-foreground">Optional plugin / WebMCP</div>
+            <p class="text-[10px] text-secondary mb-0">Cart, availability, structured actions</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="rounded-xl border border-yellow-500/25 bg-yellow-500/[0.04] p-4">
+        <div class="text-[10px] font-mono text-yellow-400 font-bold mb-2">DO NOT OVERCLAIM</div>
+        <p class="text-[11px] text-foreground/70 mb-0">Not "agents can buy anything anywhere." Not "PAN never touches any system." Networks mint tokens; merchants process them; OpenAI is not the merchant of record on these flows.</p>
+      </div>
+    </div>
+
+    <!-- Try / experiment -->
+    <div class="max-w-3xl mb-10 md:mb-12">
+      <h2 class="text-lg font-bold text-foreground mb-3 flex items-center gap-2">
+        <span class="text-green font-mono text-sm">#</span> Try / Experiment
+      </h2>
+      <p class="text-sm text-secondary leading-relaxed mb-5">
+        Consumer path is gated. Engineer path is docs + merchant playbook.
+      </p>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-3 mb-4">
+        <a href="https://help.openai.com/en/articles/20001654-making-purchases-with-chatgpt-wallet" target="_blank" rel="noopener noreferrer" class="rounded-xl border border-green/40 bg-green/10 p-4 try-card block hover:border-green transition-colors">
+          <div class="text-[10px] font-mono text-green font-bold mb-2">PATH A · PRO + DOTS (US)</div>
+          <div class="text-sm font-bold text-foreground mb-1">Buy with a dot</div>
+          <p class="text-[11px] text-secondary mb-0">Set up a dot → add eligible card → ask it to shop → approve with Face ID. Confirm merchant receipt after "ready to check out."</p>
+        </a>
+        <a href="https://developers.openai.com/commerce/guides/accept-payments" target="_blank" rel="noopener noreferrer" class="rounded-xl border border-border bg-elevated p-4 try-card block hover:border-green/30 transition-colors">
+          <div class="text-[10px] font-mono text-secondary font-bold mb-2">PATH B · MERCHANT / PSP</div>
+          <div class="text-sm font-bold text-foreground mb-1">Accept-payments guide</div>
+          <p class="text-[11px] text-secondary mb-0">Existing checkout works. Do not reuse the token. Optional Web Bot Auth + risk tuning.</p>
+        </a>
+      </div>
+
+      <div class="rounded-xl border border-border bg-elevated p-4">
+        <div class="text-[10px] font-mono text-secondary font-bold mb-2">PATH C · ACP DELEGATED PAYMENT (NOT WALLET BROWSER)</div>
+        <p class="text-[11px] text-foreground/70 mb-0">Separate OpenAI commerce rail for PSPs / PCI L1 vaults: single-use token with max amount + expiry. Stripe Shared Payment Token is the first compatible impl. Wallet browser checkout is Path B.</p>
+      </div>
+    </div>
+
+    <!-- Decision -->
+    <div class="max-w-3xl mb-10 md:mb-12">
+      <h2 class="text-lg font-bold text-foreground mb-3 flex items-center gap-2">
+        <span class="text-green font-mono text-sm">#</span> When It Matters
+      </h2>
+      <p class="text-sm text-secondary leading-relaxed mb-5">
+        Product + payments teams, not every coding agent demo.
+      </p>
+
+      <div class="rounded-xl border border-border overflow-hidden mb-4 hidden md:block">
+        <table class="w-full text-sm">
+          <thead>
+            <tr class="bg-elevated text-left">
+              <th class="px-4 py-3 text-[10px] font-mono text-secondary w-28">Signal</th>
+              <th class="px-4 py-3 text-[10px] font-mono text-secondary">Lean in</th>
+              <th class="px-4 py-3 text-[10px] font-mono text-secondary">Wait / elsewhere</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-border">
+            <tr>
+              <td class="px-4 py-3 text-xs font-bold text-foreground">User</td>
+              <td class="px-4 py-3 text-secondary text-xs">US Pro + dots shopping agents</td>
+              <td class="px-4 py-3 text-secondary text-xs">Chat-only / non-US / Free plan</td>
+            </tr>
+            <tr>
+              <td class="px-4 py-3 text-xs font-bold text-foreground">Merchant</td>
+              <td class="px-4 py-3 text-secondary text-xs">Want agent traffic without new checkout</td>
+              <td class="px-4 py-3 text-secondary text-xs">Hard agent blocks / no risk-partner path</td>
+            </tr>
+            <tr>
+              <td class="px-4 py-3 text-xs font-bold text-foreground">Security</td>
+              <td class="px-4 py-3 text-secondary text-xs">Need human approve + no real PAN to agent</td>
+              <td class="px-4 py-3 text-secondary text-xs">Need unsupervised spend today</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="md:hidden space-y-2">
+        <div class="rounded-lg border border-green/25 bg-green/[0.03] p-3">
+          <div class="text-[10px] font-mono text-green mb-1">LEAN IN</div>
+          <p class="text-[11px] text-secondary mb-0">US Pro dots + merchants willing to allowlist agent pays.</p>
+        </div>
+        <div class="rounded-lg border border-border p-3">
+          <div class="text-[10px] font-mono text-secondary mb-1">WAIT</div>
+          <p class="text-[11px] text-secondary mb-0">Need unsupervised spend or non-US / Chat-only users.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Bottom Line -->
+    <div class="rounded-xl border border-green/20 bg-green/[0.03] p-4 md:p-6 max-w-3xl mb-8 md:mb-10">
+      <span class="text-xs font-mono text-green font-bold">// Bottom Line</span>
+      <p class="text-sm text-foreground/90 leading-relaxed mt-3 mb-0">
+        <strong>ChatGPT Wallet is the payment primitive agents were missing</strong> - Face ID every time, network token instead of the real card, merchant stays merchant of record. Treat OpenAI's "first wallet" line as marketing, watch for risk declines and agent blocks, and do not confuse "ready to check out" with a placed order. Read the recurring terms. The rails are live for a thin US Pro slice - the hard part is still merchant compatibility.
+      </p>
+    </div>
+
+    <div class="max-w-3xl mb-8 md:mb-10 flex flex-col sm:flex-row gap-3">
+      <a href="https://openai.com/index/introducing-chatgpt-wallet/" target="_blank" rel="noopener noreferrer" class="flex-1 inline-flex items-center justify-center gap-2 px-4 py-3 rounded-xl bg-green/15 border border-green/40 text-sm font-mono text-green hover:bg-green/25 transition-colors">
+        OpenAI announcement
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
+      </a>
+      <a href="https://developers.openai.com/commerce/guides/accept-payments" target="_blank" rel="noopener noreferrer" class="flex-1 inline-flex items-center justify-center gap-2 px-4 py-3 rounded-xl border border-border text-sm font-mono text-secondary hover:text-green hover:border-green/30 transition-colors">
+        Accept payments docs
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
+      </a>
+    </div>
+
+    <NextEpisodeTeaser current={67} />
+
+    <div class="max-w-3xl mt-10 flex flex-col sm:flex-row items-center justify-between gap-4 p-5 rounded-xl border border-border bg-elevated">
+      <div>
+        <p class="text-sm font-semibold text-foreground mb-0.5">Enjoyed this?</p>
+        <p class="text-xs text-secondary">New episodes Mon, Wed, Sat.</p>
+      </div>
+      <div class="flex items-center gap-3">
+        <a href="/series/demystifying-ai" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg border border-border text-xs text-secondary hover:text-green hover:border-green/30 transition-colors">All Episodes</a>
+        <a href="https://www.linkedin.com/in/mohdimran-khan/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-green/10 border border-green/20 text-xs text-green hover:bg-green/20 transition-colors">
+          <svg class="w-3.5 h-3.5" fill="currentColor" viewBox="0 0 24 24"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+          Follow
+        </a>
+      </div>
+    </div>
+
+  </article>
+</BaseLayout>
