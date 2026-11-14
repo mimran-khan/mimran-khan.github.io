@@ -1,0 +1,410 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import ShareButtons from '../../../components/ShareButtons.astro';
+import NextEpisodeTeaser from '../../../components/NextEpisodeTeaser.astro';
+---
+
+<BaseLayout
+  title="Continual Harness Evolution Forgets Hard | Demystifying AI in 5 Minutes"
+  description="arXiv 2611.03219: Meta-Harness hits 94% on SWE-Bench - then FeatureBench evolution drops it to 32%. Verification conflicts alone can wipe a prior task type to 0%."
+  image="/og-series-ep68-continual-harness-forgetting.png"
+  keywords="continual harness evolution, catastrophic forgetting, Meta-Harness, AHE, SWE-Bench, FeatureBench, SWT-Bench, arXiv 2611.03219, coding agents"
+  publishedDate="2026-12-09"
+  articleSection="Demystifying AI"
+  articleTags={["Continual Learning", "Agent Harness", "Meta-Harness", "SWE-Bench", "arXiv", "Research"]}
+>
+
+  <style>
+    .stat-card { transition: all 0.3s ease; }
+    .stat-card:hover { transform: scale(1.02); box-shadow: 0 0 20px rgba(139, 92, 246, 0.15); }
+    .viz-card { transition: all 0.3s ease; }
+    .viz-card:hover { transform: translateY(-2px); box-shadow: 0 0 16px rgba(139, 92, 246, 0.12); }
+    .bar-fill { transition: width 0.6s ease; }
+    .try-card { transition: all 0.3s ease; }
+    .try-card:hover { transform: translateY(-2px); box-shadow: 0 0 16px rgba(139, 92, 246, 0.12); }
+  </style>
+
+  <section class="relative overflow-hidden border-b border-border">
+    <div class="absolute inset-0 bg-gradient-to-b from-violet-500/[0.04] via-background to-background"></div>
+    <div class="absolute inset-0 bg-[radial-gradient(ellipse_at_top,rgba(139,92,246,0.06)_0%,transparent_60%)]"></div>
+
+    <div class="relative container-main max-w-4xl pt-20 pb-10">
+      <a href="/series/demystifying-ai" class="inline-flex items-center gap-2 text-xs text-secondary hover:text-violet-400 transition-colors mb-8 font-mono">
+        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"/></svg>
+        cd ~/series/demystifying-ai
+      </a>
+
+      <div class="rounded-xl overflow-hidden border border-border mb-8">
+        <img src="/series/ep68-continual-harness-forgetting.png" alt="Continual Harness Evolution Forgets Hard" class="w-full h-auto block" />
+      </div>
+
+      <div class="flex flex-wrap items-center gap-2 md:gap-3 mb-4">
+        <span class="flex items-center gap-1.5 text-[10px] text-violet-400 font-mono bg-violet-500/5 border border-violet-500/20 px-2 py-1 rounded-full">
+          <span class="w-1.5 h-1.5 rounded-full bg-violet-400 animate-pulse"></span>
+          EP 68
+        </span>
+        <span class="inline-flex items-center gap-1 px-2 py-1 text-[10px] font-mono bg-violet-500/10 border border-violet-500/20 text-violet-400 rounded-full">
+          <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
+          RESEARCH PAPER
+        </span>
+        <a href="https://arxiv.org/abs/2611.03219" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 px-2 py-1 text-[10px] font-mono bg-violet-500/10 border border-violet-500/20 text-violet-400 rounded-full hover:bg-violet-500/20 transition-colors">
+          arXiv 2611.03219
+          <svg class="w-2.5 h-2.5 opacity-60" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
+        </a>
+        <a href="https://github.com/THU-Agent/continual-harness-evolution" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 px-2 py-1 text-[10px] font-mono bg-violet-500/20 border border-violet-500/40 text-violet-300 rounded-full hover:bg-violet-500/30 transition-colors">
+          GitHub code
+          <svg class="w-2.5 h-2.5 opacity-60" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
+        </a>
+        <span class="text-[10px] text-secondary font-mono">Dec 9, 2026</span>
+        <span class="text-[10px] text-secondary font-mono">5 min</span>
+      </div>
+
+      <h1 class="text-2xl md:text-3xl font-bold text-foreground leading-tight mb-3">
+        Continual Harness Evolution Forgets Hard
+      </h1>
+      <p class="text-sm md:text-base text-secondary max-w-2xl mb-2">
+        Meta-Harness climbs to <strong class="text-foreground/90">94%</strong> on SWE-Bench - then five FeatureBench rounds drop it to <strong class="text-foreground/90">32%</strong>. Soft vs <a href="/series/demystifying-ai/agent-harness-grep" class="text-violet-400 hover:underline">EP02</a> / <a href="/series/demystifying-ai/agent-infra-boom" class="text-violet-400 hover:underline">EP53</a>: forgetting under self-evolution, not harness-vs-grep or the infra boom.
+      </p>
+
+      <ShareButtons title="Continual Harness Evolution Forgets Hard" url="/series/demystifying-ai/continual-harness-forgetting" />
+    </div>
+  </section>
+
+  <article class="container-main max-w-4xl py-8 md:py-10 overflow-hidden">
+
+    <!-- TL;DR -->
+    <div class="rounded-xl border border-violet-500/20 bg-violet-500/[0.03] p-4 md:p-6 mb-8 md:mb-10 max-w-3xl">
+      <span class="text-xs font-mono text-violet-400 font-bold">// TL;DR</span>
+      <p class="text-sm text-foreground/90 leading-relaxed mt-3 mb-2">
+        <strong>Shangziqi Zhao, Yitong Zhang, Jia Li</strong> (Tsinghua AI Agent Group; arXiv <strong>2611.03219</strong>, Wed Dec 9, 2026): can coding-agent harnesses keep self-evolving across task types without catastrophic forgetting?
+      </p>
+      <p class="text-sm text-foreground/90 leading-relaxed mb-2">
+        With <strong>DeepSeek-V4-Flash-0731</strong> fixed, <strong>Meta-Harness</strong> reaches <strong>94.0%</strong> on sampled SWE-Bench - then after five more rounds on FeatureBench, SWE falls to <strong>32.0%</strong> (<strong>66%</strong> relative drop). Inject a verification conflict alone → <strong>0.0%</strong> on SWE.
+      </p>
+      <p class="text-sm text-foreground/90 leading-relaxed mb-0">
+        Methods: AHE + Meta-Harness · seeds from Mini-SWE-Agent · datasets: SWE / SWT / Feature (sampled). Code: <code class="text-xs">THU-Agent/continual-harness-evolution</code>.
+      </p>
+    </div>
+
+    <!-- Stats -->
+    <div class="grid grid-cols-2 md:grid-cols-4 gap-3 md:gap-4 mb-8 md:mb-10 max-w-3xl">
+      <div class="rounded-xl border border-violet-500/20 bg-violet-500/[0.03] p-4 text-center stat-card">
+        <div class="text-xl md:text-2xl font-bold text-violet-400 mb-1">94→32</div>
+        <div class="text-[10px] text-secondary font-mono">SWE after Feature</div>
+      </div>
+      <div class="rounded-xl border border-violet-500/20 bg-violet-500/[0.03] p-4 text-center stat-card">
+        <div class="text-xl md:text-2xl font-bold text-violet-400 mb-1">66%</div>
+        <div class="text-[10px] text-secondary font-mono">relative drop</div>
+      </div>
+      <div class="rounded-xl border border-violet-500/20 bg-violet-500/[0.03] p-4 text-center stat-card">
+        <div class="text-xl md:text-2xl font-bold text-violet-400 mb-1">0%</div>
+        <div class="text-[10px] text-secondary font-mono">+verify conflict</div>
+      </div>
+      <div class="rounded-xl border border-violet-500/20 bg-violet-500/[0.03] p-4 text-center stat-card">
+        <div class="text-xl md:text-2xl font-bold text-violet-400 mb-1">87%</div>
+        <div class="text-[10px] text-secondary font-mono">pass→fail = verify</div>
+      </div>
+    </div>
+
+    <!-- Setup -->
+    <div class="max-w-3xl mb-10 md:mb-12">
+      <h2 class="text-lg font-bold text-foreground mb-3 flex items-center gap-2">
+        <span class="text-violet-400 font-mono text-sm">#</span> The Setup
+      </h2>
+      <p class="text-sm text-secondary leading-relaxed mb-5">
+        Single-task harness evolution looks great. Continual evolution across task types is the missing stress test.
+      </p>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-3 mb-5">
+        <div class="rounded-xl border border-violet-500/30 bg-violet-500/[0.04] p-4 viz-card">
+          <div class="text-[10px] font-mono text-violet-400 font-bold mb-2">SWE-BENCH</div>
+          <div class="text-sm font-bold text-foreground mb-1">Code repair</div>
+          <p class="text-[11px] text-secondary mb-0">50 sampled Verified instances</p>
+        </div>
+        <div class="rounded-xl border border-violet-500/30 bg-violet-500/[0.04] p-4 viz-card">
+          <div class="text-[10px] font-mono text-violet-400 font-bold mb-2">SWT-BENCH</div>
+          <div class="text-sm font-bold text-foreground mb-1">Test generation</div>
+          <p class="text-[11px] text-secondary mb-0">50 sampled (prompts paraphrased)</p>
+        </div>
+        <div class="rounded-xl border border-violet-500/30 bg-violet-500/[0.04] p-4 viz-card">
+          <div class="text-[10px] font-mono text-violet-400 font-bold mb-2">FEATUREBENCH</div>
+          <div class="text-sm font-bold text-foreground mb-1">Feature add</div>
+          <p class="text-[11px] text-secondary mb-0">30 sampled repos / interfaces</p>
+        </div>
+      </div>
+
+      <div class="rounded-xl border border-border bg-elevated p-4 mb-4">
+        <div class="text-[10px] font-mono text-secondary font-bold mb-2">FIXED STACK</div>
+        <p class="text-[11px] text-foreground/70 mb-0">
+          Seed harness: <strong>Mini-SWE-Agent</strong> · Evolvers: <strong>AHE</strong> (9 rounds) + <strong>Meta-Harness</strong> (5 rounds) · Model: <strong>DeepSeek-V4-Flash-0731</strong> · Sandbox: E2B · Evolve scope: system prompt, execution logic, tools (not env interfaces).
+        </p>
+      </div>
+
+      <div class="rounded-xl border border-yellow-500/25 bg-yellow-500/[0.04] p-4">
+        <div class="text-[10px] font-mono text-yellow-400 font-bold mb-2">SAMPLE SIZE HEDGE</div>
+        <p class="text-[11px] text-foreground/70 mb-0">Scores are on random subsets (50 / 50 / 30), not full SWE-bench Verified (500). Cite as paper-reported sampled evals.</p>
+      </div>
+    </div>
+
+    <!-- Cliff viz -->
+    <div class="max-w-3xl mb-10 md:mb-12">
+      <h2 class="text-lg font-bold text-foreground mb-3 flex items-center gap-2">
+        <span class="text-violet-400 font-mono text-sm">#</span> The Cliff: 94 → 32
+      </h2>
+      <p class="text-sm text-secondary leading-relaxed mb-5">
+        Evolve alone on SWE and Meta-Harness peaks. Keep evolving on FeatureBench and the old skill collapses.
+      </p>
+
+      <div class="rounded-xl border border-violet-500/20 bg-[#161b22] p-4 md:p-6 mb-5">
+        <div class="text-[10px] font-mono text-violet-400 font-bold mb-4">META-HARNESS · SWE AFTER FEATURE EVOLUTION</div>
+        <div class="space-y-4">
+          <div>
+            <div class="flex justify-between text-[11px] mb-1">
+              <span class="text-foreground/80">After SWE evolution (peak)</span>
+              <span class="font-mono text-violet-400">94.0%</span>
+            </div>
+            <div class="h-3 rounded-full bg-border overflow-hidden">
+              <div class="bar-fill h-full rounded-full bg-violet-400" style="width:94%"></div>
+            </div>
+          </div>
+          <div>
+            <div class="flex justify-between text-[11px] mb-1">
+              <span class="text-foreground/80">After 5 FeatureBench rounds</span>
+              <span class="font-mono text-red-400">32.0%</span>
+            </div>
+            <div class="h-3 rounded-full bg-border overflow-hidden">
+              <div class="bar-fill h-full rounded-full bg-red-400/80" style="width:32%"></div>
+            </div>
+          </div>
+        </div>
+        <p class="text-[10px] text-secondary mt-4 mb-0">Relative drop ρ_forget = 66%. Model weights never changed - only the harness code.</p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-3 mb-4">
+        <div class="rounded-xl border border-violet-500/25 bg-violet-500/[0.03] p-4 viz-card">
+          <div class="text-[10px] font-mono text-violet-400 font-bold mb-2">SINGLE-TASK (LOOKS FINE)</div>
+          <p class="text-[11px] text-foreground/70 mb-0">AHE SWE: 82% → <strong>96%</strong> · Meta-Harness SWE: → <strong>94%</strong> · both hit <strong>100%</strong> on sampled SWT · FeatureBench +10+ pts.</p>
+        </div>
+        <div class="rounded-xl border border-red-500/25 bg-red-500/[0.04] p-4 viz-card">
+          <div class="text-[10px] font-mono text-red-400 font-bold mb-2">SWE → SWT (ALMOST WIPED)</div>
+          <p class="text-[11px] text-foreground/70 mb-0">After five SWT rounds, prior SWE capability drops <strong>100%</strong> (AHE) / <strong>98%</strong> (Meta-Harness) - nearly unable to solve SWE again.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Conflict architecture -->
+    <div class="max-w-3xl mb-10 md:mb-12">
+      <h2 class="text-lg font-bold text-foreground mb-3 flex items-center gap-2">
+        <span class="text-violet-400 font-mono text-sm">#</span> Why: Three Harness Conflicts
+      </h2>
+      <p class="text-sm text-secondary leading-relaxed mb-5">
+        520+ trajectories. Pass-to-fail cases: <strong>verification 87.1%</strong>, workflow 8.2%, budget 0.6%.
+      </p>
+
+      <div class="hidden md:grid grid-cols-3 gap-3 mb-5">
+        <div class="rounded-xl border border-violet-500/40 bg-violet-500/10 p-4 viz-card">
+          <div class="text-[10px] font-mono text-violet-400 font-bold mb-2">01 · VERIFICATION</div>
+          <p class="text-[11px] text-foreground/70 mb-2">Submission gates, artifact checks, evidence rules tuned to the new task.</p>
+          <div class="text-[10px] font-mono text-violet-300">87.1% of failures</div>
+        </div>
+        <div class="rounded-xl border border-border bg-elevated p-4 viz-card">
+          <div class="text-[10px] font-mono text-secondary font-bold mb-2">02 · WORKFLOW</div>
+          <p class="text-[11px] text-foreground/70 mb-2">Prompt / helper changes that rewrite the solve loop (e.g. test-first then revert).</p>
+          <div class="text-[10px] font-mono text-secondary">8.2%</div>
+        </div>
+        <div class="rounded-xl border border-border bg-elevated p-4 viz-card">
+          <div class="text-[10px] font-mono text-secondary font-bold mb-2">03 · BUDGET</div>
+          <p class="text-[11px] text-foreground/70 mb-2">Time / step / tool-budget policies that starve the old task shape.</p>
+          <div class="text-[10px] font-mono text-secondary">0.6%</div>
+        </div>
+      </div>
+
+      <div class="md:hidden space-y-2 mb-5">
+        <div class="rounded-lg border border-violet-500/40 bg-violet-500/10 p-3"><div class="text-[10px] font-mono text-violet-400 mb-1">VERIFICATION · 87%</div><p class="text-[11px] text-secondary mb-0">Artifact / gate rules from the new task.</p></div>
+        <div class="rounded-lg border border-border p-3"><div class="text-[10px] font-mono text-secondary mb-1">WORKFLOW · 8%</div><p class="text-[11px] text-secondary mb-0">Prompt loop rewritten for the new task.</p></div>
+        <div class="rounded-lg border border-border p-3"><div class="text-[10px] font-mono text-secondary mb-1">BUDGET · 1%</div><p class="text-[11px] text-secondary mb-0">Resource policies mismatch.</p></div>
+      </div>
+
+      <div class="rounded-xl border border-violet-500/20 bg-[#161b22] p-4 md:p-6 mb-4">
+        <div class="text-[10px] font-mono text-violet-400 font-bold mb-3">ABLATION · ADD ONE CONFLICT TO SWE HARNESS</div>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
+          <div class="rounded-lg border border-red-500/40 bg-red-500/10 p-3 text-center">
+            <div class="text-[10px] font-mono text-red-400 mb-1">+ Verification</div>
+            <div class="text-2xl font-bold text-red-400">0.0%</div>
+            <p class="text-[9px] text-secondary mt-1 mb-0">↓ 100% on SWE</p>
+          </div>
+          <div class="rounded-lg border border-border bg-elevated p-3 text-center">
+            <div class="text-[10px] font-mono text-secondary mb-1">Artifact gate</div>
+            <p class="text-[10px] text-secondary mt-2 mb-0">Rejects non-test-file edits - kills SWE source fixes</p>
+          </div>
+          <div class="rounded-lg border border-border bg-elevated p-3 text-center">
+            <div class="text-[10px] font-mono text-secondary mb-1">+ Budget strategy</div>
+            <div class="text-lg font-bold text-foreground">96.0%</div>
+            <p class="text-[9px] text-secondary mt-1 mb-0">↓ 0% in this ablation</p>
+          </div>
+        </div>
+      </div>
+
+      <p class="text-[11px] text-secondary mb-0">
+        Classic example: SWE→SWT flips the deliverable from a <strong>source fix</strong> to a <strong>test-only patch</strong> and reverses the submission gate. Perfect for SWT. Lethal for SWE.
+      </p>
+    </div>
+
+    <!-- Soft overlap -->
+    <div class="max-w-3xl mb-10 md:mb-12">
+      <h2 class="text-lg font-bold text-foreground mb-3 flex items-center gap-2">
+        <span class="text-violet-400 font-mono text-sm">#</span> Soft vs EP02 / EP53
+      </h2>
+      <p class="text-sm text-secondary leading-relaxed mb-5">
+        <a href="/series/demystifying-ai/agent-harness-grep" class="text-violet-400 hover:underline">EP02</a> showed harness choice can swing accuracy more than retrieval. <a href="/series/demystifying-ai/agent-infra-boom" class="text-violet-400 hover:underline">EP53</a> covered the middleware boom (memory, harness frameworks, orchestration). This paper asks what happens when the harness <strong>keeps rewriting itself</strong> across task types and forgets.
+      </p>
+
+      <div class="rounded-xl border border-border overflow-hidden mb-4 hidden md:block">
+        <table class="w-full text-sm">
+          <thead>
+            <tr class="bg-elevated text-left">
+              <th class="px-4 py-3 text-[10px] font-mono text-secondary w-28">Lens</th>
+              <th class="px-4 py-3 text-[10px] font-mono text-secondary">EP02</th>
+              <th class="px-4 py-3 text-[10px] font-mono text-secondary">EP53</th>
+              <th class="px-4 py-3 text-[10px] font-mono text-secondary">EP68 (this)</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-border">
+            <tr>
+              <td class="px-4 py-3 text-xs font-bold text-foreground">Question</td>
+              <td class="px-4 py-3 text-secondary text-xs">Grep vs vector inside a fixed harness</td>
+              <td class="px-4 py-3 text-secondary text-xs">Why agent middleware exploded on GitHub</td>
+              <td class="px-4 py-3 text-secondary text-xs">Can self-evolved harnesses stay multi-task?</td>
+            </tr>
+            <tr>
+              <td class="px-4 py-3 text-xs font-bold text-foreground">Failure</td>
+              <td class="px-4 py-3 text-secondary text-xs">Wrong retrieval default</td>
+              <td class="px-4 py-3 text-secondary text-xs">Missing stack layer (not forgetting)</td>
+              <td class="px-4 py-3 text-secondary text-xs">Catastrophic forgetting via harness conflicts</td>
+            </tr>
+            <tr>
+              <td class="px-4 py-3 text-xs font-bold text-foreground">Fix vibe</td>
+              <td class="px-4 py-3 text-secondary text-xs">Invest in harness design</td>
+              <td class="px-4 py-3 text-secondary text-xs">Pick the right infra piece</td>
+              <td class="px-4 py-3 text-secondary text-xs">Conflict-aware continual evolution</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="md:hidden space-y-2">
+        <div class="rounded-lg border border-violet-500/25 bg-violet-500/[0.03] p-3"><div class="text-[10px] font-mono text-violet-400 mb-1">THIS EP</div><p class="text-[11px] text-secondary mb-0">Forgetting under continual harness self-evolution.</p></div>
+        <div class="rounded-lg border border-border p-3"><div class="text-[10px] font-mono text-secondary mb-1">EP02</div><p class="text-[11px] text-secondary mb-0">Harness vs retrieval accuracy gap.</p></div>
+        <div class="rounded-lg border border-border p-3"><div class="text-[10px] font-mono text-secondary mb-1">EP53</div><p class="text-[11px] text-secondary mb-0">Infra boom (memory / harness stack) - not forgetting.</p></div>
+      </div>
+    </div>
+
+    <!-- Try -->
+    <div class="max-w-3xl mb-10 md:mb-12">
+      <h2 class="text-lg font-bold text-foreground mb-3 flex items-center gap-2">
+        <span class="text-violet-400 font-mono text-sm">#</span> Try / Experiment
+      </h2>
+      <p class="text-sm text-secondary leading-relaxed mb-5">
+        Research code - not a one-click Colab. Reproduce the cliff, or audit your own harness gates.
+      </p>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-3 mb-4">
+        <a href="https://github.com/THU-Agent/continual-harness-evolution" target="_blank" rel="noopener noreferrer" class="rounded-xl border border-violet-500/40 bg-violet-500/10 p-4 try-card block hover:border-violet-400 transition-colors">
+          <div class="text-[10px] font-mono text-violet-400 font-bold mb-2">PATH A · REPO</div>
+          <div class="text-sm font-bold text-foreground mb-1">continual-harness-evolution</div>
+          <p class="text-[11px] text-secondary mb-0">Clone the paper code. Expect sandbox + model API cost for full rounds.</p>
+        </a>
+        <a href="https://arxiv.org/pdf/2611.03219" target="_blank" rel="noopener noreferrer" class="rounded-xl border border-border bg-elevated p-4 try-card block hover:border-violet-500/30 transition-colors">
+          <div class="text-[10px] font-mono text-secondary font-bold mb-2">PATH B · PAPER</div>
+          <div class="text-sm font-bold text-foreground mb-1">Read Fig 3 + Table 1</div>
+          <p class="text-[11px] text-secondary mb-0">Map the six evolution directions and the verification ablation to 0%.</p>
+        </a>
+      </div>
+
+      <div class="rounded-xl border border-border bg-elevated p-4">
+        <div class="text-[10px] font-mono text-secondary font-bold mb-2">PATH C · YOUR AGENT (NO GPU PAPER RUN)</div>
+        <p class="text-[11px] text-foreground/70 mb-0">Diff your harness prompts / submit gates across repair vs test vs feature modes. If one mode's artifact check is hardcoded globally, you already shipped a verification conflict.</p>
+      </div>
+    </div>
+
+    <!-- Decision -->
+    <div class="max-w-3xl mb-10 md:mb-12">
+      <h2 class="text-lg font-bold text-foreground mb-3 flex items-center gap-2">
+        <span class="text-violet-400 font-mono text-sm">#</span> When It Matters
+      </h2>
+      <p class="text-sm text-secondary leading-relaxed mb-5">
+        Anyone auto-evolving prompts / tools / gates on yesterday's tickets.
+      </p>
+
+      <div class="rounded-xl border border-border overflow-hidden mb-4 hidden md:block">
+        <table class="w-full text-sm">
+          <thead>
+            <tr class="bg-elevated text-left">
+              <th class="px-4 py-3 text-[10px] font-mono text-secondary w-28">Signal</th>
+              <th class="px-4 py-3 text-[10px] font-mono text-secondary">Lean in</th>
+              <th class="px-4 py-3 text-[10px] font-mono text-secondary">Caveat</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-border">
+            <tr>
+              <td class="px-4 py-3 text-xs font-bold text-foreground">Stack</td>
+              <td class="px-4 py-3 text-secondary text-xs">Self-evolving coding harness across task types</td>
+              <td class="px-4 py-3 text-secondary text-xs">Single fixed task forever - cliff less relevant</td>
+            </tr>
+            <tr>
+              <td class="px-4 py-3 text-xs font-bold text-foreground">Metric</td>
+              <td class="px-4 py-3 text-secondary text-xs">Track old-task score after each evolution round</td>
+              <td class="px-4 py-3 text-secondary text-xs">Only celebrating new-task gains</td>
+            </tr>
+            <tr>
+              <td class="px-4 py-3 text-xs font-bold text-foreground">Design</td>
+              <td class="px-4 py-3 text-secondary text-xs">Task-conditioned gates / multi-harness routing</td>
+              <td class="px-4 py-3 text-secondary text-xs">One global submit policy for all jobs</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="md:hidden space-y-2">
+        <div class="rounded-lg border border-violet-500/25 bg-violet-500/[0.03] p-3"><div class="text-[10px] font-mono text-violet-400 mb-1">LEAN IN</div><p class="text-[11px] text-secondary mb-0">Evolving harnesses across repair / test / feature.</p></div>
+        <div class="rounded-lg border border-border p-3"><div class="text-[10px] font-mono text-secondary mb-1">CAVEAT</div><p class="text-[11px] text-secondary mb-0">Sampled benches + one Flash model - measure on your suite.</p></div>
+      </div>
+    </div>
+
+    <!-- Bottom Line -->
+    <div class="rounded-xl border border-violet-500/20 bg-violet-500/[0.03] p-4 md:p-6 max-w-3xl mb-8 md:mb-10">
+      <span class="text-xs font-mono text-violet-400 font-bold">// Bottom Line</span>
+      <p class="text-sm text-foreground/90 leading-relaxed mt-3 mb-0">
+        <strong>Harness self-evolution without continual checks is a forgetting machine.</strong> 94% → 32% after FeatureBench, near-total wipe after SWT, and a single verification conflict to 0% - all with frozen model weights. Soft vs EP02 / EP53: the harness still matters, but this is catastrophic forgetting under rewrite, not retrieval defaults or the infra boom. Audit submit gates per task type before you let the evolver keep writing.
+      </p>
+    </div>
+
+    <div class="max-w-3xl mb-8 md:mb-10 flex flex-col sm:flex-row gap-3">
+      <a href="https://arxiv.org/abs/2611.03219" target="_blank" rel="noopener noreferrer" class="flex-1 inline-flex items-center justify-center gap-2 px-4 py-3 rounded-xl bg-violet-500/15 border border-violet-500/40 text-sm font-mono text-violet-300 hover:bg-violet-500/25 transition-colors">
+        Read arXiv abs
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
+      </a>
+      <a href="https://github.com/THU-Agent/continual-harness-evolution" target="_blank" rel="noopener noreferrer" class="flex-1 inline-flex items-center justify-center gap-2 px-4 py-3 rounded-xl border border-border text-sm font-mono text-secondary hover:text-violet-400 hover:border-violet-500/30 transition-colors">
+        GitHub code
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
+      </a>
+    </div>
+
+    <NextEpisodeTeaser current={68} />
+
+    <div class="max-w-3xl mt-10 flex flex-col sm:flex-row items-center justify-between gap-4 p-5 rounded-xl border border-border bg-elevated">
+      <div>
+        <p class="text-sm font-semibold text-foreground mb-0.5">Enjoyed this?</p>
+        <p class="text-xs text-secondary">New episodes Mon, Wed, Sat.</p>
+      </div>
+      <div class="flex items-center gap-3">
+        <a href="/series/demystifying-ai" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg border border-border text-xs text-secondary hover:text-violet-400 hover:border-violet-500/30 transition-colors">All Episodes</a>
+        <a href="https://www.linkedin.com/in/mohdimran-khan/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-violet-500/10 border border-violet-500/20 text-xs text-violet-400 hover:bg-violet-500/20 transition-colors">
+          <svg class="w-3.5 h-3.5" fill="currentColor" viewBox="0 0 24 24"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+          Follow
+        </a>
+      </div>
+    </div>
+
+  </article>
+</BaseLayout>
