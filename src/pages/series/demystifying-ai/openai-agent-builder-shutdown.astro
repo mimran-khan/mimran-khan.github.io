@@ -1,0 +1,377 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import ShareButtons from '../../../components/ShareButtons.astro';
+import NextEpisodeTeaser from '../../../components/NextEpisodeTeaser.astro';
+---
+
+<BaseLayout
+  title="OpenAI Kills Agent Builder and Evals on Nov 30 | Demystifying AI in 5 Minutes"
+  description="Nov 30, 2026: Agent Builder, Evals dashboard/API, and reusable prompts shut down. ChatKit stays. Migrate to Agents SDK / Workspace Agents and Promptfoo - export is not parity."
+  image="/og-series-ep64-openai-agent-builder-shutdown.png"
+  keywords="OpenAI, Agent Builder, Evals, prompts API, Agents SDK, Promptfoo, Workspace Agents, deprecation, Nov 30 2026, AgentKit"
+  publishedDate="2026-11-30"
+  articleSection="Demystifying AI"
+  articleTags={["OpenAI", "Agent Builder", "Evals", "Agents SDK", "Promptfoo", "Hot Topic"]}
+>
+
+  <style>
+    .stat-card { transition: all 0.3s ease; }
+    .stat-card:hover { transform: scale(1.02); box-shadow: 0 0 20px rgba(34, 197, 94, 0.1); }
+    .viz-card { transition: all 0.3s ease; }
+    .viz-card:hover { transform: translateY(-2px); box-shadow: 0 0 16px rgba(34, 197, 94, 0.1); }
+    .try-card { transition: all 0.3s ease; }
+    .try-card:hover { transform: translateY(-2px); box-shadow: 0 0 16px rgba(34, 197, 94, 0.12); }
+  </style>
+
+  <section class="relative overflow-hidden border-b border-border">
+    <div class="absolute inset-0 bg-gradient-to-b from-green/[0.04] via-background to-background"></div>
+    <div class="absolute inset-0 bg-[radial-gradient(ellipse_at_top,rgba(34,197,94,0.06)_0%,transparent_60%)]"></div>
+
+    <div class="relative container-main max-w-4xl pt-20 pb-10">
+      <a href="/series/demystifying-ai" class="inline-flex items-center gap-2 text-xs text-secondary hover:text-green transition-colors mb-8 font-mono">
+        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"/></svg>
+        cd ~/series/demystifying-ai
+      </a>
+
+      <div class="rounded-xl overflow-hidden border border-border mb-8">
+        <img src="/series/ep64-openai-agent-builder-shutdown.png" alt="OpenAI Kills Agent Builder and Evals on Nov 30" class="w-full h-auto block" />
+      </div>
+
+      <div class="flex flex-wrap items-center gap-2 md:gap-3 mb-4">
+        <span class="flex items-center gap-1.5 text-[10px] text-green font-mono bg-green/5 border border-green/20 px-2 py-1 rounded-full">
+          <span class="w-1.5 h-1.5 rounded-full bg-green animate-pulse"></span>
+          EP 64
+        </span>
+        <span class="inline-flex items-center gap-1 px-2 py-1 text-[10px] font-mono bg-green/10 border border-green/20 text-green rounded-full">
+          <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
+          HOT TOPIC
+        </span>
+        <a href="https://developers.openai.com/api/docs/deprecations" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 px-2 py-1 text-[10px] font-mono bg-green/10 border border-green/20 text-green rounded-full hover:bg-green/20 transition-colors">
+          OpenAI deprecations
+          <svg class="w-2.5 h-2.5 opacity-60" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
+        </a>
+        <span class="text-[10px] text-secondary font-mono">Nov 30, 2026</span>
+        <span class="text-[10px] text-secondary font-mono">5 min</span>
+      </div>
+
+      <h1 class="text-2xl md:text-3xl font-bold text-foreground leading-tight mb-3">
+        OpenAI Kills Agent Builder and Evals on Nov 30
+      </h1>
+      <p class="text-sm md:text-base text-secondary max-w-2xl mb-2">
+        Same day this episode ships: Agent Builder, the Evals dashboard/API, and reusable prompts go dark. Migrate - or Builder-backed agents break.
+      </p>
+
+      <ShareButtons title="OpenAI Kills Agent Builder and Evals on Nov 30" url="/series/demystifying-ai/openai-agent-builder-shutdown" />
+    </div>
+  </section>
+
+  <article class="container-main max-w-4xl py-8 md:py-10 overflow-hidden">
+
+    <!-- TL;DR -->
+    <div class="rounded-xl border border-green/20 bg-green/[0.03] p-4 md:p-6 mb-8 md:mb-10 max-w-3xl">
+      <span class="text-xs font-mono text-green font-bold">// TL;DR</span>
+      <p class="text-sm text-foreground/90 leading-relaxed mt-3 mb-2">
+        On <strong>Nov 30, 2026</strong>, OpenAI shuts three platform surfaces announced <strong>Jun 3, 2026</strong>: <strong>Agent Builder</strong>, <strong>Evals</strong> (dashboard / API / eval graders), and <strong>reusable prompts</strong> (<code class="text-xs">/v1/prompts</code>).
+      </p>
+      <p class="text-sm text-foreground/90 leading-relaxed mb-2">
+        Evals have been <strong>read-only since Oct 31</strong>. <strong>ChatKit stays</strong>.
+      </p>
+      <p class="text-sm text-foreground/90 leading-relaxed mb-0">
+        Migrate to <strong>Agents SDK</strong> or <strong>Workspace Agents</strong>, <strong>Promptfoo</strong>, and prompts-in-code. Builder export is <strong>not</strong> a faithful graph convert - retest everything.
+      </p>
+    </div>
+
+    <!-- Stats -->
+    <div class="grid grid-cols-2 md:grid-cols-4 gap-3 md:gap-4 mb-8 md:mb-10 max-w-3xl">
+      <div class="rounded-xl border border-red-500/25 bg-red-500/[0.04] p-4 text-center stat-card">
+        <div class="text-xl md:text-2xl font-bold text-red-400 mb-1">3</div>
+        <div class="text-[10px] font-mono text-secondary">Surfaces dying today</div>
+      </div>
+      <div class="rounded-xl border border-yellow-500/25 bg-yellow-500/[0.04] p-4 text-center stat-card">
+        <div class="text-xl md:text-2xl font-bold text-yellow-400 mb-1">Oct 31</div>
+        <div class="text-[10px] font-mono text-secondary">Evals went read-only</div>
+      </div>
+      <div class="rounded-xl border border-green/20 bg-green/[0.03] p-4 text-center stat-card">
+        <div class="text-xl md:text-2xl font-bold text-green mb-1">ChatKit</div>
+        <div class="text-[10px] font-mono text-secondary">Stays available</div>
+      </div>
+      <div class="rounded-xl border border-green/20 bg-green/[0.03] p-4 text-center stat-card">
+        <div class="text-xl md:text-2xl font-bold text-green mb-1">SDK</div>
+        <div class="text-[10px] font-mono text-secondary">Migration target</div>
+      </div>
+    </div>
+
+    <!-- Timeline -->
+    <div class="max-w-3xl mb-10 md:mb-12">
+      <h2 class="text-lg font-bold text-foreground mb-3 flex items-center gap-2">
+        <span class="text-green font-mono text-sm">#</span> The Shutdown Timeline
+      </h2>
+      <p class="text-sm text-secondary leading-relaxed mb-5">
+        This is not a surprise dump. The clock has been public since June.
+      </p>
+
+      <div class="rounded-xl border border-border bg-elevated p-4 md:p-5">
+        <div class="text-[10px] font-mono text-secondary mb-4">OFFICIAL CLOCK</div>
+        <div class="space-y-3">
+          <div class="flex gap-3 items-start">
+            <span class="flex-shrink-0 w-20 text-[10px] font-mono text-secondary font-bold pt-0.5">Jun 3</span>
+            <div class="flex-1 rounded-lg border border-border bg-[#161b22] px-3 py-2">
+              <div class="text-xs font-bold text-foreground">Notice</div>
+              <p class="text-[11px] text-secondary mb-0">AgentKit blog update + deprecations table: wind-down announced.</p>
+            </div>
+          </div>
+          <div class="flex gap-3 items-start">
+            <span class="flex-shrink-0 w-20 text-[10px] font-mono text-yellow-400 font-bold pt-0.5">Oct 31</span>
+            <div class="flex-1 rounded-lg border border-yellow-500/25 bg-yellow-500/[0.04] px-3 py-2">
+              <div class="text-xs font-bold text-foreground">Evals read-only</div>
+              <p class="text-[11px] text-secondary mb-0">Dashboard / API / graders frozen for new eval workflows.</p>
+            </div>
+          </div>
+          <div class="flex gap-3 items-start">
+            <span class="flex-shrink-0 w-20 text-[10px] font-mono text-red-400 font-bold pt-0.5">Nov 30</span>
+            <div class="flex-1 rounded-lg border border-red-500/30 bg-red-500/[0.04] px-3 py-2">
+              <div class="text-xs font-bold text-foreground">Hard cutoff</div>
+              <p class="text-[11px] text-secondary mb-0">Agent Builder + Evals + reusable prompts go dark. Today.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Dies vs stays -->
+    <div class="max-w-3xl mb-10 md:mb-12">
+      <h2 class="text-lg font-bold text-foreground mb-3 flex items-center gap-2">
+        <span class="text-green font-mono text-sm">#</span> What Dies vs What Stays
+      </h2>
+      <p class="text-sm text-secondary leading-relaxed mb-5">
+        Do not say "OpenAI killed agents." Three platform UIs/APIs die. The models and ChatKit do not.
+      </p>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-3 mb-4">
+        <div class="rounded-xl border border-red-500/30 bg-red-500/[0.04] p-4 viz-card">
+          <div class="text-[10px] font-mono text-red-400 font-bold mb-3">DIES NOV 30</div>
+          <ul class="text-[11px] text-foreground/70 space-y-2 mb-0 list-none pl-0">
+            <li class="flex gap-2"><span class="text-red-400">→</span><span><strong>Agent Builder</strong> - visual workflow canvas</span></li>
+            <li class="flex gap-2"><span class="text-red-400">→</span><span><strong>Evals</strong> - dashboard, API, eval graders</span></li>
+            <li class="flex gap-2"><span class="text-red-400">→</span><span><strong>Reusable prompts</strong> - <code class="text-[10px]">/v1/prompts</code> objects</span></li>
+          </ul>
+        </div>
+        <div class="rounded-xl border border-green/25 bg-green/[0.03] p-4 viz-card">
+          <div class="text-[10px] font-mono text-green font-bold mb-3">STAYS (PER DOCS)</div>
+          <ul class="text-[11px] text-foreground/70 space-y-2 mb-0 list-none pl-0">
+            <li class="flex gap-2"><span class="text-green">→</span><span><strong>ChatKit</strong> UI toolkit remains</span></li>
+            <li class="flex gap-2"><span class="text-green">→</span><span>Core models / Responses API</span></li>
+            <li class="flex gap-2"><span class="text-green">→</span><span>Agents SDK + Workspace Agents path</span></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="rounded-xl border border-yellow-500/25 bg-yellow-500/[0.04] p-4">
+        <div class="text-[10px] font-mono text-yellow-400 font-bold mb-2">CHATKIT CAVEAT</div>
+        <p class="text-[11px] text-foreground/70 mb-0">ChatKit the UI stays. If chat was backed by an <strong>Agent Builder workflow ID</strong>, that backend path dies. Rebuild on Agents SDK or a self-hosted ChatKit backend.</p>
+      </div>
+    </div>
+
+    <!-- Migration map -->
+    <div class="max-w-3xl mb-10 md:mb-12">
+      <h2 class="text-lg font-bold text-foreground mb-3 flex items-center gap-2">
+        <span class="text-green font-mono text-sm">#</span> Migration Map
+      </h2>
+      <p class="text-sm text-secondary leading-relaxed mb-5">
+        Three dying surfaces. Three destinations. None are one-click parity.
+      </p>
+
+      <div class="space-y-3 mb-4">
+        <div class="rounded-xl border border-border bg-elevated p-4 viz-card">
+          <div class="flex flex-col md:flex-row md:items-center gap-3 md:gap-4">
+            <div class="md:w-36 shrink-0">
+              <div class="text-[10px] font-mono text-red-400 font-bold">FROM</div>
+              <div class="text-xs font-bold text-foreground">Agent Builder</div>
+            </div>
+            <div class="hidden md:block text-cyan-400 font-mono text-xs">→</div>
+            <div class="flex-1">
+              <div class="text-[10px] font-mono text-green font-bold">TO</div>
+              <div class="text-xs font-bold text-foreground mb-1">Agents SDK (code) or Workspace Agents (NL)</div>
+              <p class="text-[11px] text-secondary mb-0">Builder → Code → Agents SDK (TS/Python). Export does <strong>not</strong> convert the graph or guarantee behavior. Retest tools, auth, control flow.</p>
+            </div>
+          </div>
+        </div>
+        <div class="rounded-xl border border-border bg-elevated p-4 viz-card">
+          <div class="flex flex-col md:flex-row md:items-center gap-3 md:gap-4">
+            <div class="md:w-36 shrink-0">
+              <div class="text-[10px] font-mono text-red-400 font-bold">FROM</div>
+              <div class="text-xs font-bold text-foreground">Evals platform</div>
+            </div>
+            <div class="hidden md:block text-cyan-400 font-mono text-xs">→</div>
+            <div class="flex-1">
+              <div class="text-[10px] font-mono text-green font-bold">TO</div>
+              <div class="text-xs font-bold text-foreground mb-1">Promptfoo</div>
+              <p class="text-[11px] text-secondary mb-0">Manual recreate in <code class="text-[10px]">promptfooconfig.yaml</code> - no auto-import. Past runs do not transfer; revalidate graders.</p>
+            </div>
+          </div>
+        </div>
+        <div class="rounded-xl border border-border bg-elevated p-4 viz-card">
+          <div class="flex flex-col md:flex-row md:items-center gap-3 md:gap-4">
+            <div class="md:w-36 shrink-0">
+              <div class="text-[10px] font-mono text-red-400 font-bold">FROM</div>
+              <div class="text-xs font-bold text-foreground">/v1/prompts</div>
+            </div>
+            <div class="hidden md:block text-cyan-400 font-mono text-xs">→</div>
+            <div class="flex-1">
+              <div class="text-[10px] font-mono text-green font-bold">TO</div>
+              <div class="text-xs font-bold text-foreground mb-1">Prompts in code + Responses API</div>
+              <p class="text-[11px] text-secondary mb-0">Copy prompt text into the app. Pass via <code class="text-[10px]">input</code> - not prompt IDs. Version in git.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Try / migrate checklist -->
+    <div class="max-w-3xl mb-10 md:mb-12">
+      <h2 class="text-lg font-bold text-foreground mb-3 flex items-center gap-2">
+        <span class="text-green font-mono text-sm">#</span> Try / Migrate Now
+      </h2>
+      <p class="text-sm text-secondary leading-relaxed mb-5">
+        On publish day the Builder may already be dark. The SDK and Promptfoo paths are still tryable.
+      </p>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-3 mb-5">
+        <a href="https://developers.openai.com/api/docs/guides/agents/quickstart" target="_blank" rel="noopener noreferrer" class="rounded-xl border border-green/30 bg-green/[0.04] p-4 try-card block">
+          <div class="text-[10px] font-mono text-green font-bold mb-2">1 · AGENTS SDK</div>
+          <div class="text-xs font-bold text-foreground mb-1">Quickstart</div>
+          <p class="text-[11px] text-secondary mb-2"><code class="text-[10px]">pip install openai-agents</code> or <code class="text-[10px]">npm i @openai/agents zod</code></p>
+          <span class="text-[10px] font-mono text-green">Open docs →</span>
+        </a>
+        <a href="https://developers.openai.com/cookbook/examples/evaluation/moving-from-openai-evals-to-promptfoo" target="_blank" rel="noopener noreferrer" class="rounded-xl border border-border bg-elevated p-4 try-card block hover:border-green/30">
+          <div class="text-[10px] font-mono text-secondary font-bold mb-2">2 · PROMPTFOO</div>
+          <div class="text-xs font-bold text-foreground mb-1">Evals cookbook</div>
+          <p class="text-[11px] text-secondary mb-2">Recreate cases. Run <code class="text-[10px]">promptfoo eval</code>.</p>
+          <span class="text-[10px] font-mono text-green">Open cookbook →</span>
+        </a>
+        <a href="https://developers.openai.com/api/docs/guides/prompting/migrate-from-prompt-object" target="_blank" rel="noopener noreferrer" class="rounded-xl border border-border bg-elevated p-4 try-card block hover:border-green/30">
+          <div class="text-[10px] font-mono text-secondary font-bold mb-2">3 · PROMPTS</div>
+          <div class="text-xs font-bold text-foreground mb-1">Migrate guide</div>
+          <p class="text-[11px] text-secondary mb-2">Pull text out of prompt objects into git.</p>
+          <span class="text-[10px] font-mono text-green">Open guide →</span>
+        </a>
+      </div>
+
+      <div class="rounded-xl border border-border overflow-hidden mb-2 hidden md:block">
+        <table class="w-full text-sm">
+          <thead>
+            <tr class="bg-elevated text-left">
+              <th class="px-4 py-3 text-[10px] font-mono text-secondary w-16">Step</th>
+              <th class="px-4 py-3 text-[10px] font-mono text-secondary">Action</th>
+              <th class="px-4 py-3 text-[10px] font-mono text-secondary">Why</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-border">
+            <tr>
+              <td class="px-4 py-3 font-mono text-green text-xs">1</td>
+              <td class="px-4 py-3 text-foreground/90 text-xs">Inventory Builder workflows, eval suites, prompt IDs</td>
+              <td class="px-4 py-3 text-secondary text-xs">You cannot migrate what you cannot find</td>
+            </tr>
+            <tr>
+              <td class="px-4 py-3 font-mono text-green text-xs">2</td>
+              <td class="px-4 py-3 text-foreground/90 text-xs">Export Builder → Code if the UI is still up</td>
+              <td class="px-4 py-3 text-secondary text-xs">Scaffold only - not parity</td>
+            </tr>
+            <tr>
+              <td class="px-4 py-3 font-mono text-green text-xs">3</td>
+              <td class="px-4 py-3 text-foreground/90 text-xs">Recreate critical paths in Agents SDK / Workspace Agents</td>
+              <td class="px-4 py-3 text-secondary text-xs">Retest tools + auth</td>
+            </tr>
+            <tr>
+              <td class="px-4 py-3 font-mono text-green text-xs">4</td>
+              <td class="px-4 py-3 text-foreground/90 text-xs">Stand up Promptfoo for the eval suite that mattered</td>
+              <td class="px-4 py-3 text-secondary text-xs">Past OpenAI eval runs do not move</td>
+            </tr>
+            <tr>
+              <td class="px-4 py-3 font-mono text-green text-xs">5</td>
+              <td class="px-4 py-3 text-foreground/90 text-xs">Delete prompt-ID dependencies from production</td>
+              <td class="px-4 py-3 text-secondary text-xs"><code class="text-[10px]">/v1/prompts</code> is gone after today</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="md:hidden space-y-2">
+        <div class="rounded-lg border border-border p-3"><div class="text-[10px] font-mono text-green mb-1">1 · INVENTORY</div><p class="text-[11px] text-secondary mb-0">Workflows, evals, prompt IDs</p></div>
+        <div class="rounded-lg border border-border p-3"><div class="text-[10px] font-mono text-green mb-1">2 · EXPORT</div><p class="text-[11px] text-secondary mb-0">Builder → Code if still reachable</p></div>
+        <div class="rounded-lg border border-border p-3"><div class="text-[10px] font-mono text-green mb-1">3 · REBUILD</div><p class="text-[11px] text-secondary mb-0">Agents SDK / Workspace Agents + retest</p></div>
+        <div class="rounded-lg border border-border p-3"><div class="text-[10px] font-mono text-green mb-1">4 · PROMPTFOO</div><p class="text-[11px] text-secondary mb-0">Recreate the eval suite that mattered</p></div>
+        <div class="rounded-lg border border-border p-3"><div class="text-[10px] font-mono text-green mb-1">5 · PROMPTS IN GIT</div><p class="text-[11px] text-secondary mb-0">Kill prompt-ID dependencies</p></div>
+      </div>
+    </div>
+
+    <!-- Decision -->
+    <div class="max-w-3xl mb-10 md:mb-12">
+      <h2 class="text-lg font-bold text-foreground mb-3 flex items-center gap-2">
+        <span class="text-green font-mono text-sm">#</span> Who Is On Fire Today
+      </h2>
+      <p class="text-sm text-secondary leading-relaxed mb-5">
+        Priority by what breaks in production - not by how cool the canvas looked.
+      </p>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+        <div class="rounded-xl border border-red-500/25 bg-red-500/[0.04] p-4 viz-card">
+          <div class="text-[10px] font-mono text-red-400 font-bold mb-2">PAGE NOW</div>
+          <ul class="text-[11px] text-foreground/70 space-y-1.5 mb-0 list-none pl-0">
+            <li class="flex gap-2"><span class="text-red-400">→</span><span>Prod chat tied to Builder workflow IDs</span></li>
+            <li class="flex gap-2"><span class="text-red-400">→</span><span>CI gated on OpenAI Evals API</span></li>
+            <li class="flex gap-2"><span class="text-red-400">→</span><span>Runtime calls to prompt object IDs</span></li>
+          </ul>
+        </div>
+        <div class="rounded-xl border border-border bg-elevated p-4 viz-card">
+          <div class="text-[10px] font-mono text-secondary font-bold mb-2">ALREADY FINE</div>
+          <ul class="text-[11px] text-foreground/70 space-y-1.5 mb-0 list-none pl-0">
+            <li class="flex gap-2"><span class="text-secondary">→</span><span>Agents written in the SDK already</span></li>
+            <li class="flex gap-2"><span class="text-secondary">→</span><span>Evals already on Promptfoo / custom harness</span></li>
+            <li class="flex gap-2"><span class="text-secondary">→</span><span>Prompts already versioned in git</span></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- Bottom Line -->
+    <div class="rounded-xl border border-green/20 bg-green/[0.03] p-4 md:p-6 max-w-3xl mb-8 md:mb-10">
+      <span class="text-xs font-mono text-green font-bold">// Bottom Line</span>
+      <p class="text-sm text-foreground/90 leading-relaxed mt-3 mb-2">
+        <strong>Nov 30 is a platform amputation, not the death of OpenAI agents.</strong> Agent Builder, Evals, and reusable prompts go dark today. ChatKit stays.
+      </p>
+      <p class="text-sm text-foreground/90 leading-relaxed mb-0">
+        Move critical paths to Agents SDK / Workspace Agents, Promptfoo, and prompts-in-code - and treat Builder export as a scaffold, not a guarantee. Recheck the <a href="https://developers.openai.com/api/docs/deprecations" target="_blank" rel="noopener noreferrer" class="text-green hover:underline">deprecations table</a> if dates ever slip.
+      </p>
+    </div>
+
+    <div class="max-w-3xl mb-8 md:mb-10 flex flex-col sm:flex-row gap-3">
+      <a href="https://developers.openai.com/api/docs/guides/agents/quickstart" target="_blank" rel="noopener noreferrer" class="flex-1 inline-flex items-center justify-center gap-2 px-4 py-3 rounded-xl bg-green/15 border border-green/40 text-sm font-mono text-green hover:bg-green/25 transition-colors">
+        Agents SDK quickstart
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
+      </a>
+      <a href="https://developers.openai.com/api/docs/deprecations" target="_blank" rel="noopener noreferrer" class="flex-1 inline-flex items-center justify-center gap-2 px-4 py-3 rounded-xl border border-border text-sm font-mono text-secondary hover:text-green hover:border-green/30 transition-colors">
+        Deprecations table
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
+      </a>
+    </div>
+
+    <NextEpisodeTeaser current={64} />
+
+    <div class="max-w-3xl mt-10 flex flex-col sm:flex-row items-center justify-between gap-4 p-5 rounded-xl border border-border bg-elevated">
+      <div>
+        <p class="text-sm font-semibold text-foreground mb-0.5">Enjoyed this?</p>
+        <p class="text-xs text-secondary">New episodes Mon, Wed, Sat.</p>
+      </div>
+      <div class="flex items-center gap-3">
+        <a href="/series/demystifying-ai" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg border border-border text-xs text-secondary hover:text-green hover:border-green/30 transition-colors">All Episodes</a>
+        <a href="https://www.linkedin.com/in/mohdimran-khan/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-green/10 border border-green/20 text-xs text-green hover:bg-green/20 transition-colors">
+          <svg class="w-3.5 h-3.5" fill="currentColor" viewBox="0 0 24 24"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+          Follow
+        </a>
+      </div>
+    </div>
+
+  </article>
+
+</BaseLayout>
