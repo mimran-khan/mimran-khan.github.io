@@ -836,7 +836,19 @@
     "day": "Mon",
     "date": "Dec 14",
     "readTime": "5 min",
-    "published": false,
+    "published": true,
     "image": "/series/ep70-scrapebench.png"
+  },
+  {
+    "number": 71,
+    "slug": "evolver-agent-experience",
+    "title": "Evolver: Exploration Becomes Permanent Skill",
+    "hook": "Evolver turns exploration into reusable Gene assets - paired success 83.13% to 87.50%, execution tokens down 24%.",
+    "category": "research-paper",
+    "day": "Wed",
+    "date": "Dec 16",
+    "readTime": "5 min",
+    "published": false,
+    "image": "/series/ep71-evolver-agent-experience.png"
   }
 ]
