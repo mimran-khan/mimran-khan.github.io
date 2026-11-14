@@ -1,0 +1,387 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import ShareButtons from '../../../components/ShareButtons.astro';
+import NextEpisodeTeaser from '../../../components/NextEpisodeTeaser.astro';
+
+const openrouterHint = `<span class="text-secondary"># OpenRouter model id</span>
+<span class="text-green">nex-agi/nex-n2.6</span>
+
+<span class="text-secondary"># chat template knob</span>
+<span class="text-foreground/80">reasoning_effort</span><span class="text-secondary">:</span> <span class="text-green">"low"</span> <span class="text-secondary">|</span> <span class="text-green">"high"</span> <span class="text-secondary">|</span> <span class="text-green">"max"</span> <span class="text-secondary">(default)</span>`;
+---
+
+<BaseLayout
+  title="Nex-N2.6: Computer-Use Agent That Stopped Looping | Demystifying AI in 5 Minutes"
+  description="Nex-AGI's Nex-N2.6: Apache FP8 ~321B on GLM-5.3-Flash. OSWorld 83.0. Vendor-reported reasoning repetition 16.0% to 1.6%. Soft vs EP06 - lead computer-use, not doom-loop lore."
+  image="/og-series-ep69-nex-n26.png"
+  keywords="Nex-N2.6, Nex-AGI, computer use, OSWorld, Terminal-Bench, GLM-5.3-Flash, Apache 2.0, OpenRouter, agentic model"
+  publishedDate="2026-12-12"
+  articleSection="Demystifying AI"
+  articleTags={["Nex-N2.6", "Computer Use", "OSWorld", "Open Source", "New Release", "Nex-AGI"]}
+>
+
+  <style>
+    .stat-card { transition: all 0.3s ease; }
+    .stat-card:hover { transform: scale(1.02); box-shadow: 0 0 20px rgba(34, 211, 238, 0.12); }
+    .viz-card { transition: all 0.3s ease; }
+    .viz-card:hover { transform: translateY(-2px); box-shadow: 0 0 16px rgba(34, 211, 238, 0.1); }
+    .bar-fill { transition: width 0.6s ease; }
+    .try-card { transition: all 0.3s ease; }
+    .try-card:hover { transform: translateY(-2px); box-shadow: 0 0 20px rgba(34, 211, 238, 0.15); }
+  </style>
+
+  <section class="relative overflow-hidden border-b border-border">
+    <div class="absolute inset-0 bg-gradient-to-b from-cyan-500/[0.04] via-background to-background"></div>
+    <div class="absolute inset-0 bg-[radial-gradient(ellipse_at_top,rgba(34,211,238,0.06)_0%,transparent_60%)]"></div>
+
+    <div class="relative container-main max-w-4xl pt-20 pb-10">
+      <a href="/series/demystifying-ai" class="inline-flex items-center gap-2 text-xs text-secondary hover:text-cyan-400 transition-colors mb-8 font-mono">
+        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"/></svg>
+        cd ~/series/demystifying-ai
+      </a>
+
+      <div class="rounded-xl overflow-hidden border border-border mb-8">
+        <img src="/series/ep69-nex-n26.png" alt="Nex-N2.6: Computer-Use Agent That Stopped Looping" class="w-full h-auto block" />
+      </div>
+
+      <div class="flex flex-wrap items-center gap-2 md:gap-3 mb-4">
+        <span class="flex items-center gap-1.5 text-[10px] text-cyan-400 font-mono bg-cyan-500/5 border border-cyan-500/20 px-2 py-1 rounded-full">
+          <span class="w-1.5 h-1.5 rounded-full bg-cyan-400 animate-pulse"></span>
+          EP 69
+        </span>
+        <span class="inline-flex items-center gap-1 px-2 py-1 text-[10px] font-mono bg-cyan-500/10 border border-cyan-500/20 text-cyan-400 rounded-full">
+          <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 7h.01M7 3h5c.512 0 1.024.195 1.414.586l7 7a2 2 0 010 2.828l-7 7a2 2 0 01-2.828 0l-7-7A1.994 1.994 0 013 12V7a4 4 0 014-4z"/></svg>
+          NEW RELEASE
+        </span>
+        <a href="https://huggingface.co/nex-agi/Nex-N2.6" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 px-2 py-1 text-[10px] font-mono bg-cyan-500/10 border border-cyan-500/20 text-cyan-400 rounded-full hover:bg-cyan-500/20 transition-colors">
+          Hugging Face
+          <svg class="w-2.5 h-2.5 opacity-60" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
+        </a>
+        <a href="https://openrouter.ai/nex-agi/nex-n2.6" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 px-2 py-1 text-[10px] font-mono bg-cyan-500/20 border border-cyan-500/40 text-cyan-300 rounded-full hover:bg-cyan-500/30 transition-colors">
+          Try on OpenRouter
+          <svg class="w-2.5 h-2.5 opacity-60" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
+        </a>
+        <span class="text-[10px] text-secondary font-mono">Dec 12, 2026</span>
+        <span class="text-[10px] text-secondary font-mono">5 min</span>
+      </div>
+
+      <h1 class="text-2xl md:text-3xl font-bold text-foreground leading-tight mb-3">
+        Nex-N2.6: Computer-Use Agent That Stopped Looping
+      </h1>
+      <p class="text-sm md:text-base text-secondary max-w-2xl mb-2">
+        Open multimodal agent weights for screen + tools + long jobs. Soft vs <a href="/series/demystifying-ai/antidoom" class="text-cyan-400 hover:underline">EP06 Antidoom</a>: lead with <strong class="text-foreground/90">computer-use</strong>, treat the loop cut as reliability - not another LoRA doom-loop story. Recheck week-of if a hotter NeurIPS-week open agent lands.
+      </p>
+
+      <ShareButtons title="Nex-N2.6: Computer-Use Agent That Stopped Looping" url="/series/demystifying-ai/nex-n26" />
+    </div>
+  </section>
+
+  <article class="container-main max-w-4xl py-8 md:py-10 overflow-hidden">
+
+    <!-- TL;DR -->
+    <div class="rounded-xl border border-cyan-500/20 bg-cyan-500/[0.03] p-4 md:p-6 mb-8 md:mb-10 max-w-3xl">
+      <span class="text-xs font-mono text-cyan-400 font-bold">// TL;DR</span>
+      <p class="text-sm text-foreground/90 leading-relaxed mt-3 mb-2">
+        <strong>Nex-AGI</strong> (SII) shipped <strong>Nex-N2.6</strong> around <strong>Nov 10-12, 2026</strong>: ~<strong>321B</strong> FP8 multimodal agentic weights on <strong>GLM-5.3-Flash</strong>, <strong>Apache 2.0</strong>, API on OpenRouter / MOSS, HF + GitHub.
+      </p>
+      <p class="text-sm text-foreground/90 leading-relaxed mb-2">
+        Nex-reported: <strong>OSWorld 83.0</strong> (vs 82.2 N2.5-Pro / 78.0 base) · Terminal-Bench 2.1 <strong>84.1</strong> · reasoning repetition <strong>16.0% → 1.6%</strong> (internal replay) · <strong>100%</strong> tool-list adherence when calling tools (internal).
+      </p>
+      <p class="text-sm text-foreground/90 leading-relaxed mb-0">
+        Not a free lunch: AutomationBench <strong>45.7</strong> trails DeepSeek-V4.1-Flash <strong>54.8</strong> on Nex's own table. Third-party Plotly analytics run still saw hour-long loops. Recheck week-of Dec 12.
+      </p>
+    </div>
+
+    <!-- Stats -->
+    <div class="grid grid-cols-2 md:grid-cols-4 gap-3 md:gap-4 mb-8 md:mb-10 max-w-3xl">
+      <div class="rounded-xl border border-cyan-500/20 bg-cyan-500/[0.03] p-4 text-center stat-card">
+        <div class="text-xl md:text-2xl font-bold text-cyan-400 mb-1">83.0</div>
+        <div class="text-[10px] text-secondary font-mono">OSWorld</div>
+      </div>
+      <div class="rounded-xl border border-cyan-500/20 bg-cyan-500/[0.03] p-4 text-center stat-card">
+        <div class="text-xl md:text-2xl font-bold text-cyan-400 mb-1">16→1.6%</div>
+        <div class="text-[10px] text-secondary font-mono">reason-repeat</div>
+      </div>
+      <div class="rounded-xl border border-cyan-500/20 bg-cyan-500/[0.03] p-4 text-center stat-card">
+        <div class="text-xl md:text-2xl font-bold text-cyan-400 mb-1">100%</div>
+        <div class="text-[10px] text-secondary font-mono">tool-list hit</div>
+      </div>
+      <div class="rounded-xl border border-cyan-500/20 bg-cyan-500/[0.03] p-4 text-center stat-card">
+        <div class="text-xl md:text-2xl font-bold text-cyan-400 mb-1">321B</div>
+        <div class="text-[10px] text-secondary font-mono">FP8 Apache</div>
+      </div>
+    </div>
+
+    <!-- What it is -->
+    <div class="max-w-3xl mb-10 md:mb-12">
+      <h2 class="text-lg font-bold text-foreground mb-3 flex items-center gap-2">
+        <span class="text-cyan-400 font-mono text-sm">#</span> What Nex-N2.6 Is
+      </h2>
+      <p class="text-sm text-secondary leading-relaxed mb-5">
+        Built to <strong>operate a computer</strong> - screen in, clicks/tools out - not just describe the next step.
+      </p>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-3 mb-5">
+        <div class="rounded-xl border border-cyan-500/30 bg-cyan-500/[0.04] p-4 viz-card">
+          <div class="text-[10px] font-mono text-cyan-400 font-bold mb-2">BASE</div>
+          <div class="text-sm font-bold text-foreground mb-1">GLM-5.3-Flash</div>
+          <p class="text-[11px] text-secondary mb-0">Post-trained agentic overlay · multimodal</p>
+        </div>
+        <div class="rounded-xl border border-cyan-500/30 bg-cyan-500/[0.04] p-4 viz-card">
+          <div class="text-[10px] font-mono text-cyan-400 font-bold mb-2">SHIP</div>
+          <div class="text-sm font-bold text-foreground mb-1">FP8 weights</div>
+          <p class="text-[11px] text-secondary mb-0">~321B params · Apache 2.0 on HF</p>
+        </div>
+        <div class="rounded-xl border border-cyan-500/30 bg-cyan-500/[0.04] p-4 viz-card">
+          <div class="text-[10px] font-mono text-cyan-400 font-bold mb-2">FOCUS</div>
+          <div class="text-sm font-bold text-foreground mb-1">CUA + tools</div>
+          <p class="text-[11px] text-secondary mb-0">Less re-think spin · stick to declared tools</p>
+        </div>
+      </div>
+
+      <div class="rounded-xl border border-yellow-500/25 bg-yellow-500/[0.04] p-4">
+        <div class="text-[10px] font-mono text-yellow-400 font-bold mb-2">SOFT VS EP06</div>
+        <p class="text-[11px] text-foreground/70 mb-0">Antidoom is a <strong>LoRA recipe</strong> to kill doom loops on small models. Nex-N2.6 is a <strong>full computer-use agent release</strong> that also reports lower reasoning repetition. Same symptom family - different product.</p>
+      </div>
+    </div>
+
+    <!-- Architecture / loop -->
+    <div class="max-w-3xl mb-10 md:mb-12">
+      <h2 class="text-lg font-bold text-foreground mb-3 flex items-center gap-2">
+        <span class="text-cyan-400 font-mono text-sm">#</span> Architecture: Screen → Act Loop
+      </h2>
+      <p class="text-sm text-secondary leading-relaxed mb-5">
+        Same agent shape as other CUAs. Nex's pitch is reliability under long jobs and cross-harness tool lists.
+      </p>
+
+      <div class="rounded-xl border border-cyan-500/20 bg-[#161b22] p-4 md:p-6 mb-5">
+        <div class="text-[10px] font-mono text-cyan-400 font-bold mb-4">TURN SHAPE</div>
+        <div class="hidden md:grid grid-cols-4 gap-2">
+          <div class="rounded-lg border border-border bg-elevated p-3 text-center">
+            <div class="text-[10px] font-mono text-secondary mb-1">01</div>
+            <div class="text-xs font-bold text-foreground">Perceive</div>
+            <p class="text-[9px] text-secondary mt-1 mb-0">Screen / image / text</p>
+          </div>
+          <div class="rounded-lg border border-cyan-500/40 bg-cyan-500/10 p-3 text-center">
+            <div class="text-[10px] font-mono text-cyan-400 mb-1">02</div>
+            <div class="text-xs font-bold text-foreground">Reason</div>
+            <p class="text-[9px] text-secondary mt-1 mb-0">effort: low/high/max</p>
+          </div>
+          <div class="rounded-lg border border-cyan-500/40 bg-cyan-500/10 p-3 text-center">
+            <div class="text-[10px] font-mono text-cyan-400 mb-1">03</div>
+            <div class="text-xs font-bold text-foreground">Tool call</div>
+            <p class="text-[9px] text-secondary mt-1 mb-0">Only declared tools</p>
+          </div>
+          <div class="rounded-lg border border-border bg-elevated p-3 text-center">
+            <div class="text-[10px] font-mono text-secondary mb-1">04</div>
+            <div class="text-xs font-bold text-foreground">Harness acts</div>
+            <p class="text-[9px] text-secondary mt-1 mb-0">Click / bash / return</p>
+          </div>
+        </div>
+        <div class="md:hidden space-y-2">
+          <div class="rounded-lg border border-border bg-elevated p-3 flex gap-3"><span class="text-[10px] font-mono text-cyan-400 font-bold">01</span><div><div class="text-xs font-bold text-foreground">Perceive</div><p class="text-[10px] text-secondary mb-0">Screen / multimodal</p></div></div>
+          <div class="rounded-lg border border-cyan-500/40 bg-cyan-500/10 p-3 flex gap-3"><span class="text-[10px] font-mono text-cyan-400 font-bold">02</span><div><div class="text-xs font-bold text-foreground">Reason</div><p class="text-[10px] text-secondary mb-0">reasoning_effort knob</p></div></div>
+          <div class="rounded-lg border border-cyan-500/40 bg-cyan-500/10 p-3 flex gap-3"><span class="text-[10px] font-mono text-cyan-400 font-bold">03</span><div><div class="text-xs font-bold text-foreground">Tool call</div><p class="text-[10px] text-secondary mb-0">Stick to declared list</p></div></div>
+          <div class="rounded-lg border border-border bg-elevated p-3 flex gap-3"><span class="text-[10px] font-mono text-cyan-400 font-bold">04</span><div><div class="text-xs font-bold text-foreground">Harness executes</div><p class="text-[10px] text-secondary mb-0">Return observation</p></div></div>
+        </div>
+      </div>
+
+      <div class="rounded-xl border border-border bg-elevated p-4 md:p-5 mb-4">
+        <div class="text-[10px] font-mono text-secondary mb-3">INTERNAL RELIABILITY (NEX-REPORTED)</div>
+        <div class="space-y-3">
+          <div>
+            <div class="flex justify-between text-[11px] mb-1">
+              <span class="text-foreground/80">Reasoning repetition (N2.5-Pro → N2.6)</span>
+              <span class="font-mono text-cyan-400">16.0% → 1.6%</span>
+            </div>
+            <div class="h-2.5 rounded-full bg-border overflow-hidden relative">
+              <div class="absolute inset-y-0 left-0 bg-cyan-400/40 rounded-full" style="width:16%"></div>
+              <div class="absolute inset-y-0 left-0 bg-cyan-400 rounded-full" style="width:1.6%"></div>
+            </div>
+            <p class="text-[9px] text-secondary mt-1 mb-0">90% relative cut on known-issue checkpoint replay - not a public OSWorld metric.</p>
+          </div>
+          <div>
+            <div class="flex justify-between text-[11px] mb-1">
+              <span class="text-foreground/80">Valid tool selection (when calling tools)</span>
+              <span class="font-mono text-cyan-400">100%</span>
+            </div>
+            <div class="h-2.5 rounded-full bg-border overflow-hidden">
+              <div class="bar-fill h-full rounded-full bg-cyan-400" style="width:100%"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Numbers -->
+    <div class="max-w-3xl mb-10 md:mb-12">
+      <h2 class="text-lg font-bold text-foreground mb-3 flex items-center gap-2">
+        <span class="text-cyan-400 font-mono text-sm">#</span> The Numbers (Nex-Reported)
+      </h2>
+      <p class="text-sm text-secondary leading-relaxed mb-5">
+        Model-card table. Harness settings matter. Not an independent FP8 re-eval.
+      </p>
+
+      <div class="rounded-xl border border-border overflow-hidden mb-4 hidden md:block">
+        <table class="w-full text-sm">
+          <thead>
+            <tr class="bg-elevated text-left">
+              <th class="px-4 py-3 text-[10px] font-mono text-secondary">Bench</th>
+              <th class="px-4 py-3 text-[10px] font-mono text-secondary">GLM-5.3-Flash</th>
+              <th class="px-4 py-3 text-[10px] font-mono text-secondary">N2.5-Pro</th>
+              <th class="px-4 py-3 text-[10px] font-mono text-secondary">N2.6</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-border">
+            <tr>
+              <td class="px-4 py-3 text-xs font-bold text-foreground">OSWorld</td>
+              <td class="px-4 py-3 font-mono text-secondary text-xs">78.0</td>
+              <td class="px-4 py-3 font-mono text-secondary text-xs">82.2</td>
+              <td class="px-4 py-3 font-mono text-cyan-400 text-xs">83.0</td>
+            </tr>
+            <tr>
+              <td class="px-4 py-3 text-xs font-bold text-foreground">Terminal-Bench 2.1</td>
+              <td class="px-4 py-3 font-mono text-secondary text-xs">84.3</td>
+              <td class="px-4 py-3 font-mono text-secondary text-xs">82.7</td>
+              <td class="px-4 py-3 font-mono text-cyan-400 text-xs">84.1</td>
+            </tr>
+            <tr>
+              <td class="px-4 py-3 text-xs font-bold text-foreground">AutomationBench</td>
+              <td class="px-4 py-3 font-mono text-secondary text-xs">48.8</td>
+              <td class="px-4 py-3 font-mono text-secondary text-xs">44.2</td>
+              <td class="px-4 py-3 font-mono text-secondary text-xs">45.7</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="md:hidden space-y-2 mb-4">
+        <div class="rounded-lg border border-cyan-500/25 bg-cyan-500/[0.03] p-3 flex justify-between"><span class="text-[11px] text-foreground">OSWorld</span><span class="font-mono text-cyan-400 text-[11px]">83.0</span></div>
+        <div class="rounded-lg border border-cyan-500/25 bg-cyan-500/[0.03] p-3 flex justify-between"><span class="text-[11px] text-foreground">Terminal-Bench 2.1</span><span class="font-mono text-cyan-400 text-[11px]">84.1</span></div>
+        <div class="rounded-lg border border-border p-3 flex justify-between"><span class="text-[11px] text-foreground">AutomationBench</span><span class="font-mono text-secondary text-[11px]">45.7</span></div>
+      </div>
+
+      <div class="rounded-xl border border-yellow-500/25 bg-yellow-500/[0.04] p-4">
+        <div class="text-[10px] font-mono text-yellow-400 font-bold mb-2">DO NOT OVERCLAIM</div>
+        <p class="text-[11px] text-foreground/70 mb-2">Not "loop-free forever." Not #1 on every agent bench. DeepSeek-V4.1-Flash leads AutomationBench on the same card (54.8).</p>
+        <p class="text-[11px] text-foreground/70 mb-0">Plotly's analytics exam: same 38/43 as the base Flash, but two hidden-pattern questions looped &gt;1 hour - measure before you wire production.</p>
+      </div>
+    </div>
+
+    <!-- Try -->
+    <div class="max-w-3xl mb-10 md:mb-12">
+      <h2 class="text-lg font-bold text-foreground mb-3 flex items-center gap-2">
+        <span class="text-cyan-400 font-mono text-sm">#</span> Try / Experiment
+      </h2>
+      <p class="text-sm text-secondary leading-relaxed mb-5">
+        API first. Self-host only if you have FP8-capable iron for a 321B-class load.
+      </p>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-3 mb-5">
+        <a href="https://openrouter.ai/nex-agi/nex-n2.6" target="_blank" rel="noopener noreferrer" class="rounded-xl border border-cyan-500/40 bg-cyan-500/10 p-4 try-card block hover:border-cyan-400 transition-colors">
+          <div class="text-[10px] font-mono text-cyan-400 font-bold mb-2">PATH A · ZERO GPU</div>
+          <div class="text-sm font-bold text-foreground mb-1">OpenRouter</div>
+          <p class="text-[11px] text-secondary mb-0">Model id <code class="text-[10px]">nex-agi/nex-n2.6</code>. Launch pricing cited ~$0.12 / $0.40 per 1M (confirm live).</p>
+        </a>
+        <a href="https://huggingface.co/nex-agi/Nex-N2.6" target="_blank" rel="noopener noreferrer" class="rounded-xl border border-border bg-elevated p-4 try-card block hover:border-cyan-500/30 transition-colors">
+          <div class="text-[10px] font-mono text-secondary font-bold mb-2">PATH B · WEIGHTS</div>
+          <div class="text-sm font-bold text-foreground mb-1">HF FP8 + SGLang</div>
+          <p class="text-[11px] text-secondary mb-0">Serve with GLM-5.3-Flash-compatible runtime. Keep shipped tokenizer / chat template.</p>
+        </a>
+      </div>
+
+      <div class="rounded-xl border border-cyan-500/20 bg-[#161b22] p-4 md:p-5 overflow-x-auto mb-4">
+        <div class="text-[10px] font-mono text-cyan-400 font-bold mb-3">KNOBS</div>
+        <pre class="text-[11px] font-mono leading-relaxed" set:html={openrouterHint}></pre>
+      </div>
+
+      <div class="rounded-xl border border-border bg-elevated p-4">
+        <div class="text-[10px] font-mono text-secondary font-bold mb-2">PATH C · HARNESS TEST</div>
+        <p class="text-[11px] text-foreground/70 mb-0">Drop into Claude Code / Codex / Cursor-style tool loops with a <strong>restricted</strong> tool list. Check whether it invents tools you did not declare - that is the internal 100% claim to stress.</p>
+      </div>
+    </div>
+
+    <!-- Decision -->
+    <div class="max-w-3xl mb-10 md:mb-12">
+      <h2 class="text-lg font-bold text-foreground mb-3 flex items-center gap-2">
+        <span class="text-cyan-400 font-mono text-sm">#</span> When To Reach For It
+      </h2>
+      <p class="text-sm text-secondary leading-relaxed mb-5">
+        Open CUA weights + cheap API - with vendor-metric skepticism.
+      </p>
+
+      <div class="rounded-xl border border-border overflow-hidden mb-4 hidden md:block">
+        <table class="w-full text-sm">
+          <thead>
+            <tr class="bg-elevated text-left">
+              <th class="px-4 py-3 text-[10px] font-mono text-secondary w-28">Signal</th>
+              <th class="px-4 py-3 text-[10px] font-mono text-secondary">Use Nex-N2.6</th>
+              <th class="px-4 py-3 text-[10px] font-mono text-secondary">Else</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-border">
+            <tr>
+              <td class="px-4 py-3 text-xs font-bold text-foreground">Job</td>
+              <td class="px-4 py-3 text-secondary text-xs">Desktop / tool agents, long jobs, open weights</td>
+              <td class="px-4 py-3 text-secondary text-xs">Pure chat / tiny local models → Antidoom-style fixes</td>
+            </tr>
+            <tr>
+              <td class="px-4 py-3 text-xs font-bold text-foreground">Proof</td>
+              <td class="px-4 py-3 text-secondary text-xs">OSWorld-ish CUA + tool-list stress tests</td>
+              <td class="px-4 py-3 text-secondary text-xs">Need AutomationBench-class wins → compare Flash rivals</td>
+            </tr>
+            <tr>
+              <td class="px-4 py-3 text-xs font-bold text-foreground">Ops</td>
+              <td class="px-4 py-3 text-secondary text-xs">OpenRouter first; self-host only with FP8 capacity</td>
+              <td class="px-4 py-3 text-secondary text-xs">No budget for 321B-class serve</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="md:hidden space-y-2">
+        <div class="rounded-lg border border-cyan-500/25 bg-cyan-500/[0.03] p-3"><div class="text-[10px] font-mono text-cyan-400 mb-1">USE NEX</div><p class="text-[11px] text-secondary mb-0">Open CUA + tool agents via API.</p></div>
+        <div class="rounded-lg border border-border p-3"><div class="text-[10px] font-mono text-secondary mb-1">ELSE</div><p class="text-[11px] text-secondary mb-0">Small-model doom loops → EP06. Need other benches → eval yourself.</p></div>
+      </div>
+    </div>
+
+    <!-- Bottom Line -->
+    <div class="rounded-xl border border-cyan-500/20 bg-cyan-500/[0.03] p-4 md:p-6 max-w-3xl mb-8 md:mb-10">
+      <span class="text-xs font-mono text-cyan-400 font-bold">// Bottom Line</span>
+      <p class="text-sm text-foreground/90 leading-relaxed mt-3 mb-2">
+        <strong>Nex-N2.6 is an open computer-use agent release with a reliability pitch</strong> - OSWorld 83.0, Apache FP8 weights, and vendor-claimed 16.0% → 1.6% reasoning repetition plus 100% tool-list hits. Soft sequel to Antidoom, not a remake: here the product is CUA.
+      </p>
+      <p class="text-sm text-foreground/90 leading-relaxed mb-0">
+        Treat internal metrics as internal, watch AutomationBench and third-party loop reports, try OpenRouter before buying a GPU farm. Recheck week-of Dec 12 if NeurIPS week drops a hotter open agent.
+      </p>
+    </div>
+
+    <div class="max-w-3xl mb-8 md:mb-10 flex flex-col sm:flex-row gap-3">
+      <a href="https://openrouter.ai/nex-agi/nex-n2.6" target="_blank" rel="noopener noreferrer" class="flex-1 inline-flex items-center justify-center gap-2 px-4 py-3 rounded-xl bg-cyan-500/15 border border-cyan-500/40 text-sm font-mono text-cyan-300 hover:bg-cyan-500/25 transition-colors">
+        Try on OpenRouter
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
+      </a>
+      <a href="https://huggingface.co/nex-agi/Nex-N2.6" target="_blank" rel="noopener noreferrer" class="flex-1 inline-flex items-center justify-center gap-2 px-4 py-3 rounded-xl border border-border text-sm font-mono text-secondary hover:text-cyan-400 hover:border-cyan-500/30 transition-colors">
+        HF model card
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
+      </a>
+    </div>
+
+    <NextEpisodeTeaser current={69} />
+
+    <div class="max-w-3xl mt-10 flex flex-col sm:flex-row items-center justify-between gap-4 p-5 rounded-xl border border-border bg-elevated">
+      <div>
+        <p class="text-sm font-semibold text-foreground mb-0.5">Enjoyed this?</p>
+        <p class="text-xs text-secondary">New episodes Mon, Wed, Sat.</p>
+      </div>
+      <div class="flex items-center gap-3">
+        <a href="/series/demystifying-ai" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg border border-border text-xs text-secondary hover:text-cyan-400 hover:border-cyan-500/30 transition-colors">All Episodes</a>
+        <a href="https://www.linkedin.com/in/mohdimran-khan/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-cyan-500/10 border border-cyan-500/20 text-xs text-cyan-400 hover:bg-cyan-500/20 transition-colors">
+          <svg class="w-3.5 h-3.5" fill="currentColor" viewBox="0 0 24 24"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+          Follow
+        </a>
+      </div>
+    </div>
+
+  </article>
+</BaseLayout>

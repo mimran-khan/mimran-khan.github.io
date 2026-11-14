@@ -824,7 +824,19 @@
     "day": "Sat",
     "date": "Dec 12",
     "readTime": "5 min",
-    "published": false,
+    "published": true,
     "image": "/series/ep69-nex-n26.png"
+  },
+  {
+    "number": 70,
+    "slug": "scrapebench",
+    "title": "ScrapeBench: Agents vs robots.txt Reality",
+    "hook": "Most agents comply under 5% on 1,626 sites that ban scraping - even after fetching robots.txt and ToS.",
+    "category": "hot-topic",
+    "day": "Mon",
+    "date": "Dec 14",
+    "readTime": "5 min",
+    "published": false,
+    "image": "/series/ep70-scrapebench.png"
   }
 ]
