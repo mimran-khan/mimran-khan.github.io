@@ -1,0 +1,516 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import ShareButtons from '../../../components/ShareButtons.astro';
+import NextEpisodeTeaser from '../../../components/NextEpisodeTeaser.astro';
+
+const quickstart = `<span class="text-cyan-400">from</span> <span class="text-foreground/80">google</span> <span class="text-cyan-400">import</span> <span class="text-foreground/80">genai</span>
+
+<span class="text-foreground/80">client</span> <span class="text-secondary">=</span> <span class="text-yellow-400">genai.Client</span><span class="text-secondary">()</span>
+
+<span class="text-foreground/80">interaction</span> <span class="text-secondary">=</span> <span class="text-foreground/80">client.interactions.create</span><span class="text-secondary">(</span>
+  <span class="text-foreground/80">model</span><span class="text-secondary">=</span><span class="text-green">"gemini-4-hydrogen"</span><span class="text-secondary">,</span>
+  <span class="text-foreground/80">input</span><span class="text-secondary">=</span><span class="text-green">"Build a single-file HTML token-bucket simulator."</span>
+<span class="text-secondary">)</span>
+<span class="text-cyan-400">print</span><span class="text-secondary">(</span><span class="text-foreground/80">interaction.output_text</span><span class="text-secondary">)</span>`;
+
+const thinkingSnippet = `<span class="text-foreground/80">generation_config</span><span class="text-secondary">=&#123;</span>
+  <span class="text-green">"thinking_level"</span><span class="text-secondary">:</span> <span class="text-green">"xhigh"</span>  <span class="text-secondary">#</span> <span class="text-secondary">low | medium | high | xhigh</span>
+<span class="text-secondary">&#125;</span>`;
+---
+
+<BaseLayout
+  title="Gemini 4 Hydrogen: Frontier Coding at Flash Prices | Demystifying AI in 5 Minutes"
+  description="Google's Gemini 4 Hydrogen (Nov 12): $1.50 / $7.50 per 1M tokens, 1M context, xhigh thinking, Orchestrator with Carbon. Soft sequel to Argon - speed and agent execution, not Chrome refactor lore."
+  image="/og-series-ep66-gemini-4-hydrogen.png"
+  keywords="Gemini 4 Hydrogen, gemini-4-hydrogen, Google DeepMind, Flash successor, Antigravity Orchestrator, thinking levels, agentic coding, AI Studio"
+  publishedDate="2026-12-05"
+  articleSection="Demystifying AI"
+  articleTags={["Gemini 4 Hydrogen", "Google DeepMind", "New Release", "Agentic Coding", "Antigravity", "Orchestrator"]}
+>
+
+  <style>
+    .stat-card { transition: all 0.3s ease; }
+    .stat-card:hover { transform: scale(1.02); box-shadow: 0 0 20px rgba(34, 211, 238, 0.12); }
+    .viz-card { transition: all 0.3s ease; }
+    .viz-card:hover { transform: translateY(-2px); box-shadow: 0 0 16px rgba(34, 211, 238, 0.1); }
+    .bar-fill { transition: width 0.6s ease; }
+    .try-card { transition: all 0.3s ease; }
+    .try-card:hover { transform: translateY(-2px); box-shadow: 0 0 20px rgba(34, 211, 238, 0.15); }
+  </style>
+
+  <section class="relative overflow-hidden border-b border-border">
+    <div class="absolute inset-0 bg-gradient-to-b from-cyan-500/[0.04] via-background to-background"></div>
+    <div class="absolute inset-0 bg-[radial-gradient(ellipse_at_top,rgba(34,211,238,0.06)_0%,transparent_60%)]"></div>
+
+    <div class="relative container-main max-w-4xl pt-20 pb-10">
+      <a href="/series/demystifying-ai" class="inline-flex items-center gap-2 text-xs text-secondary hover:text-cyan-400 transition-colors mb-8 font-mono">
+        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"/></svg>
+        cd ~/series/demystifying-ai
+      </a>
+
+      <div class="rounded-xl overflow-hidden border border-border mb-8">
+        <img src="/series/ep66-gemini-4-hydrogen.png" alt="Gemini 4 Hydrogen: Frontier Coding at Flash Prices" class="w-full h-auto block" />
+      </div>
+
+      <div class="flex flex-wrap items-center gap-2 md:gap-3 mb-4">
+        <span class="flex items-center gap-1.5 text-[10px] text-cyan-400 font-mono bg-cyan-500/5 border border-cyan-500/20 px-2 py-1 rounded-full">
+          <span class="w-1.5 h-1.5 rounded-full bg-cyan-400 animate-pulse"></span>
+          EP 66
+        </span>
+        <span class="inline-flex items-center gap-1 px-2 py-1 text-[10px] font-mono bg-cyan-500/10 border border-cyan-500/20 text-cyan-400 rounded-full">
+          <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 7h.01M7 3h5c.512 0 1.024.195 1.414.586l7 7a2 2 0 010 2.828l-7 7a2 2 0 01-2.828 0l-7-7A1.994 1.994 0 013 12V7a4 4 0 014-4z"/></svg>
+          NEW RELEASE
+        </span>
+        <a href="https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-4-hydrogen/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 px-2 py-1 text-[10px] font-mono bg-cyan-500/10 border border-cyan-500/20 text-cyan-400 rounded-full hover:bg-cyan-500/20 transition-colors">
+          Google blog
+          <svg class="w-2.5 h-2.5 opacity-60" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
+        </a>
+        <a href="https://aistudio.google.com/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 px-2 py-1 text-[10px] font-mono bg-cyan-500/20 border border-cyan-500/40 text-cyan-300 rounded-full hover:bg-cyan-500/30 transition-colors">
+          Try in AI Studio
+          <svg class="w-2.5 h-2.5 opacity-60" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
+        </a>
+        <span class="text-[10px] text-secondary font-mono">Dec 5, 2026</span>
+        <span class="text-[10px] text-secondary font-mono">5 min</span>
+      </div>
+
+      <h1 class="text-2xl md:text-3xl font-bold text-foreground leading-tight mb-3">
+        Gemini 4 Hydrogen: Frontier Coding at Flash Prices
+      </h1>
+      <p class="text-sm md:text-base text-secondary max-w-2xl mb-2">
+        Google's fast Gemini 4 for everyday coding and agents - flat <strong class="text-foreground/90">$1.50 / $7.50</strong> per 1M tokens, 1M context, and an Orchestrator that pairs it with Carbon. Soft sequel to <a href="/series/demystifying-ai/gemini-4-argon" class="text-cyan-400 hover:underline">EP45 Argon</a>: speed and execution, not Chrome refactor lore.
+      </p>
+
+      <ShareButtons title="Gemini 4 Hydrogen: Frontier Coding at Flash Prices" url="/series/demystifying-ai/gemini-4-hydrogen" />
+    </div>
+  </section>
+
+  <article class="container-main max-w-4xl py-8 md:py-10 overflow-hidden">
+
+    <!-- TL;DR -->
+    <div class="rounded-xl border border-cyan-500/20 bg-cyan-500/[0.03] p-4 md:p-6 mb-8 md:mb-10 max-w-3xl">
+      <span class="text-xs font-mono text-cyan-400 font-bold">// TL;DR</span>
+      <p class="text-sm text-foreground/90 leading-relaxed mt-3 mb-2">
+        Google shipped <strong>Gemini 4 Hydrogen</strong> (<code class="text-xs">gemini-4-hydrogen</code>) on <strong>Nov 12, 2026</strong> - the Flash-class successor for everyday coding and agentic workflows. Free + paid on Gemini API / AI Studio; also Gemini app, Search, and paid Antigravity (Pro / Ultra).
+      </p>
+      <p class="text-sm text-foreground/90 leading-relaxed mb-2">
+        Flat paid pricing across the full 1M window: <strong>$1.50</strong> / 1M input, <strong>$7.50</strong> / 1M output (thinking billed as output). Implicit cache hits: <strong>95%</strong> off input (<strong>$0.075</strong>).
+      </p>
+      <p class="text-sm text-foreground/90 leading-relaxed mb-0">
+        Google claims <strong>2.5x</strong> faster than 3.8 Flash at default <code class="text-xs">high</code>, Terminal-Bench 4.1 <strong>57%</strong> vs <strong>18.2%</strong>, and Orchestrator near-Carbon success with <strong>24%</strong> less quota / <strong>19%</strong> faster (Google surfaces cite Terminal-Bench 4.0 or 4.1 for that Orchestrator eval). Recheck week-of Dec 5 if a hotter Sat headline lands.
+      </p>
+    </div>
+
+    <!-- Stats -->
+    <div class="grid grid-cols-2 md:grid-cols-4 gap-3 md:gap-4 mb-8 md:mb-10 max-w-3xl">
+      <div class="rounded-xl border border-cyan-500/20 bg-cyan-500/[0.03] p-4 text-center stat-card">
+        <div class="text-xl md:text-2xl font-bold text-cyan-400 mb-1">$1.50</div>
+        <div class="text-[10px] text-secondary font-mono">/1M input (flat)</div>
+      </div>
+      <div class="rounded-xl border border-cyan-500/20 bg-cyan-500/[0.03] p-4 text-center stat-card">
+        <div class="text-xl md:text-2xl font-bold text-cyan-400 mb-1">$7.50</div>
+        <div class="text-[10px] text-secondary font-mono">/1M output</div>
+      </div>
+      <div class="rounded-xl border border-cyan-500/20 bg-cyan-500/[0.03] p-4 text-center stat-card">
+        <div class="text-xl md:text-2xl font-bold text-cyan-400 mb-1">1M</div>
+        <div class="text-[10px] text-secondary font-mono">unified context</div>
+      </div>
+      <div class="rounded-xl border border-cyan-500/20 bg-cyan-500/[0.03] p-4 text-center stat-card">
+        <div class="text-xl md:text-2xl font-bold text-cyan-400 mb-1">4</div>
+        <div class="text-[10px] text-secondary font-mono">thinking levels</div>
+      </div>
+    </div>
+
+    <!-- Family map -->
+    <div class="max-w-3xl mb-10 md:mb-12">
+      <h2 class="text-lg font-bold text-foreground mb-3 flex items-center gap-2">
+        <span class="text-cyan-400 font-mono text-sm">#</span> Where Hydrogen Sits in Gemini 4
+      </h2>
+      <p class="text-sm text-secondary leading-relaxed mb-5">
+        Argon (EP45) was the frontier story. Carbon is the deepest planner. <strong>Hydrogen is the everyday executor</strong> - and Google's upgrade path off 3.8 Flash.
+      </p>
+
+      <div class="hidden md:grid grid-cols-3 gap-3 mb-4">
+        <div class="rounded-xl border border-border bg-elevated p-4 viz-card">
+          <div class="text-[10px] font-mono text-secondary mb-2">FRONTIER · DEEPEST</div>
+          <div class="text-sm font-bold text-foreground mb-1">Carbon</div>
+          <p class="text-[11px] text-secondary mb-2">Hard architecture, science, security audits. More thinking tokens per turn.</p>
+          <div class="text-[10px] font-mono text-secondary">$4 / $20 (intro $2 / $10 ended Nov 30)</div>
+        </div>
+        <div class="rounded-xl border border-border bg-elevated p-4 viz-card">
+          <div class="text-[10px] font-mono text-secondary mb-2">FRONTIER · EFFICIENT</div>
+          <div class="text-sm font-bold text-foreground mb-1">Argon</div>
+          <p class="text-[11px] text-secondary mb-2">Most advanced long-horizon work with lower token use than Carbon.</p>
+          <div class="text-[10px] font-mono text-secondary">Same post-intro frontier band</div>
+        </div>
+        <div class="rounded-xl border border-cyan-500/40 bg-cyan-500/10 p-4 viz-card">
+          <div class="text-[10px] font-mono text-cyan-400 mb-2">FAST · EVERYDAY</div>
+          <div class="text-sm font-bold text-foreground mb-1">Hydrogen</div>
+          <p class="text-[11px] text-secondary mb-2">Coding, tools, parallel workers. Free tier + flat $1.50 / $7.50.</p>
+          <div class="text-[10px] font-mono text-cyan-400">Flash successor</div>
+        </div>
+      </div>
+
+      <div class="md:hidden space-y-2 mb-4">
+        <div class="rounded-lg border border-cyan-500/40 bg-cyan-500/10 p-3">
+          <div class="text-[10px] font-mono text-cyan-400 mb-1">HYDROGEN · THIS EP</div>
+          <p class="text-[11px] text-secondary mb-0">Everyday coding + agents. Flat $1.50 / $7.50. Free tier.</p>
+        </div>
+        <div class="rounded-lg border border-border p-3">
+          <div class="text-[10px] font-mono text-secondary mb-1">CARBON / ARGON</div>
+          <p class="text-[11px] text-secondary mb-0">Deep frontier planners. Pair them with Hydrogen via Orchestrator.</p>
+        </div>
+      </div>
+
+      <div class="rounded-xl border border-yellow-500/25 bg-yellow-500/[0.04] p-4">
+        <div class="text-[10px] font-mono text-yellow-400 font-bold mb-2">NOT A REPEAT OF EP45</div>
+        <p class="text-[11px] text-foreground/70 mb-0">Skip the Chrome 6M-line lore. This episode is price, latency, thinking levels, and multi-model agent execution.</p>
+      </div>
+    </div>
+
+    <!-- Architecture: Orchestrator -->
+    <div class="max-w-3xl mb-10 md:mb-12">
+      <h2 class="text-lg font-bold text-foreground mb-3 flex items-center gap-2">
+        <span class="text-cyan-400 font-mono text-sm">#</span> Architecture: Orchestrator Loop
+      </h2>
+      <p class="text-sm text-secondary leading-relaxed mb-5">
+        Antigravity's <strong>Orchestrator</strong> switches models inside one trajectory instead of forcing one model for the whole job.
+      </p>
+
+      <div class="rounded-xl border border-cyan-500/20 bg-[#161b22] p-4 md:p-6 mb-5">
+        <div class="text-[10px] font-mono text-cyan-400 font-bold mb-4">SESSION FLOW (GOOGLE-DESCRIBED)</div>
+        <div class="hidden md:flex items-stretch gap-2">
+          <div class="flex-1 rounded-lg border border-border bg-elevated p-3 text-center">
+            <div class="text-[10px] font-mono text-secondary mb-1">01</div>
+            <div class="text-xs font-bold text-foreground">Carbon plans</div>
+            <p class="text-[10px] text-secondary mt-1 mb-0">Read-only explore, deps, re-plan triggers</p>
+          </div>
+          <div class="flex items-center text-cyan-400 font-mono text-lg">→</div>
+          <div class="flex-1 rounded-lg border border-cyan-500/40 bg-cyan-500/10 p-3 text-center">
+            <div class="text-[10px] font-mono text-cyan-400 mb-1">02</div>
+            <div class="text-xs font-bold text-foreground">Hydrogen executes</div>
+            <p class="text-[10px] text-secondary mt-1 mb-0">Edits, packages, tests, parallel workers</p>
+          </div>
+          <div class="flex items-center text-cyan-400 font-mono text-lg">→</div>
+          <div class="flex-1 rounded-lg border border-border bg-elevated p-3 text-center">
+            <div class="text-[10px] font-mono text-secondary mb-1">03</div>
+            <div class="text-xs font-bold text-foreground">Hand back</div>
+            <p class="text-[10px] text-secondary mt-1 mb-0">Friction → Carbon repairs plan → resume</p>
+          </div>
+        </div>
+        <div class="md:hidden space-y-2">
+          <div class="rounded-lg border border-border bg-elevated p-3 flex gap-3"><span class="text-[10px] font-mono text-cyan-400 font-bold">01</span><div><div class="text-xs font-bold text-foreground">Carbon plans</div><p class="text-[10px] text-secondary mb-0">Explore + re-plan triggers</p></div></div>
+          <div class="rounded-lg border border-cyan-500/40 bg-cyan-500/10 p-3 flex gap-3"><span class="text-[10px] font-mono text-cyan-400 font-bold">02</span><div><div class="text-xs font-bold text-foreground">Hydrogen executes</div><p class="text-[10px] text-secondary mb-0">Edits / tests / workers</p></div></div>
+          <div class="rounded-lg border border-border bg-elevated p-3 flex gap-3"><span class="text-[10px] font-mono text-cyan-400 font-bold">03</span><div><div class="text-xs font-bold text-foreground">Hand back on friction</div><p class="text-[10px] text-secondary mb-0">Carbon repairs → resume</p></div></div>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-3 mb-4">
+        <div class="rounded-xl border border-cyan-500/30 bg-cyan-500/[0.04] p-4 text-center viz-card">
+          <div class="text-2xl font-bold text-cyan-400 mb-1">~Carbon</div>
+          <div class="text-[10px] text-secondary font-mono">task success</div>
+          <p class="text-[10px] text-secondary/80 mt-2 mb-0">Orchestrator vs Carbon (Google)</p>
+        </div>
+        <div class="rounded-xl border border-cyan-500/30 bg-cyan-500/[0.04] p-4 text-center viz-card">
+          <div class="text-2xl font-bold text-cyan-400 mb-1">-24%</div>
+          <div class="text-[10px] text-secondary font-mono">quota used</div>
+          <p class="text-[10px] text-secondary/80 mt-2 mb-0">vs single-model Carbon path</p>
+        </div>
+        <div class="rounded-xl border border-cyan-500/30 bg-cyan-500/[0.04] p-4 text-center viz-card">
+          <div class="text-2xl font-bold text-cyan-400 mb-1">-19%</div>
+          <div class="text-[10px] text-secondary font-mono">wall time</div>
+          <p class="text-[10px] text-secondary/80 mt-2 mb-0">faster completion (avg, Google)</p>
+        </div>
+      </div>
+
+      <p class="text-[11px] text-secondary mb-3">
+        Quota/latency figures are Google's Orchestrator average vs a single-model Carbon path. Main blog cites Terminal-Bench <strong>4.0</strong>; Antigravity blog cites <strong>4.1</strong> for the same -24% / -19% pair - treat as vendor-reported, not a single public leaderboard row.
+      </p>
+      <p class="text-[11px] text-secondary mb-0">
+        Hydrogen is also the <strong>default model</strong> for the Antigravity Managed Agent. Parallel setups: Carbon coordinates; Hydrogen powers worker + verifier agents in isolated workspaces.
+      </p>
+    </div>
+
+    <!-- Thinking levels -->
+    <div class="max-w-3xl mb-10 md:mb-12">
+      <h2 class="text-lg font-bold text-foreground mb-3 flex items-center gap-2">
+        <span class="text-cyan-400 font-mono text-sm">#</span> Four Thinking Levels
+      </h2>
+      <p class="text-sm text-secondary leading-relaxed mb-5">
+        Default is <code class="text-xs">high</code>. New knob: <code class="text-xs">xhigh</code>. Pick the lowest level that clears your eval bar.
+      </p>
+
+      <div class="space-y-2 mb-5">
+        <div class="rounded-xl border border-border bg-elevated p-3 flex items-center gap-3 viz-card">
+          <div class="w-16 shrink-0 text-[10px] font-mono text-secondary text-center">low</div>
+          <div class="flex-1 h-2.5 rounded-full bg-border overflow-hidden"><div class="bar-fill h-full rounded-full bg-cyan-400/40" style="width:25%"></div></div>
+          <div class="w-40 shrink-0 text-[10px] text-secondary text-right">fast chat / throughput</div>
+        </div>
+        <div class="rounded-xl border border-border bg-elevated p-3 flex items-center gap-3 viz-card">
+          <div class="w-16 shrink-0 text-[10px] font-mono text-secondary text-center">medium</div>
+          <div class="flex-1 h-2.5 rounded-full bg-border overflow-hidden"><div class="bar-fill h-full rounded-full bg-cyan-400/60" style="width:45%"></div></div>
+          <div class="w-40 shrink-0 text-[10px] text-secondary text-right">live UI / tool latency</div>
+        </div>
+        <div class="rounded-xl border border-cyan-500/40 bg-cyan-500/10 p-3 flex items-center gap-3 viz-card">
+          <div class="w-16 shrink-0 text-[10px] font-mono text-cyan-400 text-center font-bold">high</div>
+          <div class="flex-1 h-2.5 rounded-full bg-border overflow-hidden"><div class="bar-fill h-full rounded-full bg-cyan-400" style="width:70%"></div></div>
+          <div class="w-40 shrink-0 text-[10px] text-cyan-400 text-right">default · most tasks</div>
+        </div>
+        <div class="rounded-xl border border-border bg-elevated p-3 flex items-center gap-3 viz-card">
+          <div class="w-16 shrink-0 text-[10px] font-mono text-secondary text-center">xhigh</div>
+          <div class="flex-1 h-2.5 rounded-full bg-border overflow-hidden"><div class="bar-fill h-full rounded-full bg-cyan-400" style="width:95%"></div></div>
+          <div class="w-40 shrink-0 text-[10px] text-secondary text-right">hard multi-step only</div>
+        </div>
+      </div>
+
+      <div class="rounded-xl border border-cyan-500/20 bg-[#161b22] p-4 md:p-5 overflow-x-auto mb-3">
+        <div class="text-[10px] font-mono text-cyan-400 font-bold mb-3">API KNOB</div>
+        <pre class="text-[11px] font-mono leading-relaxed" set:html={thinkingSnippet}></pre>
+      </div>
+      <p class="text-[11px] text-secondary mb-0">
+        Artificial Analysis Intelligence Index (Google-cited): <strong>51</strong> at default high vs Argon <strong>50</strong>; <strong>54</strong> at xhigh. Treat as one vendor-cited index, not a universal ranking.
+      </p>
+    </div>
+
+    <!-- Numbers -->
+    <div class="max-w-3xl mb-10 md:mb-12">
+      <h2 class="text-lg font-bold text-foreground mb-3 flex items-center gap-2">
+        <span class="text-cyan-400 font-mono text-sm">#</span> The Numbers (Google-Reported)
+      </h2>
+      <p class="text-sm text-secondary leading-relaxed mb-5">
+        Standalone upgrade claims vs Gemini 3.8 Flash unless noted. Cite as Google / DeepMind.
+      </p>
+
+      <div class="rounded-xl border border-border bg-elevated p-4 md:p-5 mb-5">
+        <div class="text-[10px] font-mono text-secondary mb-4">VS 3.8 FLASH</div>
+        <div class="space-y-3">
+          <div>
+            <div class="flex justify-between text-[11px] mb-1">
+              <span class="text-foreground/80">Task speed at high default</span>
+              <span class="font-mono text-cyan-400">2.5x faster</span>
+            </div>
+            <div class="h-2.5 rounded-full bg-border overflow-hidden">
+              <div class="bar-fill h-full rounded-full bg-cyan-400" style="width:80%"></div>
+            </div>
+          </div>
+          <div>
+            <div class="flex justify-between text-[11px] mb-1">
+              <span class="text-foreground/80">Terminal-Bench 4.1</span>
+              <span class="font-mono text-cyan-400">57% vs 18.2%</span>
+            </div>
+            <div class="h-2.5 rounded-full bg-border overflow-hidden">
+              <div class="bar-fill h-full rounded-full bg-cyan-400/80" style="width:57%"></div>
+            </div>
+          </div>
+          <div>
+            <div class="flex justify-between text-[11px] mb-1">
+              <span class="text-foreground/80">Fabricated claims</span>
+              <span class="font-mono text-cyan-400">&gt;5x fewer</span>
+            </div>
+            <div class="h-2.5 rounded-full bg-border overflow-hidden">
+              <div class="bar-fill h-full rounded-full bg-cyan-400/60" style="width:85%"></div>
+            </div>
+            <p class="text-[9px] text-secondary mt-1 mb-0">Flags missing context instead of guessing (Google).</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-2 md:grid-cols-4 gap-3 mb-5">
+        <div class="rounded-xl border border-cyan-500/25 bg-cyan-500/[0.03] p-3 text-center viz-card">
+          <div class="text-lg font-bold text-cyan-400">13.5%</div>
+          <div class="text-[9px] text-secondary font-mono mt-1">SWE-sweep</div>
+        </div>
+        <div class="rounded-xl border border-cyan-500/25 bg-cyan-500/[0.03] p-3 text-center viz-card">
+          <div class="text-lg font-bold text-cyan-400">71.6%</div>
+          <div class="text-[9px] text-secondary font-mono mt-1">Agents' Last Exam</div>
+        </div>
+        <div class="rounded-xl border border-cyan-500/25 bg-cyan-500/[0.03] p-3 text-center viz-card">
+          <div class="text-lg font-bold text-cyan-400">53.4%</div>
+          <div class="text-[9px] text-secondary font-mono mt-1">MKA multimodal</div>
+        </div>
+        <div class="rounded-xl border border-cyan-500/25 bg-cyan-500/[0.03] p-3 text-center viz-card">
+          <div class="text-lg font-bold text-cyan-400">#5</div>
+          <div class="text-[9px] text-secondary font-mono mt-1">Agent Arena</div>
+        </div>
+      </div>
+
+      <div class="rounded-xl border border-yellow-500/25 bg-yellow-500/[0.04] p-4">
+        <div class="text-[10px] font-mono text-yellow-400 font-bold mb-2">DO NOT OVERCLAIM</div>
+        <p class="text-[11px] text-foreground/70 mb-0">Not "beats every frontier model." Not independent Terminal-Bench leaderboard proof. Partner latency claims (2x-2.8x vs Flash, 12-23% fewer tokens) are Google-reported early testing - measure on your repo.</p>
+      </div>
+    </div>
+
+    <!-- Pricing -->
+    <div class="max-w-3xl mb-10 md:mb-12">
+      <h2 class="text-lg font-bold text-foreground mb-3 flex items-center gap-2">
+        <span class="text-cyan-400 font-mono text-sm">#</span> Pricing Snapshot
+      </h2>
+      <p class="text-sm text-secondary leading-relaxed mb-5">
+        Flat across the entire 1M window. Thinking tokens count as output.
+      </p>
+
+      <div class="rounded-xl border border-border overflow-hidden mb-4 hidden md:block">
+        <table class="w-full text-sm">
+          <thead>
+            <tr class="bg-elevated text-left">
+              <th class="px-4 py-3 text-[10px] font-mono text-secondary">Item</th>
+              <th class="px-4 py-3 text-[10px] font-mono text-secondary">Paid tier</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-border">
+            <tr>
+              <td class="px-4 py-3 text-xs text-foreground">Input</td>
+              <td class="px-4 py-3 font-mono text-cyan-400 text-xs">$1.50 / 1M</td>
+            </tr>
+            <tr>
+              <td class="px-4 py-3 text-xs text-foreground">Cached input (implicit, ≥4,096 tok)</td>
+              <td class="px-4 py-3 font-mono text-cyan-400 text-xs">$0.075 / 1M (95% off)</td>
+            </tr>
+            <tr>
+              <td class="px-4 py-3 text-xs text-foreground">Output + thinking</td>
+              <td class="px-4 py-3 font-mono text-cyan-400 text-xs">$7.50 / 1M</td>
+            </tr>
+            <tr>
+              <td class="px-4 py-3 text-xs text-foreground">Free tier</td>
+              <td class="px-4 py-3 font-mono text-secondary text-xs">Yes (rate-limited)</td>
+            </tr>
+            <tr>
+              <td class="px-4 py-3 text-xs text-foreground">Explicit cachedContents</td>
+              <td class="px-4 py-3 font-mono text-secondary text-xs">Removed - migrate off</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="md:hidden space-y-2 mb-4">
+        <div class="rounded-lg border border-cyan-500/25 bg-cyan-500/[0.03] p-3 flex justify-between"><span class="text-[11px] text-foreground">Input</span><span class="font-mono text-cyan-400 text-[11px]">$1.50/1M</span></div>
+        <div class="rounded-lg border border-cyan-500/25 bg-cyan-500/[0.03] p-3 flex justify-between"><span class="text-[11px] text-foreground">Output + thinking</span><span class="font-mono text-cyan-400 text-[11px]">$7.50/1M</span></div>
+        <div class="rounded-lg border border-border p-3 flex justify-between"><span class="text-[11px] text-foreground">Cached input</span><span class="font-mono text-secondary text-[11px]">$0.075/1M</span></div>
+      </div>
+
+      <p class="text-[11px] text-secondary mb-0">Migrate checklist: model ID → <code class="text-[10px]">gemini-4-hydrogen</code>; drop temperature/top_p/top_k; raise low max_output_tokens caps; use background long decode past 64K.</p>
+    </div>
+
+    <!-- Try -->
+    <div class="max-w-3xl mb-10 md:mb-12">
+      <h2 class="text-lg font-bold text-foreground mb-3 flex items-center gap-2">
+        <span class="text-cyan-400 font-mono text-sm">#</span> Try / Experiment
+      </h2>
+      <p class="text-sm text-secondary leading-relaxed mb-5">
+        Public surfaces - no GPU cluster required.
+      </p>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-3 mb-5">
+        <a href="https://aistudio.google.com/" target="_blank" rel="noopener noreferrer" class="rounded-xl border border-cyan-500/40 bg-cyan-500/10 p-4 try-card block hover:border-cyan-400 transition-colors">
+          <div class="text-[10px] font-mono text-cyan-400 font-bold mb-2">PATH A · ZERO SETUP</div>
+          <div class="text-sm font-bold text-foreground mb-1">Google AI Studio</div>
+          <p class="text-[11px] text-secondary mb-0">Pick <code class="text-[10px]">gemini-4-hydrogen</code> in the model dropdown. Free tier available.</p>
+        </a>
+        <a href="https://aistudio.google.com/docs/whats-new-gemini-4-hydrogen" target="_blank" rel="noopener noreferrer" class="rounded-xl border border-border bg-elevated p-4 try-card block hover:border-cyan-500/30 transition-colors">
+          <div class="text-[10px] font-mono text-secondary font-bold mb-2">PATH B · API</div>
+          <div class="text-sm font-bold text-foreground mb-1">Interactions quickstart</div>
+          <p class="text-[11px] text-secondary mb-0">Swap model string from 3.8 Flash. Docs include migration checklist.</p>
+        </a>
+      </div>
+
+      <div class="rounded-xl border border-cyan-500/20 bg-[#161b22] p-4 md:p-5 overflow-x-auto mb-4">
+        <div class="text-[10px] font-mono text-cyan-400 font-bold mb-3">MINIMAL CALL (DOCS SHAPE)</div>
+        <pre class="text-[11px] font-mono leading-relaxed" set:html={quickstart}></pre>
+      </div>
+
+      <div class="rounded-xl border border-border bg-elevated p-4">
+        <div class="text-[10px] font-mono text-secondary font-bold mb-2">PATH C · ANTIGRAVITY</div>
+        <p class="text-[11px] text-foreground/70 mb-0">Paid Google AI Pro / Ultra get standalone Hydrogen. Orchestrator (Argon) on Pro + Ultra; Orchestrator (Carbon) on Ultra only (Antigravity blog). Managed Agent defaults to Hydrogen.</p>
+      </div>
+    </div>
+
+    <!-- Decision -->
+    <div class="max-w-3xl mb-10 md:mb-12">
+      <h2 class="text-lg font-bold text-foreground mb-3 flex items-center gap-2">
+        <span class="text-cyan-400 font-mono text-sm">#</span> When To Reach For It
+      </h2>
+      <p class="text-sm text-secondary leading-relaxed mb-5">
+        One model string for most Flash workloads. Frontier models still own the hardest planning.
+      </p>
+
+      <div class="rounded-xl border border-border overflow-hidden mb-4 hidden md:block">
+        <table class="w-full text-sm">
+          <thead>
+            <tr class="bg-elevated text-left">
+              <th class="px-4 py-3 text-[10px] font-mono text-secondary w-28">Signal</th>
+              <th class="px-4 py-3 text-[10px] font-mono text-secondary">Use Hydrogen</th>
+              <th class="px-4 py-3 text-[10px] font-mono text-secondary">Use Carbon / Argon</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-border">
+            <tr>
+              <td class="px-4 py-3 text-xs font-bold text-foreground">Job</td>
+              <td class="px-4 py-3 text-secondary text-xs">Repo edits, tests, UI iteration, parallel workers</td>
+              <td class="px-4 py-3 text-secondary text-xs">Architecture, hard debug, science / cyber</td>
+            </tr>
+            <tr>
+              <td class="px-4 py-3 text-xs font-bold text-foreground">Cost</td>
+              <td class="px-4 py-3 text-secondary text-xs">Need Flash-class spend + free tier</td>
+              <td class="px-4 py-3 text-secondary text-xs">Budget for frontier token burn</td>
+            </tr>
+            <tr>
+              <td class="px-4 py-3 text-xs font-bold text-foreground">Stack</td>
+              <td class="px-4 py-3 text-secondary text-xs">On 3.8 Flash / Gemini API already</td>
+              <td class="px-4 py-3 text-secondary text-xs">Already locked on Argon/Carbon evals</td>
+            </tr>
+            <tr>
+              <td class="px-4 py-3 text-xs font-bold text-foreground">Combo</td>
+              <td class="px-4 py-3 text-secondary text-xs" colspan="2">Orchestrator: Carbon plans, Hydrogen executes - near-Carbon quality at lower quota</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="md:hidden space-y-2">
+        <div class="rounded-lg border border-cyan-500/25 bg-cyan-500/[0.03] p-3">
+          <div class="text-[10px] font-mono text-cyan-400 mb-1">USE HYDROGEN</div>
+          <p class="text-[11px] text-secondary mb-0">Everyday coding, tools, Flash migration, Orchestrator workers.</p>
+        </div>
+        <div class="rounded-lg border border-border p-3">
+          <div class="text-[10px] font-mono text-secondary mb-1">USE CARBON / ARGON</div>
+          <p class="text-[11px] text-secondary mb-0">Hardest long-horizon planning. Or pair via Orchestrator.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Bottom Line -->
+    <div class="rounded-xl border border-cyan-500/20 bg-cyan-500/[0.03] p-4 md:p-6 max-w-3xl mb-8 md:mb-10">
+      <span class="text-xs font-mono text-cyan-400 font-bold">// Bottom Line</span>
+      <p class="text-sm text-foreground/90 leading-relaxed mt-3 mb-0">
+        <strong>Hydrogen is Gemini 4 for the workhorse lane</strong> - flat $1.50 / $7.50, free tier, four thinking levels, and an Orchestrator that spends Carbon only when the plan breaks. Treat Google's 2.5x / 57% Terminal-Bench / AA Index numbers as vendor claims, flip the model ID in AI Studio, and run your own Flash migration eval before rewriting prompts. Soft sequel to Argon - different job, same family.
+      </p>
+    </div>
+
+    <div class="max-w-3xl mb-8 md:mb-10 flex flex-col sm:flex-row gap-3">
+      <a href="https://aistudio.google.com/" target="_blank" rel="noopener noreferrer" class="flex-1 inline-flex items-center justify-center gap-2 px-4 py-3 rounded-xl bg-cyan-500/15 border border-cyan-500/40 text-sm font-mono text-cyan-300 hover:bg-cyan-500/25 transition-colors">
+        Try in AI Studio
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
+      </a>
+      <a href="https://aistudio.google.com/docs/whats-new-gemini-4-hydrogen" target="_blank" rel="noopener noreferrer" class="flex-1 inline-flex items-center justify-center gap-2 px-4 py-3 rounded-xl border border-border text-sm font-mono text-secondary hover:text-cyan-400 hover:border-cyan-500/30 transition-colors">
+        API + migration docs
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
+      </a>
+    </div>
+
+    <NextEpisodeTeaser current={66} />
+
+    <div class="max-w-3xl mt-10 flex flex-col sm:flex-row items-center justify-between gap-4 p-5 rounded-xl border border-border bg-elevated">
+      <div>
+        <p class="text-sm font-semibold text-foreground mb-0.5">Enjoyed this?</p>
+        <p class="text-xs text-secondary">New episodes Mon, Wed, Sat.</p>
+      </div>
+      <div class="flex items-center gap-3">
+        <a href="/series/demystifying-ai" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg border border-border text-xs text-secondary hover:text-cyan-400 hover:border-cyan-500/30 transition-colors">All Episodes</a>
+        <a href="https://www.linkedin.com/in/mohdimran-khan/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-cyan-500/10 border border-cyan-500/20 text-xs text-cyan-400 hover:bg-cyan-500/20 transition-colors">
+          <svg class="w-3.5 h-3.5" fill="currentColor" viewBox="0 0 24 24"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+          Follow
+        </a>
+      </div>
+    </div>
+
+  </article>
+</BaseLayout>

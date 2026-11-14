@@ -788,7 +788,19 @@
     "day": "Sat",
     "date": "Dec 5",
     "readTime": "5 min",
-    "published": false,
+    "published": true,
     "image": "/series/ep66-gemini-4-hydrogen.png"
+  },
+  {
+    "number": 67,
+    "slug": "chatgpt-wallet",
+    "title": "ChatGPT Wallet: Agents Pay Without the Real Card",
+    "hook": "OpenAI's ChatGPT Wallet lets dots check out after Face ID - networks mint a payment token so the agent never sees the real card.",
+    "category": "hot-topic",
+    "day": "Mon",
+    "date": "Dec 7",
+    "readTime": "5 min",
+    "published": false,
+    "image": "/series/ep67-chatgpt-wallet.png"
   }
 ]
