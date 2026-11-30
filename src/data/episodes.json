@@ -754,5 +754,17 @@
     "readTime": "5 min",
     "published": true,
     "image": "/series/ep63-elevenlabs-scribe-v3-live.png"
+  },
+  {
+    "number": 64,
+    "slug": "openai-agent-builder-shutdown",
+    "title": "OpenAI Kills Agent Builder and Evals on Nov 30",
+    "hook": "Same day this episode ships: Agent Builder, the Evals dashboard/API, and reusable prompts shut down. Migrate to Agents SDK / Promptfoo - or Builder-backed agents break.",
+    "category": "hot-topic",
+    "day": "Mon",
+    "date": "Nov 30",
+    "readTime": "5 min",
+    "published": true,
+    "image": "/series/ep64-openai-agent-builder-shutdown.png"
   }
 ]
