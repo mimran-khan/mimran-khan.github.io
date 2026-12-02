@@ -776,7 +776,7 @@
       "branch": "release/ep65",
       "slug": "resmem-parametric",
       "title": "ResMem: Turn Retrieval Into Model Weights",
-      "status": "pending",
+      "status": "published",
       "release_date": "2026-12-02",
       "linkedin_post": "Episode 65: 5-minute read. Zero fluff : ResMem: Turn Retrieval Into Model Weights\n\nResMem (arXiv 2611.00450) distills BM25-retrieved evidence into a logit residual on frozen Mistral-7B. Decode is retrieval-free: softmax(z_B + γ s).\n\nKey findings:\n- Teacher-construction storage: 602 → 32 GiB (94.7% cut) vs kNN pipeline on Wiki subset - not inference VRAM\n- Mean F1 32.83 → 34.48; 21% fewer harms vs MLP Memory\n- ~1.54B trainable memory; base frozen\n- Try: GitHub + HF weights - needs ≥24 GB GPU (no Colab)\n\nThe takeaway? Mechanism + cheaper construction. Modest QA lift. Don't sell 94.7% as \"cheaper RAG at decode.\"\n\nhttps://mimran-khan.github.io/series/demystifying-ai/resmem-parametric\n\n<< Demystifying AI in 5 Minutes\nResearch papers, hot topics, new releases. Three times a week (Mon/Wed/Sat). Built for engineers who ship. >>\n\n#AgenticAI #AI #MachineLearning #LLMs #SoftwareEngineering #ResMem #RAG #ParametricMemory #Research #Mistral",
       "hook": "ResMem distills retrieved evidence into a parametric logit residual - 94.7% less teacher-construction storage than a kNN memory pipeline.",
@@ -784,14 +784,16 @@
       "day": "Wed",
       "date": "Dec 2",
       "readTime": "5 min",
-      "image": "/series/ep65-resmem-parametric.png"
+      "image": "/series/ep65-resmem-parametric.png",
+      "published_on": "2026-12-02",
+      "tag": "release/ep65"
     },
     {
       "ep": 66,
       "branch": "release/ep66",
       "slug": "gemini-4-hydrogen",
       "title": "Gemini 4 Hydrogen: Frontier Coding at Flash Prices",
-      "status": "queued",
+      "status": "pending",
       "release_date": "2026-12-05",
       "linkedin_post": "Episode 66: 5-minute read. Zero fluff : Gemini 4 Hydrogen: Frontier Coding at Flash Prices\n\nGoogle shipped gemini-4-hydrogen on Nov 12 - Flash-class Gemini 4 for everyday coding and agents. Soft sequel to EP45 Argon: speed/price/Orchestrator, not Chrome lore.\n\nKey findings:\n- Flat $1.50 / $7.50 per 1M across full 1M context; cached input $0.075; free tier on API/AI Studio\n- Google: 2.5x vs 3.8 Flash at high; Terminal-Bench 4.1 57% vs 18.2%; fabricated claims >5x fewer\n- Thinking: low / medium / high (default) / xhigh\n- Orchestrator (Carbon↔Hydrogen): near-Carbon success, -24% quota, -19% faster (vendor; TB 4.0/4.1 cite split)\n- Try: AI Studio model dropdown - no GPU needed\n\nThe takeaway? Workhorse Gemini 4. Measure on your Flash migration before rewriting prompts. Recheck week-of Dec 5 if a hotter Sat headline lands.\n\nhttps://mimran-khan.github.io/series/demystifying-ai/gemini-4-hydrogen\n\n<< Demystifying AI in 5 Minutes\nResearch papers, hot topics, new releases. Three times a week (Mon/Wed/Sat). Built for engineers who ship. >>\n\n#AgenticAI #AI #MachineLearning #LLMs #SoftwareEngineering #Gemini4 #Hydrogen #GoogleDeepMind #Antigravity #NewRelease",
       "hook": "Google's fast Gemini 4 for everyday coding and agents: $1.50 / $7.50 per 1M tokens, 1M context, Orchestrator with Carbon.",
