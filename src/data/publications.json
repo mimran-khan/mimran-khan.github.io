@@ -1,5 +1,196 @@
 [
   {
+    "slug": "well-typed-agents",
+    "title": "Well-Typed Agents Don't Deadlock: Session Types for MCP and A2A Composition",
+    "shortTitle": "Well-Typed Agents Don't Deadlock",
+    "paperId": "DAI 2026",
+    "doi": "10.1145/3872292.3872373",
+    "venue": "ACM · 2026 · DAI 2026 · HONG KONG",
+    "role": "First author",
+    "authors": "Mohammed Imran Khan¹,², Manju Khanna², Abhishek Shivkumar³, Tuhin Sharma¹, Adinarayana Sakala⁴, Nirav Kumar¹",
+    "affiliations": "¹ IBM, Bengaluru, Karnataka, India · ² Amrita School of Computing, Amrita Vishwa Vidyapeetham, Bengaluru, Karnataka, India · ³ IBM, London, United Kingdom · ⁴ IBM, Lowell, MA, USA",
+    "hook": "Verify the composition, not only each protocol.",
+    "summary": "MCP lets agents call tools. A2A lets agents hand work to other agents. Real systems stack both - and that stack can deadlock with no error raised. SessionStack types the whole composition, checks three simple conditions before deploy, and watches live traffic so a bad message cannot slip past unnoticed.",
+    "abstract": "Most multi-agent systems already mix MCP (agent-to-tool) and A2A (agent-to-agent). Alone, each protocol looks fine. Together, they can create circular waits that neither layer reports. SessionStack models both as session types, proves that well-typed coherent stacks stay deadlock-free under fair scheduling, and ships a linear-time checker plus a runtime monitor (0.8 µs median per message). On three controlled scenarios it finds all 10 injected violations with zero false positives. On 10 topologies from LangGraph, CrewAI, AutoGen, Semantic Kernel, Google ADK, and the A2A reference, it flags circular delegation in 6 of 10 - with analysis under a millisecond, and under 17 ms even at 500 agents.",
+    "problem": "Take a common pattern: Agent A asks Agent B to search. B calls a search tool via MCP, then asks A to analyze the results. A is still waiting on B. B is now waiting on A. Both freeze. MCP logged a successful tool call. A2A logged a valid task. No alarm fires. Checking each protocol in isolation cannot see this failure - it only appears when the stack is composed.",
+    "approach": "SessionStack treats every MCP tool call and every A2A delegation as a typed conversation (sends and receives). Tool calls are nested inside the A2A working phase so one type covers the full stack. Before deploy, three checks run: the delegation graph has no cycles (DC-1), every tool session can finish (DC-2), and every delegated task can complete or fail (DC-3). If all three pass, the stack is deadlock-free under fair scheduling. A tiny runtime monitor then tracks each live session and raises on the first off-script message.",
+    "contributions": [
+      "A formal model of MCP + A2A as one typed stack - with a proof that well-typed steps stay well-typed",
+      "Delegation coherence: three decidable checks that guarantee deadlock freedom and progress",
+      "A linear-time deploy-time checker, plus a runtime monitor at 0.8 µs median per message",
+      "Evidence on injected deadlocks and on 10 real topologies from six agent frameworks"
+    ],
+    "method": [
+      "Inputs at deploy time: MCP tool manifests, A2A Agent Cards, and the declared who-delegates-to-whom graph",
+      "Static check: build the graph, run DC-1 / DC-2 / DC-3, return SAFE or a report with the cycle and a suggested fix",
+      "Runtime: keep a cursor in each session type; raise ProtocolViolation on the first mismatched message",
+      "Benchmarks: 3 scenarios with known deadlocks (10 injected violations) + 10 topologies from LangGraph, CrewAI, AutoGen, Semantic Kernel, Google ADK, and A2A reference",
+      "Scale test: random graphs up to 500 agents and 25,156 edges"
+    ],
+    "results": [
+      {
+        "value": "10/10",
+        "label": "injected violations found - zero false positives"
+      },
+      {
+        "value": "6/10",
+        "label": "real framework topologies with a delegation cycle"
+      },
+      {
+        "value": "0.8 µs",
+        "label": "median cost to check one live message"
+      },
+      {
+        "value": "<17 ms",
+        "label": "full static check at 500 agents"
+      }
+    ],
+    "findings": [
+      "Composition deadlocks are silent: MCP and A2A can both look healthy while agents wait on each other forever.",
+      "If the three coherence checks pass, the stack is deadlock-free under fair scheduling (Theorem 3.11) and makes progress (Corollary 3.12).",
+      "The checker recovered all 10 planted violations across three scenarios, with no false alarms.",
+      "6 of 10 open-source topologies already contain a circular delegation structure. That is a risk flag, not proof a hang happens on every run - many frameworks hide it with max_turns and timeouts.",
+      "The check is cheap enough for CI: about 26 µs median on the scenarios, under 17 ms at 500 agents. The runtime monitor adds 0.8 µs median per message."
+    ],
+    "tags": [
+      {
+        "label": "SessionStack",
+        "detail": "type the MCP + A2A stack together"
+      },
+      {
+        "label": "Three checks",
+        "detail": "no cycles, tools finish, tasks return"
+      },
+      {
+        "label": "Deploy checker",
+        "detail": "linear-time SAFE-or-fix report"
+      },
+      {
+        "label": "Live monitor",
+        "detail": "0.8 µs per message guardrail"
+      }
+    ],
+    "paperUrl": "https://camps.aptaracorp.com/ACM_PMS/PMS/ACM/DAI2026/81/be7988c1-e999-11f1-949e-16ffef0ebbf1/OUT/dai2026-81.html",
+    "readLabel": "Read preprint",
+    "venueLogo": "/research/dai2026-logo.png?v=3",
+    "venueLogoAlt": "DAI 2026 · Hong Kong",
+    "venueLogoOnDark": true,
+    "figuresIntro": "Figures from the DAI 2026 paper - the protocol stack, the silent deadlock, how types compose, the deploy pipeline, a real cycle, and how fast the checker scales. Click any figure to enlarge.",
+    "publishedDate": "2026-11-29",
+    "keywords": "DAI 2026, SessionStack, session types, MCP, A2A, deadlock freedom, multi-agent systems, ACM",
+    "slides": "/research/slides/dai2026-sessionstack.pptx?v=1",
+    "slideCount": 6,
+    "video": {
+      "status": "ready",
+      "title": "Well-Typed Agents Don't Deadlock",
+      "note": "A walkthrough of SessionStack: why MCP + A2A can deadlock silently, the three deploy-time checks, and the live monitor.",
+      "src": "/research/videos/well-typed-agents-explainer.mp4"
+    },
+    "pipeline": [
+      {
+        "step": "Describe the stack",
+        "detail": "Type MCP tools and A2A tasks as conversations"
+      },
+      {
+        "step": "Run three checks",
+        "detail": "No cycles, tools can finish, tasks can return"
+      },
+      {
+        "step": "Deploy if SAFE",
+        "detail": "Otherwise get the cycle and a suggested fix"
+      },
+      {
+        "step": "Watch live traffic",
+        "detail": "Flag the first message that leaves its type"
+      }
+    ],
+    "figures": [
+      {
+        "id": "Fig. 1",
+        "src": "/research/figures/sessionstack/fig1.jpg",
+        "title": "Two-layer protocol stack",
+        "caption": "A2A connects agents. MCP connects an agent to a tool. The risk sits at the join - failure modes that neither protocol sees alone."
+      },
+      {
+        "id": "Fig. 2",
+        "src": "/research/figures/sessionstack/fig2.jpg",
+        "title": "Circular delegation deadlock",
+        "caption": "A delegates to B; B later delegates back to A. Both wait forever. MCP and A2A still report success - no protocol-level error."
+      },
+      {
+        "id": "Fig. 3",
+        "src": "/research/figures/sessionstack/fig3.jpg",
+        "title": "MCP inlined into A2A",
+        "caption": "Tool-call sessions (Call then Result) sit inside the A2A working phase, so one session type covers the full stack."
+      },
+      {
+        "id": "Fig. 4",
+        "src": "/research/figures/sessionstack/fig4.jpg",
+        "title": "SessionStack pipeline",
+        "caption": "At deploy: manifests, Agent Cards, and declared delegations go through static phases 1-4. At runtime: a monitor tracks each live session."
+      },
+      {
+        "id": "Fig. 5",
+        "src": "/research/figures/sessionstack/fig5.jpg",
+        "title": "Research Assistant delegation graph",
+        "caption": "Dashed back-edges form two cycles: Analysis to Search, and Synthesis to Orchestrator. Those are the DC-1 failures the checker reports."
+      },
+      {
+        "id": "Fig. 6",
+        "src": "/research/figures/sessionstack/fig6.jpg",
+        "title": "Analysis time vs system size",
+        "caption": "Log-log plot. Cost grows roughly with graph size. A 500-agent / 25,156-edge case finishes in under 17 ms."
+      }
+    ],
+    "presenter": "Mohammed Imran Khan",
+    "authorList": [
+      {
+        "name": "Mohammed Imran Khan",
+        "aff": "1,2",
+        "presenter": true
+      },
+      {
+        "name": "Manju Khanna",
+        "aff": "2"
+      },
+      {
+        "name": "Abhishek Shivkumar",
+        "aff": "3"
+      },
+      {
+        "name": "Tuhin Sharma",
+        "aff": "1"
+      },
+      {
+        "name": "Adinarayana Sakala",
+        "aff": "4"
+      },
+      {
+        "name": "Nirav Kumar",
+        "aff": "1"
+      }
+    ],
+    "affiliationList": [
+      {
+        "id": "1",
+        "label": "IBM, Bengaluru, Karnataka, India"
+      },
+      {
+        "id": "2",
+        "label": "Amrita School of Computing, Amrita Vishwa Vidyapeetham, Bengaluru, Karnataka, India"
+      },
+      {
+        "id": "3",
+        "label": "IBM, London, United Kingdom"
+      },
+      {
+        "id": "4",
+        "label": "IBM, Lowell, MA, USA"
+      }
+    ],
+    "citation": "Mohammed Imran Khan, Manju Khanna, Abhishek Shivkumar, Tuhin Sharma, Adinarayana Sakala, and Nirav Kumar. 2026. Well-Typed Agents Don't Deadlock: Session Types for MCP and A2A Composition. In The 8th International Conference on Distributed Artificial Intelligence (DAI 2026), November 29 - December 02, 2026, Hong Kong SAR, China. ACM, New York, NY, USA, 8 pages. https://doi.org/10.1145/3872292.3872373"
+  },
+  {
     "slug": "pvc-shadow-plant",
     "title": "Propose-Validate-Correct Shadow-Plant Architecture for Safe AI Agents in Process Operations",
     "shortTitle": "PVC Shadow-Plant Architecture",
@@ -70,7 +261,14 @@
         "detail": "orchestration of the PVC loop"
       }
     ],
-    "onepetro": "https://onepetro.org/SPEADIP/proceedings/26ADIP/26ADIP/D021S080R001/809309",
+    "paperUrl": "https://onepetro.org/SPEADIP/proceedings/26ADIP/26ADIP/D021S080R001/809309",
+    "readLabel": "Read on OnePetro",
+    "venueLogo": "/research/adipec-adnoc-white.png?v=2",
+    "venueLogoAlt": "ADIPEC · ADNOC Host",
+    "venueLogoOnDark": true,
+    "figuresIntro": "Exact figures extracted from the SPE manuscript - architecture, heatmaps, completion, wall time, and the rest. Click any figure to enlarge.",
+    "publishedDate": "2026-11-02",
+    "keywords": "SPE-235393-MS, PVC, shadow plant, AI agents, process safety, ADIPEC 2026",
     "slides": "/research/slides/spe-235393-pvc.pptx?v=3",
     "slideCount": 15,
     "video": {
@@ -253,7 +451,14 @@
         "detail": "20 CSTR scenarios"
       }
     ],
-    "onepetro": "https://onepetro.org/SPEADIP/proceedings/26ADIP/26ADIP/D021S080R007/809915",
+    "paperUrl": "https://onepetro.org/SPEADIP/proceedings/26ADIP/26ADIP/D021S080R007/809915",
+    "readLabel": "Read on OnePetro",
+    "venueLogo": "/research/adipec-adnoc-white.png?v=2",
+    "venueLogoAlt": "ADIPEC · ADNOC Host",
+    "venueLogoOnDark": true,
+    "figuresIntro": "Exact figures extracted from the SPE manuscript - architecture, heatmaps, completion, wall time, and the rest. Click any figure to enlarge.",
+    "publishedDate": "2026-11-02",
+    "keywords": "SPE-236401-MS, Bounded Autonomy, AI agents, process safety, ADIPEC 2026",
     "slides": "/research/slides/spe-236401-bounded-autonomy.pptx?v=3",
     "slideCount": 10,
     "video": {

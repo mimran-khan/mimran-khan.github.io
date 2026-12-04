@@ -20,6 +20,11 @@ import adipecTitleSlide from '../assets/images/speaking/adipec-title-slide.jpg';
 import adipecPodium from '../assets/images/speaking/adipec-podium.jpg';
 import adipecEposter from '../assets/images/speaking/adipec-eposter.jpg';
 import adipecSpeakerBadge from '../assets/images/speaking/adipec-speaker-badge.jpg';
+import daiTalk from '../assets/images/speaking/dai-talk.jpg';
+import daiPoster from '../assets/images/speaking/dai-poster.jpg';
+import daiBanquet from '../assets/images/speaking/dai-banquet.jpg';
+import daiReception from '../assets/images/speaking/dai-reception.jpg';
+import daiGalbot from '../assets/images/speaking/dai-galbot.jpg';
 
 // Work events
 import sgTranslations from '../assets/images/projects/servicegipfel-translations.png';
@@ -243,6 +248,27 @@ const workEvents: EventItem[] = [
 ];
 
 const publicEvents: EventItem[] = [
+  {
+    id: 'dai-2026',
+    title: 'DAI 2026 - Well-Typed Agents Don\'t Deadlock',
+    location: 'City University of Hong Kong',
+    date: 'Dec 2026',
+    type: 'Speaker',
+    category: 'public',
+    cover: daiTalk,
+    coverFit: 'contain',
+    images: [daiTalk, daiPoster, daiBanquet, daiReception, daiGalbot],
+    description: 'Presented SessionStack at DAI 2026 in Hong Kong - the 8th International Conference on Distributed Artificial Intelligence. The paper asks a practical question: when agents call tools with MCP and hand work to each other with A2A, who checks that the full stack cannot deadlock? SessionStack types that composition, runs three deploy-time checks, and watches live messages. Main session and poster both mattered - the questions after the talk were about what breaks when agents start delegating in production, not only calling tools in isolation.',
+    highlights: [
+      'Paper: Well-Typed Agents Don\'t Deadlock - Session Types for MCP and A2A Composition',
+      'Presented in the main programme and at the poster session, CityU Hong Kong (29 Nov - 2 Dec)',
+      'Theme: Agentic AI Goes Live - Science, Systems, and Societies',
+      'Core claim: verify the composition, not only each protocol',
+      'Co-authors: Manju Khanna, Abhishek Shivkumar, Tuhin Sharma, Adinarayana Sakala, and Nirav Kumar',
+      '<a href="/research/well-typed-agents" class="text-green hover:underline">Read more about the paper in detail</a>'
+    ],
+    tags: ['DAI 2026', 'ACM', 'Session Types', 'MCP', 'A2A', 'Agentic AI', 'IBM', 'Research', 'Speaker', 'Hong Kong']
+  },
   {
     id: 'adipec-2026',
     title: 'ADIPEC 2026 - SPE Technical Programme',

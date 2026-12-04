@@ -18,13 +18,21 @@ const chartAccent = 'violet';
 const accentText = 'text-violet-400';
 const accentBorder = 'hover:border-violet-400/40';
 const glow = 'from-violet-500/15 via-transparent to-transparent';
+const paperUrl = paper.paperUrl;
+const readLabel = paper.readLabel || 'Read paper';
+const venueLogo = paper.venueLogo || '/research/adipec-adnoc-white.png?v=2';
+const venueLogoAlt = paper.venueLogoAlt || 'Conference';
+const venueLogoOnDark = paper.venueLogoOnDark !== false;
+const figuresIntro = paper.figuresIntro || 'Exact figures from the manuscript. Click any figure to enlarge.';
+const publishedDate = paper.publishedDate || '2026-11-02';
+const keywords = paper.keywords || `${paper.paperId}, ${paper.shortTitle}, published research`;
 ---
 
 <BaseLayout
   title={paper.shortTitle}
   description={paper.abstract}
-  keywords={`${paper.paperId}, ${paper.shortTitle}, SPE, AI agents, process safety, published research`}
-  publishedDate="2026-11-02"
+  keywords={keywords}
+  publishedDate={publishedDate}
   articleSection="Research"
   articleTags={paper.tags.map((t) => t.label)}
 >
@@ -74,8 +82,8 @@ const glow = 'from-violet-500/15 via-transparent to-transparent';
         </div>
 
         <div class="flex flex-wrap items-center gap-3 mt-6 mb-6">
-          <a href={paper.onepetro} target="_blank" rel="noopener noreferrer" class="btn btn-primary text-sm">
-            Read on OnePetro
+          <a href={paperUrl} target="_blank" rel="noopener noreferrer" class="btn btn-primary text-sm">
+            {readLabel}
           </a>
           <a href="#explainer" data-play-explainer class="btn btn-secondary text-sm inline-flex items-center gap-2">
             <svg class="w-3.5 h-3.5" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
@@ -216,7 +224,7 @@ const glow = 'from-violet-500/15 via-transparent to-transparent';
           <p class="text-[10px] font-mono text-green mb-2">// Figures from the paper</p>
           <h2 class="text-xl sm:text-2xl font-bold text-foreground mb-2">Graphs as published</h2>
           <p class="text-sm text-secondary leading-relaxed">
-            Exact figures extracted from the SPE manuscript - architecture, heatmaps, completion, wall time, and the rest. Click any figure to enlarge.
+            {figuresIntro}
           </p>
         </div>
         <PaperFigures figures={paper.figures as any} accent={chartAccent} />
@@ -255,14 +263,14 @@ const glow = 'from-violet-500/15 via-transparent to-transparent';
 
       <div class="flex flex-wrap items-end justify-between gap-4 mb-10">
         <div class="flex flex-wrap items-center gap-3">
-          <a href={paper.onepetro} target="_blank" rel="noopener noreferrer" class="btn btn-primary text-sm">
-            Read on OnePetro
+          <a href={paperUrl} target="_blank" rel="noopener noreferrer" class="btn btn-primary text-sm">
+            {readLabel}
           </a>
         </div>
         <img
-          src="/research/adipec-adnoc-white.png?v=2"
-          alt="ADIPEC · ADNOC Host"
-          class="h-12 sm:h-14 w-auto opacity-95 shrink-0"
+          src={venueLogo}
+          alt={venueLogoAlt}
+          class={`h-12 sm:h-14 w-auto opacity-95 shrink-0 ${venueLogoOnDark ? '' : 'rounded-md bg-white p-1.5'}`}
           loading="lazy"
           decoding="async"
         />

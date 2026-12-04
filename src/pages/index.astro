@@ -432,11 +432,11 @@ const seriesComplete = !nextEpisode;
         </p>
       </div>
 
-      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+      <div class="grid grid-cols-2 gap-3 sm:gap-4">
         {publications.map((paper) => (
           <a
             href={`/research/${paper.slug}`}
-            class="group flex flex-col p-5 rounded-xl border border-border bg-elevated hover:border-violet-500/40 transition-all"
+            class="group flex flex-col h-full p-4 sm:p-5 rounded-xl border border-border bg-elevated hover:border-violet-500/40 transition-all"
           >
             <div class="flex flex-wrap items-center gap-2 mb-2">
               <span class="text-[10px] font-mono text-secondary">{paper.venue}</span>
@@ -467,9 +467,9 @@ const seriesComplete = !nextEpisode;
             <div class="flex items-center justify-between gap-3">
               <span class="text-[10px] font-mono text-violet-400/70 group-hover:text-violet-400 transition-colors shrink-0">Open paper →</span>
               <img
-                src="/research/adipec-adnoc-white.png?v=2"
-                alt="ADIPEC · ADNOC Host"
-                class="h-9 sm:h-10 w-auto max-w-[58%] object-contain object-right opacity-95 group-hover:opacity-100 transition-opacity"
+                src={paper.venueLogo || '/research/adipec-adnoc-white.png?v=2'}
+                alt={paper.venueLogoAlt || 'Conference'}
+                class={`h-9 sm:h-10 w-auto max-w-[58%] object-contain object-right opacity-95 group-hover:opacity-100 transition-opacity ${paper.venueLogoOnDark === false ? 'rounded bg-white p-1' : ''}`}
                 loading="lazy"
                 decoding="async"
               />
