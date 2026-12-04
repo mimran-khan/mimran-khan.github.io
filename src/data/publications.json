@@ -80,6 +80,12 @@
     "keywords": "DAI 2026, SessionStack, session types, MCP, A2A, deadlock freedom, multi-agent systems, ACM",
     "slides": "/research/slides/dai2026-sessionstack.pptx?v=2",
     "slideCount": 6,
+    "poster": {
+      "pdf": "/research/posters/dai2026-sessionstack-poster.pdf",
+      "preview": "/research/posters/dai2026-sessionstack-poster.jpg?v=1",
+      "title": "DAI 2026 conference poster",
+      "caption": "A0 poster presented at DAI 2026, City University of Hong Kong - SessionStack for typed MCP + A2A composition."
+    },
     "video": {
       "status": "ready",
       "title": "Well-Typed Agents Don't Deadlock",

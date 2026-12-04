@@ -26,6 +26,7 @@ const venueLogoOnDark = paper.venueLogoOnDark !== false;
 const figuresIntro = paper.figuresIntro || 'Exact figures from the manuscript. Click any figure to enlarge.';
 const publishedDate = paper.publishedDate || '2026-11-02';
 const keywords = paper.keywords || `${paper.paperId}, ${paper.shortTitle}, published research`;
+const poster = paper.poster || null;
 ---
 
 <BaseLayout
@@ -92,6 +93,11 @@ const keywords = paper.keywords || `${paper.paperId}, ${paper.shortTitle}, publi
           <a href="#slides" class="btn btn-secondary text-sm">
             View slides
           </a>
+          {poster && (
+            <a href="#poster" class="btn btn-secondary text-sm">
+              View poster
+            </a>
+          )}
           <button
             type="button"
             class="btn btn-secondary text-sm inline-flex items-center gap-2"
@@ -115,6 +121,7 @@ const keywords = paper.keywords || `${paper.paperId}, ${paper.shortTitle}, publi
             ['#viz', 'Figures'],
             ['#findings', 'Findings'],
             ['#slides', 'Slides'],
+            ...(poster ? [['#poster', 'Poster'] as [string, string]] : []),
           ].map(([href, label]) => (
             <a href={href} class={`px-2.5 py-1 rounded-md border border-border bg-elevated/80 text-secondary ${accentBorder} hover:text-foreground transition-colors`}>{label}</a>
           ))}
@@ -260,6 +267,39 @@ const keywords = paper.keywords || `${paper.paperId}, ${paper.shortTitle}, publi
       <section id="slides" class="mb-12">
         <PptxSlideshow src={paper.slides} title={paper.shortTitle} slideCount={paper.slideCount} />
       </section>
+
+      {/* Conference poster */}
+      {poster && (
+        <section id="poster" class="mb-12">
+          <div class="flex flex-wrap items-end justify-between gap-3 mb-4">
+            <div>
+              <p class="text-[10px] font-mono text-green mb-2">// Conference poster</p>
+              <h2 class="text-xl sm:text-2xl font-bold text-foreground mb-1">{poster.title}</h2>
+              <p class="text-sm text-secondary leading-relaxed max-w-2xl">{poster.caption}</p>
+            </div>
+            <a href={poster.pdf} target="_blank" rel="noopener noreferrer" class="btn btn-secondary text-sm shrink-0">
+              Download PDF
+            </a>
+          </div>
+          <a
+            href={poster.pdf}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="block rounded-2xl border border-border bg-elevated overflow-hidden hover:border-violet-400/40 transition-colors"
+            aria-label="Open full poster PDF"
+          >
+            <div class="bg-white p-2 sm:p-3">
+              <img
+                src={poster.preview}
+                alt={poster.title}
+                class="w-full h-auto max-h-[36rem] object-contain mx-auto"
+                loading="lazy"
+                decoding="async"
+              />
+            </div>
+          </a>
+        </section>
+      )}
 
       <div class="flex flex-wrap items-end justify-between gap-4 mb-10">
         <div class="flex flex-wrap items-center gap-3">
