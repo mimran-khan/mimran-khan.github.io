@@ -78,7 +78,7 @@
     "figuresIntro": "Figures from the DAI 2026 paper - the protocol stack, the silent deadlock, how types compose, the deploy pipeline, a real cycle, and how fast the checker scales. Click any figure to enlarge.",
     "publishedDate": "2026-11-29",
     "keywords": "DAI 2026, SessionStack, session types, MCP, A2A, deadlock freedom, multi-agent systems, ACM",
-    "slides": "/research/slides/dai2026-sessionstack.pptx?v=1",
+    "slides": "/research/slides/dai2026-sessionstack.pptx?v=2",
     "slideCount": 6,
     "video": {
       "status": "ready",
