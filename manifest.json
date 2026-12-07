@@ -812,7 +812,7 @@
       "branch": "release/ep67",
       "slug": "chatgpt-wallet",
       "title": "ChatGPT Wallet: Agents Pay Without the Real Card",
-      "status": "pending",
+      "status": "published",
       "release_date": "2026-12-07",
       "linkedin_post": "Episode 67: 5-minute read. Zero fluff : ChatGPT Wallet: Agents Pay Without the Real Card\n\nNov 13 OpenAI launch. US ChatGPT Pro dots only. Face ID / Touch ID every purchase. Networks mint a payment token - agent and merchant don't get the real PAN.\n\nKey findings:\n- Partners: Amex, Mastercard, Visa · eligible US-issued cards (Chase: primary holder only)\n- Not in Chat / Work / Codex threads\n- \"Ready to check out\" ≠ merchant confirmation\n- Recurring terms: merchant may store credential after approval - read the sheet\n- Merchants: Web Bot Auth + risk allowlists; don't reuse the token for another purchase\n\nThe takeaway? Payment rails for agents, not autopilot spend. Compatibility is the hard part.\n\nhttps://mimran-khan.github.io/series/demystifying-ai/chatgpt-wallet\n\n<< Demystifying AI in 5 Minutes\nResearch papers, hot topics, new releases. Three times a week (Mon/Wed/Sat). Built for engineers who ship. >>\n\n#AgenticAI #AI #MachineLearning #LLMs #SoftwareEngineering #ChatGPTWallet #OpenAI #Dots #Payments #HotTopic",
       "hook": "OpenAI's ChatGPT Wallet lets dots check out after Face ID - networks mint a payment token so the agent never sees the real card.",
@@ -820,14 +820,16 @@
       "day": "Mon",
       "date": "Dec 7",
       "readTime": "5 min",
-      "image": "/series/ep67-chatgpt-wallet.png"
+      "image": "/series/ep67-chatgpt-wallet.png",
+      "published_on": "2026-12-07",
+      "tag": "release/ep67"
     },
     {
       "ep": 68,
       "branch": "release/ep68",
       "slug": "continual-harness-forgetting",
       "title": "Continual Harness Evolution Forgets Hard",
-      "status": "queued",
+      "status": "pending",
       "release_date": "2026-12-09",
       "linkedin_post": "Episode 68: 5-minute read. Zero fluff : Continual Harness Evolution Forgets Hard\n\narXiv 2611.03219 (Zhao, Zhang, Li / Tsinghua AI Agent Group). Meta-Harness hits 94% on sampled SWE - then five FeatureBench rounds drop it to 32% (66% relative). Model frozen. Harness forgot.\n\nKey findings:\n- Verification conflicts = 87.1% of pass-to-fail; ablating one verify gate → 0% on SWE\n- SWE→SWT: AHE/Meta nearly wipe prior SWE (100% / 98% drops)\n- Soft vs EP02 (harness vs grep) and EP53 (infra boom) - this is catastrophic forgetting under continual self-evolution\n- Try: GitHub THU-Agent/continual-harness-evolution - or audit your own submit gates\n\nThe takeaway? Auto-evolve without old-task checks and you ship a forgetting machine.\n\nhttps://mimran-khan.github.io/series/demystifying-ai/continual-harness-forgetting\n\n<< Demystifying AI in 5 Minutes\nResearch papers, hot topics, new releases. Three times a week (Mon/Wed/Sat). Built for engineers who ship. >>\n\n#AgenticAI #AI #MachineLearning #LLMs #SoftwareEngineering #Harness #ContinualLearning #SWEBench #Research #MetaHarness",
       "hook": "Meta-Harness hits 94% on SWE-Bench - then FeatureBench evolution drops it to 32%. Verification conflicts can wipe a prior task type to 0%.",
