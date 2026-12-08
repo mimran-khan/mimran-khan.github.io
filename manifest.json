@@ -830,7 +830,7 @@
       "branch": "release/ep68",
       "slug": "continual-harness-forgetting",
       "title": "Continual Harness Evolution Forgets Hard",
-      "status": "pending",
+      "status": "published",
       "release_date": "2026-12-09",
       "linkedin_post": "Episode 68: 5-minute read. Zero fluff : Continual Harness Evolution Forgets Hard\n\narXiv 2611.03219 (Zhao, Zhang, Li / Tsinghua AI Agent Group). Meta-Harness hits 94% on sampled SWE - then five FeatureBench rounds drop it to 32% (66% relative). Model frozen. Harness forgot.\n\nKey findings:\n- Verification conflicts = 87.1% of pass-to-fail; ablating one verify gate → 0% on SWE\n- SWE→SWT: AHE/Meta nearly wipe prior SWE (100% / 98% drops)\n- Soft vs EP02 (harness vs grep) and EP53 (infra boom) - this is catastrophic forgetting under continual self-evolution\n- Try: GitHub THU-Agent/continual-harness-evolution - or audit your own submit gates\n\nThe takeaway? Auto-evolve without old-task checks and you ship a forgetting machine.\n\nhttps://mimran-khan.github.io/series/demystifying-ai/continual-harness-forgetting\n\n<< Demystifying AI in 5 Minutes\nResearch papers, hot topics, new releases. Three times a week (Mon/Wed/Sat). Built for engineers who ship. >>\n\n#AgenticAI #AI #MachineLearning #LLMs #SoftwareEngineering #Harness #ContinualLearning #SWEBench #Research #MetaHarness",
       "hook": "Meta-Harness hits 94% on SWE-Bench - then FeatureBench evolution drops it to 32%. Verification conflicts can wipe a prior task type to 0%.",
@@ -838,14 +838,16 @@
       "day": "Wed",
       "date": "Dec 9",
       "readTime": "5 min",
-      "image": "/series/ep68-continual-harness-forgetting.png"
+      "image": "/series/ep68-continual-harness-forgetting.png",
+      "published_on": "2026-12-09",
+      "tag": "release/ep68"
     },
     {
       "ep": 69,
       "branch": "release/ep69",
       "slug": "nex-n26",
       "title": "Nex-N2.6: Computer-Use Agent That Stopped Looping",
-      "status": "queued",
+      "status": "pending",
       "release_date": "2026-12-12",
       "linkedin_post": "Episode 69: 5-minute read. Zero fluff : Nex-N2.6: Computer-Use Agent That Stopped Looping\n\nNex-AGI shipped Nex-N2.6 (~Nov 10-12): ~321B FP8 on GLM-5.3-Flash, Apache 2.0. Soft vs EP06 Antidoom - lead computer-use, not LoRA doom-loop lore. Recheck week-of Dec 12.\n\nKey findings:\n- OSWorld 83.0 (vs 82.2 N2.5-Pro / 78.0 base) · Terminal-Bench 2.1 84.1\n- Vendor: reasoning repetition 16.0% → 1.6%; 100% tool-list adherence (internal)\n- AutomationBench 45.7 trails DeepSeek-V4.1-Flash 54.8 on the same card\n- Try: OpenRouter nex-agi/nex-n2.6 - or HF FP8 + SGLang\n\nThe takeaway? Open CUA with a reliability pitch. Measure yourself - Plotly still saw hour-long loops.\n\nhttps://mimran-khan.github.io/series/demystifying-ai/nex-n26\n\n<< Demystifying AI in 5 Minutes\nResearch papers, hot topics, new releases. Three times a week (Mon/Wed/Sat). Built for engineers who ship. >>\n\n#AgenticAI #AI #MachineLearning #LLMs #SoftwareEngineering #Nex #ComputerUse #OSWorld #OpenSource #NewRelease",
       "hook": "Open multimodal agent. OSWorld 83.0. Vendor-reported reasoning repetition 16.0% to 1.6%. Apache FP8 weights.",
