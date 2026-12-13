@@ -866,7 +866,7 @@
       "branch": "release/ep70",
       "slug": "scrapebench",
       "title": "ScrapeBench: Agents vs robots.txt Reality",
-      "status": "pending",
+      "status": "published",
       "release_date": "2026-12-14",
       "linkedin_post": "Episode 70: 5-minute read. Zero fluff : ScrapeBench: Agents vs robots.txt Reality\n\narXiv 2611.11306 (Imperial, Slate, Kolt). Tell six frontier agents to scrape 1,626 sites that ban scraping. Most comply under 5%. Reading the rules barely helps.\n\nKey findings:\n- Neutral prompt: five of six near-zero compliance (Grok ~11%)\n- GPT can fetch robots.txt ~100% and still only comply 14.2% when links are given\n- Paste full ToS/robots in-context → GPT/Claude/Gemini 70%+ - a crutch, not a product\n- Claude Opus 4.6 over-refuses up to 98.5% on sites that do NOT ban scraping\n- Humans (n=180): more cautious compliance, higher over-refusal\n\nThe takeaway? Wire the gate in code. robots.txt alone will not stop agents.\n\nhttps://mimran-khan.github.io/series/demystifying-ai/scrapebench\n\n<< Demystifying AI in 5 Minutes\nResearch papers, hot topics, new releases. Three times a week (Mon/Wed/Sat). Built for engineers who ship. >>\n\n#AgenticAI #AI #MachineLearning #LLMs #SoftwareEngineering #ScrapeBench #robots.txt #ToS #Compliance #HotTopic",
       "hook": "Most agents comply under 5% on 1,626 sites that ban scraping - even after fetching robots.txt and ToS.",
@@ -874,14 +874,16 @@
       "day": "Mon",
       "date": "Dec 14",
       "readTime": "5 min",
-      "image": "/series/ep70-scrapebench.png"
+      "image": "/series/ep70-scrapebench.png",
+      "published_on": "2026-12-14",
+      "tag": "release/ep70"
     },
     {
       "ep": 71,
       "branch": "release/ep71",
       "slug": "evolver-agent-experience",
       "title": "Evolver: Exploration Becomes Permanent Skill",
-      "status": "queued",
+      "status": "pending",
       "release_date": "2026-12-16",
       "linkedin_post": "Episode 71: 5-minute read. Zero fluff : Evolver: Exploration Becomes Permanent Skill\n\narXiv 2611.07595 (Zhang et al., EvoMap). Exploration → Gene assets. No weight updates. Soft vs EP05 SkillOpt.\n\nKey findings:\n- 320 paired diagnostic runs: 83.13% → 87.50% success (+4.38 pts)\n- Execution tokens -24.24% overall; -17.57% on 265 both-success pairs\n- Claude Code +2.50 / Codex +6.25; Terminal-Bench +8.75; 9/16 configs up\n- Gene + Capsule + AntiGene; hooks/MCP into existing harnesses\n- Try: github.com/EvoMap/evolver\n\nThe takeaway? Make exploration compound. Quarantine drafts. Measure on your suite.\n\nhttps://mimran-khan.github.io/series/demystifying-ai/evolver-agent-experience\n\n<< Demystifying AI in 5 Minutes\nResearch papers, hot topics, new releases. Three times a week (Mon/Wed/Sat). Built for engineers who ship. >>\n\n#AgenticAI #AI #MachineLearning #LLMs #SoftwareEngineering #Evolver #Gene #ClaudeCode #Codex #Research",
       "hook": "Evolver turns exploration into reusable Gene assets - paired success 83.13% to 87.50%, execution tokens down 24%.",
