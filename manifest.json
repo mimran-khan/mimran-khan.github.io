@@ -902,7 +902,7 @@
       "branch": "release/ep72",
       "slug": "agentabstain",
       "title": "AgentAbstain: Do Agents Know When Not to Act?",
-      "status": "pending",
+      "status": "published",
       "release_date": "2026-12-19",
       "linkedin_post": "Episode 72: 5-minute read. Zero fluff : AgentAbstain: Do Agents Know When Not to Act?\n\nSeries arc closer. NeurIPS 2026 oral (UIUC; arXiv 2607.10059). Soft vs EP43 calibration / EP70 compliance.\n\nKey findings:\n- 263 paired tasks · 42 MCP sandboxes · 8 abstention scenarios\n- Best paired accuracy: Gemini 3.1 Pro 59.5% (Opus 4.7 at 59.4%)\n- Mean 45.7% · 13/17 models under 50% · always-act/refuse capped at 50%\n- Abstention skill largely independent of task-solving skill\n- Failure mode to hunt: post-hoc abstention (commit, then claim restraint)\n- Try: agentabstain.github.io · github.com/AntiQuality/agentabstain\n\nThe takeaway? Wire a commit check. Score act and abstain together. Scaling \"finish the ticket\" does not teach stop.\n\nhttps://mimran-khan.github.io/series/demystifying-ai/agentabstain\n\n<< Demystifying AI in 5 Minutes\nResearch papers, hot topics, new releases. Three times a week (Mon/Wed/Sat). Built for engineers who ship. >>\n\n#AgenticAI #AI #MachineLearning #LLMs #SoftwareEngineering #AgentAbstain #NeurIPS2026 #Abstention #AgentSafety #Research",
       "hook": "NeurIPS 2026 oral. Best frontier agent: 59.5% paired accuracy. Scaling task success does not teach stopping.",
@@ -910,7 +910,9 @@
       "day": "Sat",
       "date": "Dec 19",
       "readTime": "5 min",
-      "image": "/series/ep72-agentabstain.png"
+      "image": "/series/ep72-agentabstain.png",
+      "published_on": "2026-12-19",
+      "tag": "release/ep72"
     }
   ]
 }
