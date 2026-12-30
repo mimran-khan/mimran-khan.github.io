@@ -1,38 +1,48 @@
-# Bootstrap a brand-new machine (exact)
+# Bootstrap a brand-new machine (IRONCLAD)
 
 ## Prerequisites
 
 - Node.js **20** (workflows pin 20)
-- npm (comes with Node)
+- npm
 - git
-- GitHub CLI `gh` authenticated to an account with access to both private staging (if private) and public repos
-- macOS: `sips` for image resize (Linux: use ImageMagick `convert` with same dimensions)
-- Optional: Cursor with this repo open so `AGENTS.md` auto-loads
+- GitHub CLI `gh` authenticated to an account with access to both repos
+- Image resize: macOS `sips` OR Linux ImageMagick `convert`/`identify`
+- Optional: Cursor so `AGENTS.md` auto-loads
 
-## Clone
+## Clone (portable - pick YOUR directory)
 
 ```bash
-mkdir -p ~/Documents
-cd ~/Documents
+mkdir -p "$HOME/src"   # or Documents, or any folder you prefer
+cd "$HOME/src"
 git clone https://github.com/mimran-khan/site-staging.git
 git clone https://github.com/mimran-khan/mimran-khan.github.io.git
+
+export SITE_STAGING="$HOME/src/site-staging"
+export SITE_PUBLIC="$HOME/src/mimran-khan.github.io"
 ```
+
+Put the exports in `~/.zshrc` / `~/.bashrc` if you want them permanent.
+
+## CRITICAL: clone BOTH repos
+
+| Clone | Has app source | Has manifest + release/LinkedIn workflows | Enough alone? |
+|-------|----------------|---------------------------------------------|---------------|
+| staging | yes | yes | YES for ops |
+| public | yes (deployed tree) | no | NO for releases |
 
 ## Install + verify staging
 
 ```bash
-cd ~/Documents/site-staging
+cd "$SITE_STAGING"
 npm ci
-npm run build
-# must exit 0
-npm run dev
-# open http://localhost:4321
+npm run build    # must exit 0
+npm run dev      # http://localhost:4321 by default
 ```
 
 ## Install + verify public
 
 ```bash
-cd ~/Documents/mimran-khan.github.io
+cd "$SITE_PUBLIC"
 npm ci
 npm run build
 ```
@@ -40,9 +50,9 @@ npm run build
 ## Wire staging `public` remote (recommended)
 
 ```bash
-cd ~/Documents/site-staging
-git remote add public https://github.com/mimran-khan/mimran-khan.github.io.git
-# if already exists: git remote -v
+cd "$SITE_STAGING"
+git remote add public https://github.com/mimran-khan/mimran-khan.github.io.git 2>/dev/null || true
+git remote -v
 ```
 
 ## Auth checks
@@ -50,26 +60,23 @@ git remote add public https://github.com/mimran-khan/mimran-khan.github.io.git
 ```bash
 gh auth status
 gh secret list -R mimran-khan/site-staging
-# expect names: PUBLIC_REPO_PAT, LINKEDIN_ACCESS_TOKEN, LINKEDIN_PERSON_URN,
-#               LINKEDIN_CLIENT_ID, LINKEDIN_CLIENT_SECRET
-# values are NEVER printable
+# expect names only: PUBLIC_REPO_PAT, LINKEDIN_ACCESS_TOKEN, LINKEDIN_PERSON_URN,
+# LINKEDIN_CLIENT_ID, LINKEDIN_CLIENT_SECRET
 ```
 
-## First-read ritual (do not skip)
+## First-read ritual
 
 ```bash
-cd ~/Documents/site-staging
-less AGENTS.md
-ls docs/ops
-# read every docs/ops/*.md in numeric order
+cd "$SITE_STAGING"
+# Read AGENTS.md then docs/ops in the order in docs/ops/00-read-order.md
+# ESPECIALLY docs/ops/16-authority-and-conflicts.md
 ```
 
-## Optional large-push buffer (only if HTTPS push fails on size)
+## Optional large-push buffer
 
 ```bash
 git config http.postBuffer 524288000
 # Do NOT change user.name / user.email unless user asks.
-# Release automation uses: mimran-khan / mimran-khan@users.noreply.github.com
 ```
 
 ## Hard rules from day one
@@ -77,6 +84,7 @@ git config http.postBuffer 524288000
 1. Never commit secret values.
 2. Never add `Co-authored-by: Cursor` trailers.
 3. Never post to LinkedIn unless user explicitly asks.
-4. Never create `articles/` or `images/` directories for episodes.
-5. Before editing public `main`: `git fetch origin && git status -sb` and treat `origin/main` as truth (releases force-push).
+4. Never create `articles/` or `images/` for episodes.
+5. Before public edits: `git fetch` and treat `origin/main` as truth.
 6. Avoid pushes Mon/Wed/Sat ~11:00 AM IST.
+7. Prefer ops docs over stale skill §5 (see authority hierarchy).

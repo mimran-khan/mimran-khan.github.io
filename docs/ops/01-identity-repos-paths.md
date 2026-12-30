@@ -20,8 +20,10 @@
 
 | Role | GitHub slug | Local path (canonical on this Mac) | Purpose |
 |------|-------------|--------------------------------------|---------|
-| Staging (ops source of truth) | `mimran-khan/site-staging` | `/Users/predatorroxy.macpro/Documents/site-staging` | `manifest.json`, release + LinkedIn workflows, episode branches `release/epNN`, full history |
-| Public (GitHub Pages) | `mimran-khan/mimran-khan.github.io` | `/Users/predatorroxy.macpro/Documents/mimran-khan.github.io` | Live site only; `deploy.yml`; force-updated by staging release |
+| Staging (ops source of truth) | `mimran-khan/site-staging` | `$SITE_STAGING` (wherever you cloned it) | `manifest.json`, release + LinkedIn workflows, episode branches `release/epNN`, full history |
+| Public (GitHub Pages) | `mimran-khan/mimran-khan.github.io` | `$SITE_PUBLIC` (wherever you cloned it) | Live site only; `deploy.yml`; force-updated by staging release |
+
+Example on one historical Mac (NOT required): `~/Documents/site-staging` and `~/Documents/mimran-khan.github.io`.
 
 ### Remotes on staging clone
 

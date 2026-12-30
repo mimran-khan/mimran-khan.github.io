@@ -55,3 +55,31 @@ LinkedIn chain from Actions uses `GITHUB_TOKEN` via `gh api .../dispatches` with
 ## Local env files
 
 `.env` and `.env.production` are gitignored. Do not create committed env files with secrets.
+
+## LinkedIn token refresh (procedure without storing secrets)
+
+Symptoms: LinkedIn workflow HTTP 401; issue labeled `linkedin-failure`.
+
+1. Open LinkedIn Developer App that owns `LINKEDIN_CLIENT_ID` / `LINKEDIN_CLIENT_SECRET` (values in Actions secrets / password manager - NOT in git).
+2. Create a new access token with the same posting scopes previously used for `ugcPosts`.
+3. Update staging secret:
+   ```bash
+   gh secret set LINKEDIN_ACCESS_TOKEN -R mimran-khan/site-staging
+   # paste token at prompt; never echo it into shell history files intentionally
+   ```
+4. Confirm article URL is HTTP 200 and `linkedin_posted_on` is NOT already today.
+5. Re-run:
+   ```bash
+   gh workflow run linkedin-post.yml -R mimran-khan/site-staging
+   ```
+6. On success HTTP 201, confirm manifest commit `chore: mark epN linkedin posted on YYYY-MM-DD` lands on staging main.
+
+Token historically lasts ~60 days with no auto-refresh.
+
+## cron-job.org
+
+- Job schedule: Mon/Wed/Sat 05:30 UTC
+- Body: GitHub `repository_dispatch` `event_type=scheduled-release` to `mimran-khan/site-staging`
+- Auth: fine-grained PAT Contents R/W on staging
+- Job id / account login are **not** stored in this repo. Retrieve from the owner's cron-job.org account or password manager.
+- Cursor MCP `user-cronjob-org` may help if authenticated; otherwise use the website UI.

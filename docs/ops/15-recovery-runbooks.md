@@ -64,3 +64,28 @@ git push origin --delete refs/tags/release/epNN
 ## R7. Sitemap / date parse crash
 
 Ensure episodes.json `date` is like `Dec 19` not `2026-12-19`. Regenerate with `node scripts/generate-sitemap.mjs` on staging.
+
+## R8. Emergency release via gh CLI
+
+```bash
+# force next pending regardless of release_date
+gh workflow run scheduled-release.yml -R mimran-khan/site-staging -f force=true
+gh run watch -R mimran-khan/site-staging
+
+# or one-click wrapper workflow
+gh workflow run emergency-release.yml -R mimran-khan/site-staging
+```
+
+Only use when a pending episode should ship now. If status is already `published` but public is missing files, Emergency Release will NOT help - use R2.
+
+## R9. Dispatch LinkedIn only
+
+```bash
+gh workflow run linkedin-post.yml -R mimran-khan/site-staging
+# or
+gh api repos/mimran-khan/site-staging/dispatches -f event_type=linkedin-post
+```
+
+## R10. Cold machine missing secrets
+
+Docs cannot provide secret values. Owner must supply via `gh secret set` or GitHub UI. Agent may list secret **names** with `gh secret list` only.

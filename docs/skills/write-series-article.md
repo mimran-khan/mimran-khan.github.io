@@ -272,70 +272,72 @@ All Episodes link + LinkedIn Follow button:
 
 ---
 
-## 5. Post-Writing: Site Updates
+## 5. Post-Writing: Site Updates (CURRENT - DATA DRIVEN)
 
-After the article is written, update ALL of the following. Do not skip any.
+> **AUTHORITY:** If this section ever disagrees with `docs/ops/16-authority-and-conflicts.md`, ops wins.
+> Do NOT hand-edit homepage slider markup, series index arrays, previous-episode teaser HTML, or sitemap by hand as the primary path.
 
-### 5.1 Series Index Page
+After the article is written, update ALL of the following.
 
-File: `src/pages/series/demystifying-ai/index.astro`
+### 5.1 `src/data/episodes.json` (REQUIRED)
 
-- Mark the new episode as `published: true`
-- Add the hero image path to the episode's `image` field
-- Published episodes are displayed latest-first (array is `.reverse()`-ed)
-- The latest episode automatically gets a "Latest" badge
-- The "Next Episode" section shows only "Upcoming" badge (never the category) for unreleased episodes
+Add/update the episode object:
 
-### 5.2 Homepage
+- `number`, `slug`, `title`, `hook`, `category`, `day`, `date` (`"Dec 21"` style - NOT ISO), `readTime`, `image`
+- On the unreleased branch: `published: false` (release reconcile sets `true`)
+- Homepage slider + Up Next + series listing read this file
 
-File: `src/pages/index.astro`
+### 5.2 Episode page wiring (REQUIRED)
 
-- Add the new episode to the "Published" slider (put it FIRST, before older episodes)
-- The LATEST published episode gets a "Latest" tag (green pulse badge)
-- Update the episode count text (e.g., "2 episodes" -> "3 episodes")
-- Update the "Up Next" card to show the NEXT unpublished episode
-- Up Next card shows ONLY "Upcoming" badge (yellow) - NEVER show category for unreleased episodes
-- Use the correct category color for the Up Next card's border/accent
+- File at `src/pages/series/demystifying-ai/{slug}.astro`
+- Prefer starting from `docs/examples/episode-template.astro`
+- Include:
+```astro
+import NextEpisodeTeaser from '../../../components/NextEpisodeTeaser.astro';
+...
+<NextEpisodeTeaser current={N} />
+```
+- Do NOT hand-write Upcoming teaser blocks
 
-### 5.3 Previous Episode
+### 5.3 Hero + OG images (REQUIRED)
 
-File: `src/pages/series/demystifying-ai/{previous-slug}.astro`
+See `docs/ops/18-image-generation.md`. Exact paths + pixels required for release preflight.
 
-- Update the "Next Episode Teaser" to be a clickable `<a>` link to the new article
-- Change from `<div>` to `<a href="/series/demystifying-ai/{new-slug}">` with hover styles
-- If the new episode is now published, change teaser badge from "Upcoming" to actual category
+### 5.4 Staging manifest (REQUIRED for release)
 
-### 5.4 Series Tracker
+On staging `main`, add/update `manifest.json` entry (`branch: release/epNN`, status `pending`/`queued`, `linkedin_post`, `release_date`). See `docs/ops/07-manifest-schema.md`.
 
-File: `.series-tracker.json`
-
-- Update the episode's `status` from "planned"/"draft" to "published"
-- Update `date` if it changed
-- Verify `slug` matches the article filename
-
-### 5.5 Sitemap
-
-File: `public/sitemap.xml`
-
-- Add a new `<url>` entry for the article
-- Use the publish date as `<lastmod>`
-- Update series index `<lastmod>` to the new episode's date
-
-### 5.6 Build Verification
+### 5.5 Sitemap (staging)
 
 ```bash
-npx astro build
+node scripts/generate-sitemap.mjs
 ```
 
-Must pass with zero errors. Fix any issues before considering the article done.
+Needs `manifest.json` (staging only). Release workflow also regenerates this. Do not treat hand-editing `public/sitemap.xml` on public as the source of truth.
 
-### 5.7 Validation Sweep
+### 5.6 Optional local planner
 
-After build passes, grep the entire `src/` directory for stale references:
-- Old schedule day names (if changed)
-- Incorrect dates
-- Mismatched episode numbers
-- "New Release" or category badges on unreleased content (should be "Upcoming")
+`.series-tracker.json` is gitignored. Optional personal notes only - never required for CI/release.
+
+### 5.7 Build Verification
+
+```bash
+npm run build
+```
+
+Must pass with zero errors.
+
+### 5.8 Validation Sweep
+
+```bash
+rg -n '—|–' src/pages/series/demystifying-ai/{slug}.astro
+# no category badges labeled Hot Topic/Research/New Release on unpublished teasers
+# publishedDate matches display date and release_date
+```
+
+### 5.9 Hard-coded series length
+
+If episode number > 72, update homepage hard-coded `72` denominators in `src/pages/index.astro` (progress / "N of 72").
 
 ---
 
@@ -351,16 +353,16 @@ Run through this before marking the task complete:
 - [ ] Research Paper badge hyperlinked to source paper (if applicable)
 - [ ] No em-dashes or en-dashes anywhere in the article
 - [ ] LinkedIn URL uses trailing slash
-- [ ] Series index page updated (published: true, image path, latest-first sorting)
-- [ ] Series index "Next Episode" shows "Upcoming" badge (not category)
-- [ ] Homepage Published slider updated (new episode first, with "Latest" tag)
-- [ ] Homepage Up Next card shows ONLY "Upcoming" badge (not category)
-- [ ] Previous episode's Next Episode teaser linked to new article
-- [ ] Tracker JSON status set to "published"
-- [ ] Sitemap updated (new entry + series index lastmod)
-- [ ] `npx astro build` passes cleanly
-- [ ] Grep sweep: no stale dates, no category badges on unreleased content
-- [ ] LinkedIn post drafted
+- [ ] `episodes.json` entry correct (`date` not ISO; image path; published false until release)
+- [ ] Episode uses `<NextEpisodeTeaser current={N} />` (no hand-written Upcoming card)
+- [ ] Hero 1024x682 + OG 1200x630 at correct public paths
+- [ ] Staging `manifest.json` entry with `branch: release/epNN` + `linkedin_post`
+- [ ] Sitemap regenerated on staging OR left to release workflow
+- [ ] If ep > 72: homepage `72` hardcodes updated
+- [ ] `npm run build` passes cleanly
+- [ ] Grep sweep: no em/en dashes; no category badges on unpublished teasers
+- [ ] LinkedIn post drafted into manifest
+- [ ] User reviewed on localhost
 
 ---
 

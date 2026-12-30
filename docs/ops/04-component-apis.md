@@ -74,13 +74,24 @@ Logic:
 
 Category config keys inside component: `hot-topic`, `research-paper`, `new-release` with label/color/bg/border/text/hoverBorder.
 
+Exact import path from an episode file (`src/pages/series/demystifying-ai/{slug}.astro`):
+
+```astro
+import NextEpisodeTeaser from '../../../components/NextEpisodeTeaser.astro';
+```
+
 Usage at end of article body (before CTA):
+
 ```astro
 <NextEpisodeTeaser current={72} />
 ```
+
 `current` MUST equal this episode's number.
 
 Do NOT hand-write a duplicate Upcoming teaser block. The component is the source of truth.
+
+Golden copy-paste starter: `docs/examples/episode-template.astro`.
+Also compare a live same-category episode under `src/pages/series/demystifying-ai/`.
 
 ## Content collections (`src/content/config.ts`)
 

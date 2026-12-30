@@ -75,5 +75,17 @@ TL;DR for papers MUST credit authors + arXiv (+ venue if oral/spotlight). Includ
 
 ## Reference implementation
 
-Read a recent published episode of the same category, e.g.:
-`src/pages/series/demystifying-ai/agentabstain.astro` (research-paper, EP72).
+1. **Start from** `docs/examples/episode-template.astro` (copy into `src/pages/series/demystifying-ai/{slug}.astro`).
+2. **Then mirror styling** from a recent same-category published episode (e.g. research: `agentabstain.astro` / `evolver-agent-experience.astro`).
+3. Required import:
+
+```astro
+import NextEpisodeTeaser from '../../../components/NextEpisodeTeaser.astro';
+```
+
+4. Astro brace trap example - literal braces in code samples:
+
+```astro
+{`const x = 1;`}
+// or {'{'} and {'}'} when interpolating inside text
+```

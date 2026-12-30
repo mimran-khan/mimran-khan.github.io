@@ -1,15 +1,27 @@
-# AGENTS.md — Imran Khan site (COMPLETE OPS BIBLE)
+# AGENTS.md — Imran Khan site (IRONCLAD)
 
-> **This is not a summary.** It is the entrypoint to bone-level documentation.
-> On any new machine, an agent MUST load this file and then read every file under `docs/ops/` in numeric order before changing code, git, releases, or LinkedIn.
+> **Cold-start contract:** An agent with zero chat history, after reading this file and every `docs/ops/*` file in order, MUST be able to ship a series episode on staging without guessing.
+> If anything here conflicts with older notes or the writing skill, obey the authority hierarchy below.
 
-Live site: https://mimran-khan.github.io  
+Live: https://mimran-khan.github.io  
 Staging (ops source of truth): https://github.com/mimran-khan/site-staging  
 Public (Pages): https://github.com/mimran-khan/mimran-khan.github.io
 
 ---
 
-## 0. Mandatory reading order
+## 0. Authority hierarchy (highest wins)
+
+1. `AGENTS.md` hard rules + this hierarchy
+2. `docs/ops/*.md`
+3. Live repo source (`.astro`, workflows, JSON)
+4. `docs/skills/write-series-article.md`
+5. Chat / memory
+
+**Obsolete on purpose:** skill instructions to hand-edit homepage slider, series index arrays, previous teaser HTML, tracker JSON, or sitemap as the primary path. See `docs/ops/16-authority-and-conflicts.md`.
+
+---
+
+## 1. Mandatory reading order
 
 - [`docs/ops/00-read-order.md`](docs/ops/00-read-order.md)
 - [`docs/ops/01-identity-repos-paths.md`](docs/ops/01-identity-repos-paths.md)
@@ -27,113 +39,119 @@ Public (Pages): https://github.com/mimran-khan/mimran-khan.github.io
 - [`docs/ops/13-build-test-validate.md`](docs/ops/13-build-test-validate.md)
 - [`docs/ops/14-beyond-code-and-non-series.md`](docs/ops/14-beyond-code-and-non-series.md)
 - [`docs/ops/15-recovery-runbooks.md`](docs/ops/15-recovery-runbooks.md)
-- [`docs/skills/write-series-article.md`](docs/skills/write-series-article.md) — full episode writing skill (was `.cursor/skills/`, gitignored there)
-- [`docs/examples/linkedin-post-ep72.txt`](docs/examples/linkedin-post-ep72.txt) — real LinkedIn post body example
-
-If you only skim this AGENTS.md and skip `docs/ops/*`, you will break the release pipeline.
-
----
-
-## 1. Hard rules (memorize)
-
-1. **Two repos.** Author episodes + pipeline on **staging**. Public `main` is force-pushed by releases.
-2. Episode branch name is **`release/epNN`**, never bare `epNN`. Manifest `branch` must match remote.
-3. Episode files live at `src/pages/series/demystifying-ai/{slug}.astro` + `public/series/...` + `public/og-series-...`. **Never** `articles/` or `images/`.
-4. `episodes.json` dates use `"Dec 19"` style — **not ISO**.
-5. Schedule IST: Mon hot-topic (green), Wed research-paper (violet), Sat new-release (cyan). Verify weekday.
-6. No em-dash / en-dash anywhere in site copy. Use `-`.
-7. No `Co-authored-by: Cursor` commit trailers.
-8. Do **not** post to LinkedIn unless user explicitly asks. Skip via `linkedin_posted_on: YYYY-MM-DD`.
-9. Never commit secret **values**. Secret **names** are documented in `docs/ops/12-credentials-cron-secrets.md`.
-10. Before public edits: `git fetch` and treat `origin/main` as truth. Avoid Mon/Wed/Sat 11:00 AM IST pushes.
-11. Escape literal `{` `}` in `.astro` code samples or build breaks.
-12. Unreleased teasers show **Upcoming** only — never category labels.
-13. Show user localhost preview before pushing new episode branches.
-14. Keep `AGENTS.md` + `docs/` on both repos; release-clean must not delete them.
+- [`docs/ops/16-authority-and-conflicts.md`](docs/ops/16-authority-and-conflicts.md)
+- [`docs/ops/17-series-status-and-backlog.md`](docs/ops/17-series-status-and-backlog.md)
+- [`docs/ops/18-image-generation.md`](docs/ops/18-image-generation.md)
+- [`docs/ops/19-homepage-and-content-collections.md`](docs/ops/19-homepage-and-content-collections.md)
+- [`docs/examples/episode-template.astro`](docs/examples/episode-template.astro) — copy this when creating an episode
+- [`docs/skills/write-series-article.md`](docs/skills/write-series-article.md) — writing voice/images/LinkedIn text (NOT stale §5 site edits)
+- [`docs/examples/linkedin-post-ep72.txt`](docs/examples/linkedin-post-ep72.txt)
 
 ---
 
-## 2. What lives where (quick map)
+## 2. Hard rules (memorize)
 
-| Need | Open |
-|------|------|
-| New machine clone/install | `docs/ops/02-bootstrap-new-machine.md` |
-| Exact paths, remotes, routes, nav | `docs/ops/01-identity-repos-paths.md` |
-| Colors, fonts, hero/OG pixels, CSS tokens | `docs/ops/03-design-system-tokens.md` |
-| BaseLayout / ShareButtons / NextEpisodeTeaser props | `docs/ops/04-component-apis.md` |
-| Episode `.astro` section order + writing rules | `docs/ops/05-episode-page-anatomy.md` + skill |
-| `episodes.json` fields | `docs/ops/06-episodes-json-schema.md` |
-| `manifest.json` fields + status machine | `docs/ops/07-manifest-schema.md` |
-| git commit/push on staging | `docs/ops/08-commit-staging-step-by-step.md` |
-| git commit/push on public | `docs/ops/09-commit-public-step-by-step.md` |
-| Every release workflow step | `docs/ops/10-release-pipeline-bone-level.md` |
-| Every LinkedIn workflow step + ugcPosts payload | `docs/ops/11-linkedin-pipeline-bone-level.md` |
-| Secrets + cron-job.org | `docs/ops/12-credentials-cron-secrets.md` |
-| build/test grep gates | `docs/ops/13-build-test-validate.md` |
-| Beyond Code / blogs / research | `docs/ops/14-beyond-code-and-non-series.md` |
-| Breakage recovery | `docs/ops/15-recovery-runbooks.md` |
+1. Clone **both** repos. Public alone has no `manifest.json` / release workflows.
+2. Author episodes + pipeline on **staging**. Public `main` is force-pushed by releases.
+3. Branch name **`release/epNN`**. Manifest `branch` must match remote exactly.
+4. Paths: `src/pages/series/demystifying-ai/{slug}.astro`, `public/series/epNN-slug.png`, `public/og-series-epNN-slug.png`. Never `articles/` or `images/`.
+5. Start new episodes from `docs/examples/episode-template.astro`.
+6. Wire UI via `src/data/episodes.json` + `<NextEpisodeTeaser current={N} />`. Do not hand-edit homepage series markup.
+7. `episodes.json` `date` uses `"Dec 19"` style — never ISO.
+8. Schedule IST: Mon `hot-topic` (green), Wed `research-paper` (violet), Sat `new-release` (cyan).
+9. No em-dash / en-dash in site copy.
+10. No `Co-authored-by: Cursor` trailers.
+11. Do not post LinkedIn unless user explicitly asks. Skip with `linkedin_posted_on: YYYY-MM-DD`.
+12. Never commit secret values. Names live in `docs/ops/12-credentials-cron-secrets.md`.
+13. Escape literal `{` `}` in `.astro` code samples or build breaks.
+14. Unreleased teasers: **Upcoming** only — never category labels.
+15. Show localhost preview before pushing episode branches.
+16. Keep `AGENTS.md` + `docs/` through release-clean (do not strip them).
+17. Paths like `/Users/...` in old notes are examples — use `$SITE_STAGING` / `$SITE_PUBLIC`.
+18. EP72 "series closes" is page copy, not a pipeline hard-stop. Ask user before EP73+.
+19. If ep number > 72, update homepage hard-coded `72` denominators.
+20. When docs change, update the matching `docs/ops/*` in the same commit.
 
 ---
 
-## 3. Bootstrap (minimal)
+## 3. Cold-start capability matrix
+
+| Task | Docs-only? | Where |
+|------|------------|-------|
+| Clone, `npm ci`, build, dev :4321 | YES | ops/02 |
+| Understand force-push / two-repo danger | YES | ops/09, ops/10 |
+| Ship new episode branch + manifest | YES | template + ops/05-08 + skill writing sections |
+| Match design tokens / badges | YES | ops/03 |
+| Produce hero/OG exact pixels | YES | ops/18 |
+| Release + recover + emergency CLI | YES | ops/10, ops/15 |
+| LinkedIn post/skip + token refresh steps | YES (values need human) | ops/11, ops/12 |
+| Beyond Code safe wording | YES | ops/14 |
+| Homepage experience/projects edits | YES | ops/19 |
+| Choose next topic without user | NO — ask user or propose under ops/17 rules | ops/17 |
+| Read secret values from git | NO — impossible by design | ops/12 |
+
+---
+
+## 4. Bootstrap (portable)
 
 ```bash
+mkdir -p "$HOME/src" && cd "$HOME/src"
 git clone https://github.com/mimran-khan/site-staging.git
 git clone https://github.com/mimran-khan/mimran-khan.github.io.git
-cd site-staging && npm ci && npm run build
-# then read docs/ops/00-read-order.md and continue
+export SITE_STAGING="$HOME/src/site-staging"
+export SITE_PUBLIC="$HOME/src/mimran-khan.github.io"
+cd "$SITE_STAGING" && npm ci && npm run build
+# then read docs/ops/00-read-order.md completely
 ```
 
-Node **20**. Commands: `npm run dev` | `npm run build` (`astro check && astro build`).
+Node **20**. `npm run build` = `astro check && astro build`.
 
 ---
 
-## 4. Release one-liner (mental model)
+## 5. Episode ship loop (mental model)
 
 ```
-manifest pending + release/epNN branch
-  -> cron-job.org repository_dispatch scheduled-release (05:30 UTC Mon/Wed/Sat)
-  -> preflight -> rebase -> merge -> reconcile episodes.json -> sitemap
-  -> mark published -> tag -> delete branch
-  -> release-clean strip (keep AGENTS.md/docs) -> astro build
-  -> force-push public main via PUBLIC_REPO_PAT
-  -> wait deploy + live 200
-  -> dispatch linkedin-post -> ugcPosts 201 -> linkedin_posted_on
+copy docs/examples/episode-template.astro
+  -> write content + images (ops/18)
+  -> update episodes.json (published:false)
+  -> commit on release/epNN + push
+  -> manifest entry on staging main (pending/queued + linkedin_post)
+  -> npm run build + user preview
+  -> cron/dispatch scheduled-release
+  -> preflight -> rebase -> merge -> reconcile -> sitemap
+  -> publish mark -> tag -> delete branch
+  -> release-clean (keep AGENTS.md/docs) -> build -> force-push public
+  -> live 200 -> linkedin-post (unless skipped)
 ```
-
-Full step tables: `docs/ops/10-release-pipeline-bone-level.md` and `docs/ops/11-linkedin-pipeline-bone-level.md`.
 
 ---
 
-## 5. Design one-liner (mental model)
+## 6. Design one-liner
 
-- Tokens in `src/styles/global.css` (`--color-bg` 13 17 23 = `#0d1117`, green 63 185 80 = `#3fb950`)
-- Hero 1024x682, OG 1200x630, EP01 reference composition
-- Episode page: BaseLayout -> hero -> TL;DR -> visual sections -> Bottom Line -> NextEpisodeTeaser -> CTA
-- Category colors drive borders/badges; unpublished = yellow Upcoming only
-
-Full: `docs/ops/03-design-system-tokens.md`, `docs/ops/05-episode-page-anatomy.md`.
+- Tokens: `src/styles/global.css` (`#0d1117` bg, `#3fb950` green)
+- Hero 1024x682 / OG 1200x630 / EP01 reference composition
+- Page: BaseLayout -> hero -> TL;DR -> visuals -> Bottom Line -> NextEpisodeTeaser -> CTA
 
 ---
 
-## 6. Current snapshot (update when pipeline advances)
-
-- As of late Dec 2026: EP1–EP72 published on staging; LinkedIn marked through EP72 (`agentabstain`, 2026-12-19)
-- Next work: create `release/ep73+` + manifest rows (`queued`/`pending`)
-- Re-check live:
+## 7. Verify series state (staging)
 
 ```bash
 python3 - <<'PY'
 import json
 m=json.load(open('manifest.json'))
+eps=json.load(open('src/data/episodes.json'))
+print('last manifest', m['episodes'][-1]['ep'], m['episodes'][-1]['status'], m['episodes'][-1].get('linkedin_posted_on'))
 print('pending', [(e['ep'], e['slug'], e.get('release_date')) for e in m['episodes'] if e['status']=='pending'])
 print('queued', [(e['ep'], e['slug']) for e in m['episodes'] if e['status']=='queued'])
-print('last', m['episodes'][-1]['ep'], m['episodes'][-1]['status'], m['episodes'][-1].get('linkedin_posted_on'))
+print('episodes.json', len(eps), 'unpublished', [e['number'] for e in eps if not e['published']])
 PY
 ```
 
+Snapshot note (update when wrong): as of 2026-12-30, EP1-72 published; no pending; EP73+ requires user topic. Details: `docs/ops/17-series-status-and-backlog.md`.
+
 ---
 
-## 7. Maintenance rule for this documentation
+## 8. Maintenance
 
-When you change workflows, secrets, schemas, design tokens, or commit procedures: **update the matching `docs/ops/*.md` in the same PR/commit** and bump any stale snapshot in section 6. Do not leave AGENTS.md as a high-level orphan.
+Any workflow/schema/design/commit-procedure change MUST update the matching `docs/ops/*.md` in the same commit. Re-run a cold-start read of AGENTS.md after large doc edits.
