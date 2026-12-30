@@ -4,24 +4,14 @@ import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import '../styles/global.css';
 
-interface Props {
-  title: string;
-  description: string;
-  image?: string;
-  keywords?: string;
-  publishedDate?: string;
-  modifiedDate?: string;
-  articleSection?: string;
-  articleTags?: string[];
-}
-
-const { title, description, image, keywords, publishedDate, modifiedDate, articleSection, articleTags } = Astro.props;
+import type { ComponentProps } from 'astro/types';
+type Props = ComponentProps<typeof BaseHead>;
 ---
 
 <!doctype html>
 <html lang="en">
   <head>
-    <BaseHead title={title} description={description} image={image} keywords={keywords} publishedDate={publishedDate} modifiedDate={modifiedDate} articleSection={articleSection} articleTags={articleTags} />
+    <BaseHead {...Astro.props} />
     <meta name="google-site-verification" content="9YAPhMGIK7OYp3JqaWvd5RV768Qe6oQESDiy5Xpzew0" />
   </head>
   <body class="min-h-screen flex flex-col bg-background text-foreground">

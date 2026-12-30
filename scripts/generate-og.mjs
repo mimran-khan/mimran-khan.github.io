@@ -129,17 +129,17 @@ const defaultOgSvg = `
   <rect width="1200" height="630" fill="url(#grid)"/>
   
   <text x="80" y="200" font-family="monospace" font-size="22" fill="#3fb950">$ whoami</text>
-  <text x="80" y="290" font-family="system-ui, -apple-system, sans-serif" font-size="64" font-weight="700" fill="#f0f6fc">Imran Khan</text>
-  <text x="80" y="350" font-family="system-ui, -apple-system, sans-serif" font-size="30" fill="#8b949e">Senior ML Engineer @ Red Hat</text>
+  <text x="80" y="290" font-family="system-ui, -apple-system, sans-serif" font-size="64" font-weight="700" fill="#f0f6fc">Mohammed Imran Khan</text>
+  <text x="80" y="350" font-family="system-ui, -apple-system, sans-serif" font-size="30" fill="#8b949e">Senior Machine Learning Engineer at IBM</text>
   
   <text x="80" y="430" font-family="monospace" font-size="20" fill="#3fb950">&gt;</text>
   <text x="115" y="430" font-family="monospace" font-size="20" fill="#f0f6fc">Agentic AI &amp; Multi-Agent Systems</text>
   <text x="80" y="465" font-family="monospace" font-size="20" fill="#3fb950">&gt;</text>
   <text x="115" y="465" font-family="monospace" font-size="20" fill="#f0f6fc">RAG Pipelines &amp; LLM Applications</text>
   <text x="80" y="500" font-family="monospace" font-size="20" fill="#3fb950">&gt;</text>
-  <text x="115" y="500" font-family="monospace" font-size="20" fill="#f0f6fc">PhD Scholar | IIT Kanpur | BITS Pilani</text>
+  <text x="115" y="500" font-family="monospace" font-size="20" fill="#f0f6fc">PhD Research | Amrita Vishwa Vidyapeetham</text>
   
-  <rect x="80" y="555" width="100" height="4" rx="2" fill="#EE0000"/>
+  <rect x="80" y="555" width="100" height="4" rx="2" fill="#3fb950"/>
   <text x="1120" y="595" font-family="monospace" font-size="18" fill="#3fb950" text-anchor="end">mimran-khan.github.io</text>
 </svg>`;
 
@@ -149,6 +149,6 @@ async function generate(svg, filename) {
   console.log(`Generated ${filename}`);
 }
 
-await generate(blogOgSvg, 'og-blog-agents.png');
+if (!process.argv.includes('--profile-only')) await generate(blogOgSvg, 'og-blog-agents.png');
 await generate(defaultOgSvg, 'og-default.png');
 console.log('Done');

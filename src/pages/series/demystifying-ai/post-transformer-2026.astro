@@ -144,7 +144,7 @@ import NextEpisodeTeaser from '../../../components/NextEpisodeTeaser.astro';
             <span class="text-xs font-mono text-green font-bold">2. DIFFUSION LLMs</span>
             <span class="px-1.5 py-0.5 text-[9px] font-mono bg-green/10 border border-green/20 text-green rounded">Mercury 3</span>
           </div>
-          <p class="text-[11px] text-foreground/60 mb-2">Generate all tokens <strong>in parallel</strong> through iterative denoising, like how image diffusion models work but applied to text. Mercury 3 (<a href="/series/demystifying-ai/mercury-3" class="text-green hover:underline">EP46</a>) showed this can match autoregressive quality at 10x the throughput because you are not waiting for each token before generating the next one.</p>
+          <p class="text-[11px] text-foreground/60 mb-2">Generate all tokens <strong>in parallel</strong> through iterative denoising, like how image diffusion models work but applied to text. Mercury 3 (<a href="/series/demystifying-ai/mercury-3-diffusion" class="text-green hover:underline">EP46</a>) showed this can match autoregressive quality at 10x the throughput because you are not waiting for each token before generating the next one.</p>
           <div class="flex flex-wrap gap-2 mt-3">
             <span class="text-[10px] text-green bg-green/10 px-2 py-0.5 rounded">&#x2713; Parallel generation</span>
             <span class="text-[10px] text-green bg-green/10 px-2 py-0.5 rounded">&#x2713; Massive throughput</span>
@@ -234,7 +234,7 @@ import NextEpisodeTeaser from '../../../components/NextEpisodeTeaser.astro';
       </div>
 
       <p class="text-sm text-secondary leading-relaxed mb-0">
-        The ratio matters. Nemotron 3.5 and Jamba both use roughly 3:1 or 4:1 Mamba-to-attention ratios. That means 75-80% of layers run at linear cost. The attention layers handle the 20% of computation where precise token-level retrieval is critical. The result: transformer-quality outputs at a fraction of the compute. GGUF quantization (<a href="/series/demystifying-ai/gguf-format" class="text-green hover:underline">EP44</a>) makes these hybrids even more deployable on consumer hardware.
+        The ratio matters. Nemotron 3.5 and Jamba both use roughly 3:1 or 4:1 Mamba-to-attention ratios. That means 75-80% of layers run at linear cost. The attention layers handle the 20% of computation where precise token-level retrieval is critical. The result: transformer-quality outputs at a fraction of the compute. GGUF quantization (<a href="/series/demystifying-ai/transformers-gguf" class="text-green hover:underline">EP44</a>) makes these hybrids even more deployable on consumer hardware.
       </p>
     </div>
 

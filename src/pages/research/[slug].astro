@@ -23,7 +23,7 @@ const glow = 'from-violet-500/15 via-transparent to-transparent';
 const paperUrl = paper.paperUrl;
 const readLabel = paper.readLabel || 'Read paper';
 const figuresIntro = paper.figuresIntro || 'Exact figures from the manuscript. Click any figure to enlarge.';
-const publishedDate = paper.publishedDate || '2026-11-02';
+const publishedDate = paper.publishedDate;
 const keywords = paper.keywords || `${paper.paperId}, ${paper.shortTitle}, published research`;
 const poster = paper.poster || null;
 const comparison = paper.comparison;
@@ -31,7 +31,8 @@ const comparison = paper.comparison;
 
 <BaseLayout
   title={paper.shortTitle}
-  description={paper.abstract}
+  paper={paper}
+  description={paper.summary}
   keywords={keywords}
   publishedDate={publishedDate}
   articleSection="Research"
@@ -80,7 +81,7 @@ const comparison = paper.comparison;
         </div>
 
         <div class="grid grid-cols-2 sm:flex sm:flex-wrap items-stretch gap-2 sm:gap-3 my-6 [&>.btn]:max-sm:px-1 [&>.btn]:max-sm:text-xs">
-          <a href={paperUrl} target="_blank" rel="noopener noreferrer" class="btn btn-primary text-sm">
+          <a data-paper-link href={paperUrl} target="_blank" rel="noopener noreferrer" class="btn btn-primary text-sm">
             {readLabel}
           </a>
           {paper.video && <a href="#explainer" data-play-explainer class="btn btn-secondary text-sm inline-flex items-center gap-2">
@@ -163,7 +164,7 @@ const comparison = paper.comparison;
               <p class="text-sm font-medium text-foreground mb-1">{paper.video.title}</p>
               <p class="text-xs text-secondary max-w-md mx-auto leading-relaxed">{paper.video.note}</p>
             </div>
-            <span class="text-[10px] font-mono text-secondary/60 px-2 py-0.5 rounded border border-border">Coming soon</span>
+            <span class="text-[10px] font-mono text-secondary px-2 py-0.5 rounded border border-border">Coming soon</span>
           </div>
         )}
       </section>}
@@ -340,7 +341,7 @@ const comparison = paper.comparison;
 
       <div class="flex flex-wrap items-center justify-between gap-4 mb-10">
         <div class="flex flex-wrap items-center gap-3">
-          <a href={paperUrl} target="_blank" rel="noopener noreferrer" class="btn btn-primary text-sm">
+          <a data-paper-link href={paperUrl} target="_blank" rel="noopener noreferrer" class="btn btn-primary text-sm">
             {readLabel}
           </a>
         </div>

@@ -76,8 +76,7 @@ const id = `deck-${Math.random().toString(36).slice(2, 9)}`;
 </style>
 
 <script>
-  import { parse } from '@web-ppt/core';
-  import { Viewer } from '@web-ppt/viewer-core';
+  import type { Viewer } from '@web-ppt/viewer-core';
 
   type DeckViewer = Viewer;
 
@@ -99,7 +98,9 @@ const id = `deck-${Math.random().toString(36).slice(2, 9)}`;
     if (!stage) return;
 
     try {
-      const res = await fetch(src);
+      const [res, { parse }, { Viewer }] = await Promise.all([
+        fetch(src), import('@web-ppt/core'), import('@web-ppt/viewer-core')
+      ]);
       if (!res.ok) throw new Error(`Failed to load deck (${res.status})`);
       const buf = await res.arrayBuffer();
       const pres = await parse(buf);
@@ -229,7 +230,6 @@ const id = `deck-${Math.random().toString(36).slice(2, 9)}`;
         }
       };
       window.addEventListener('keydown', onKey);
-      stage.focus({ preventScroll: true });
 
       (root as HTMLElement & { __pptxViewer?: DeckViewer }).__pptxViewer = viewer;
     } catch (err) {
@@ -243,7 +243,13 @@ const id = `deck-${Math.random().toString(36).slice(2, 9)}`;
 
   function init() {
     document.querySelectorAll<HTMLElement>('[data-pptx-root]').forEach((root) => {
-      void mountDeck(root);
+      if (!('IntersectionObserver' in window)) return void mountDeck(root);
+      const observer = new IntersectionObserver(([entry]) => {
+        if (!entry.isIntersecting) return;
+        observer.disconnect();
+        void mountDeck(root);
+      }, { rootMargin: '600px' });
+      observer.observe(root);
     });
   }
 

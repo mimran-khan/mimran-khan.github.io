@@ -14,7 +14,7 @@ const { src, title = 'Explainer video', poster } = Astro.props;
       data-vp-video
       class="w-full h-full object-contain"
       playsinline
-      preload="metadata"
+      preload="none"
       poster={poster}
       src={src}
     ></video>
@@ -92,7 +92,7 @@ const { src, title = 'Explainer video', poster } = Astro.props;
 
   <div class="px-4 py-2.5 border-t border-border bg-elevated/60 flex items-center justify-between gap-3">
     <p class="text-[12px] text-secondary truncate">{title}</p>
-    <p class="text-[10px] font-mono text-secondary/60 shrink-0">Space = play · ← → seek · M mute</p>
+    <p class="text-[10px] font-mono text-secondary shrink-0">Space = play · ← → seek · M mute</p>
   </div>
 </div>
 

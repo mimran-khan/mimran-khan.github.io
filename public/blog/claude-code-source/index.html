@@ -4,13 +4,11 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Claude Code Leaked | 512K Lines of Anthropic's AI Agent Source Code Exposed</title>
-    <!-- Google Analytics (GA4) -->
-    <script async src="https://www.googletagmanager.com/gtag/js?id=G-SW4GRWXV31"></script>
-    <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-SW4GRWXV31');</script>
+    <script defer src="/analytics.js"></script>
     <meta name="description" content="The complete decompiled source of Anthropic's agentic coding CLI accidentally leaked via npm. 512,000+ lines of TypeScript, 40+ AI tools, 85+ commands. Full technical deep dive into how Claude Code works.">
     <meta name="keywords" content="Claude Code, Anthropic, AI coding assistant, source code leak, TypeScript, agentic AI, LLM tools, Claude API, AI agent architecture, npm leak">
     <meta name="author" content="Mohammed Imran Khan">
-    <meta name="robots" content="index, follow">
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
     <link rel="canonical" href="https://mimran-khan.github.io/blog/claude-code-source/">
     
     <!-- Open Graph / Facebook -->
@@ -19,8 +17,13 @@
     <meta property="og:title" content="Claude Code Leaked | 512K Lines of Anthropic's AI Agent Exposed">
     <meta property="og:description" content="Anthropic accidentally shipped a source map in their npm package, exposing 512,000+ lines of TypeScript. See exactly how the most advanced AI coding assistant works.">
     <meta property="og:image" content="https://mimran-khan.github.io/og-blog-claude-code-source.png">
-    <meta property="og:site_name" content="Claude Code Source Analysis">
+    <meta property="og:site_name" content="Mohammed Imran Khan">
     
+    <meta property="og:image:width" content="836">
+    <meta property="og:image:height" content="228">
+    <meta property="og:image:alt" content="Claude Code source analysis">
+    <meta property="article:published_time" content="2026-03-31">
+    <meta name="twitter:image:alt" content="Claude Code source analysis">
     <!-- Twitter -->
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:url" content="https://mimran-khan.github.io/blog/claude-code-source/">
@@ -28,11 +31,18 @@
     <meta name="twitter:description" content="Anthropic accidentally shipped a source map in their npm package, exposing 512,000+ lines of TypeScript. Full technical deep dive.">
     <meta name="twitter:image" content="https://mimran-khan.github.io/og-blog-claude-code-source.png">
     
+    <script type="application/ld+json">
+    {"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[
+      {"@type":"ListItem","position":1,"name":"Home","item":"https://mimran-khan.github.io/"},
+      {"@type":"ListItem","position":2,"name":"Claude Code source analysis","item":"https://mimran-khan.github.io/blog/claude-code-source/"}
+    ]}
+    </script>
     <!-- Structured Data for Rich Snippets -->
     <script type="application/ld+json">
     {
         "@context": "https://schema.org",
-        "@type": "TechArticle",
+        "@type": "BlogPosting",
+        "image": "https://mimran-khan.github.io/og-blog-claude-code-source.png",
         "headline": "Claude Code Leaked: Complete Source Code Analysis",
         "description": "Technical deep dive into Anthropic's Claude Code agentic coding CLI. 512,000+ lines of TypeScript accidentally exposed via npm package.",
         "author": {
@@ -47,7 +57,7 @@
         },
         "mainEntityOfPage": {
             "@type": "WebPage",
-            "@id": "https://mimran-khan.github.io/claude-code-source/"
+            "@id": "https://mimran-khan.github.io/blog/claude-code-source/"
         },
         "about": {
             "@type": "SoftwareSourceCode",
@@ -70,6 +80,7 @@
     <!-- AOS Animation Library -->
     <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
     
+    <noscript><style>[data-aos] { opacity: 1 !important; transform: none !important; }</style></noscript>
     <style>
         :root {
             --primary: #E85D5D;
@@ -3383,9 +3394,6 @@ When debugging, follow these steps:
             <div class="footer-simple-content">
                 <!-- Visitor Stats - No setup required! -->
                 <div class="visitor-stats" style="margin-bottom: 20px; display: flex; justify-content: center; gap: 12px; flex-wrap: wrap; align-items: center;">
-                    <!-- Visitor Counter (visitor-badge.laobi.icu - free, works!) -->
-                    <img src="https://visitor-badge.laobi.icu/badge?page_id=mimran-khan.claude-code-source&left_color=%23555555&right_color=%236B5CE7&left_text=Page%20Views" alt="Page Views">
-                    
                     <!-- GitHub Stats -->
                     <img src="https://img.shields.io/github/stars/mimran-khan/claude-code-source?style=flat-square&logo=github&label=Stars&color=yellow" alt="Stars">
                     <img src="https://img.shields.io/github/forks/mimran-khan/claude-code-source?style=flat-square&logo=github&label=Forks&color=blue" alt="Forks">
@@ -3398,6 +3406,7 @@ When debugging, follow these steps:
                 </p>
             </div>
         </div>
+        <button type="button" data-analytics-choice hidden>Analytics settings</button>
     </footer>
 
     <!-- Scroll to Top -->
@@ -3407,7 +3416,10 @@ When debugging, follow these steps:
     <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
     <script>
         // Initialize AOS
-        AOS.init({
+        if (!window.AOS) {
+            document.querySelectorAll('[data-aos]').forEach(el => el.removeAttribute('data-aos'));
+        }
+        window.AOS?.init({
             duration: 800,
             easing: 'ease-out-cubic',
             once: true,

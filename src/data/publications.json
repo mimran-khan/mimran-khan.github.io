@@ -100,7 +100,10 @@
     "video": {
       "status": "ready",
       "title": "Cracking Sanskrit",
-      "src": "/research/videos/sanskrit-base-word-prediction-explainer.mp4"
+      "src": "/research/videos/sanskrit-base-word-prediction-explainer.mp4",
+      "thumbnail": "/research/videos/sanskrit-base-word-prediction-explainer.jpg",
+      "uploadDate": "2026-12-30",
+      "duration": "PT277S"
     },
     "pipeline": [
       {
@@ -299,7 +302,10 @@
       "status": "ready",
       "title": "Well-Typed Agents Don't Deadlock",
       "note": "A walkthrough of SessionStack: why MCP + A2A can deadlock silently, the three deploy-time checks, and the live monitor.",
-      "src": "/research/videos/well-typed-agents-explainer.mp4"
+      "src": "/research/videos/well-typed-agents-explainer.mp4",
+      "thumbnail": "/research/videos/well-typed-agents-explainer.jpg",
+      "uploadDate": "2026-12-04",
+      "duration": "PT460S"
     },
     "pipeline": [
       {
@@ -490,7 +496,10 @@
       "status": "ready",
       "title": "The Shadow Gate - AI Safety in Process Operations",
       "note": "A walkthrough of the Propose-Validate-Correct shadow-plant architecture for safe AI agents.",
-      "src": "/research/videos/pvc-shadow-plant-explainer.mp4"
+      "src": "/research/videos/pvc-shadow-plant-explainer.mp4",
+      "thumbnail": "/research/videos/pvc-shadow-plant-explainer.jpg",
+      "uploadDate": "2026-11-15",
+      "duration": "PT358S"
     },
     "pipeline": [
       {
@@ -680,7 +689,10 @@
       "status": "ready",
       "title": "Bounded Autonomy explainer",
       "note": "A 4-minute walkthrough of the budget-constrained framework for AI agents in safety-critical process environments.",
-      "src": "/research/videos/bounded-autonomy-explainer.mp4"
+      "src": "/research/videos/bounded-autonomy-explainer.mp4",
+      "thumbnail": "/research/videos/bounded-autonomy-explainer.jpg",
+      "uploadDate": "2026-11-15",
+      "duration": "PT245S"
     },
     "pipeline": [
       {

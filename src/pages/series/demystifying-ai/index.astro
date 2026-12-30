@@ -17,7 +17,7 @@ const seriesSchema = {
   "@context": "https://schema.org",
   "@type": "ItemList",
   "name": "Demystifying AI in 5 Minutes",
-  "description": "One AI concept. Under 5 minutes. Three times a week. Built for engineers who ship.",
+  "description": "Explore 72 short articles on AI research, engineering and new releases. Search by topic or browse the full series.",
   "url": `${siteUrl}/series/demystifying-ai`,
   "numberOfItems": publishedEpisodes.length,
   "itemListElement": publishedEpisodes.map((ep, idx) => ({
@@ -31,10 +31,10 @@ const seriesSchema = {
 
 <BaseLayout
   title="Demystifying AI in 5 Minutes | Series"
-  description="One AI concept. Under 5 minutes. Three times a week. Breaking down cutting-edge AI research, hot topics, and new releases for builders."
+  description="Explore 72 short articles on AI research, engineering and new releases. Search by topic or browse the full series."
   keywords="AI, Machine Learning, Demystifying AI, Research Papers, Agentic AI, LLMs, MCP, A2A, Deep Agents, Context Engineering"
 >
-  <script type="application/ld+json" set:html={JSON.stringify(seriesSchema)} />
+  <script is:inline type="application/ld+json" set:html={JSON.stringify(seriesSchema).replace(/</g, '\\u003c')} />
   <div class="min-h-screen">
     <!-- Hero -->
     <section class="relative overflow-hidden border-b border-border">
@@ -127,7 +127,7 @@ const seriesSchema = {
             <div class="relative">
               <svg class="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-secondary" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
               <input
-                id="ep-search"
+                id="ep-search" aria-label="Search episodes"
                 type="text"
                 placeholder="Search episodes... try 'zero day', 'LoRA', 'open source'"
                 class="w-full pl-10 pr-4 py-2.5 rounded-xl bg-elevated border border-border text-sm text-foreground placeholder:text-secondary/50 focus:outline-none focus:border-green/40 focus:ring-1 focus:ring-green/20 transition-all font-mono"
@@ -320,7 +320,7 @@ const seriesSchema = {
     if (!dataEl) return;
 
     var episodes = JSON.parse(dataEl.textContent);
-    var fuse = new Fuse(episodes, {
+    var fuse = window.Fuse && new Fuse(episodes, {
       keys: [
         { name: 'title', weight: 1.0 },
         { name: 'hook', weight: 0.7 },
@@ -356,7 +356,9 @@ const seriesSchema = {
       var matchingNums;
 
       if (query) {
-        var results = fuse.search(query);
+        var results = fuse ? fuse.search(query) : episodes
+          .filter(ep => [ep.title, ep.hook, ep.category].join(' ').toLowerCase().includes(query.toLowerCase()))
+          .map(item => ({item}));
         matchingNums = new Set(results.map(function(r) { return r.item.number; }));
       } else {
         matchingNums = new Set(episodes.map(function(e) { return e.number; }));
