@@ -1,4 +1,4 @@
-import { readFileSync, writeFileSync } from 'fs';
+import { readFileSync, writeFileSync, existsSync } from 'fs';
 import { resolve, dirname } from 'path';
 import { fileURLToPath } from 'url';
 
@@ -15,6 +15,22 @@ const blogUrls = [
   { loc: '/blog/agents-all-the-way-down', lastmod: '2026-04-29', changefreq: 'monthly', priority: '0.8' },
   { loc: '/blog/deltaforge', lastmod: '2026-06-05', changefreq: 'monthly', priority: '0.8' },
 ];
+
+const staticUrls = [
+  { loc: '/beyond-code', lastmod: today, changefreq: 'monthly', priority: '0.7' },
+];
+
+let researchUrls = [];
+const pubPath = resolve(root, 'src/data/publications.json');
+if (existsSync(pubPath)) {
+  const pubs = JSON.parse(readFileSync(pubPath, 'utf-8'));
+  researchUrls = pubs.map((p) => ({
+    loc: `/research/${p.slug}`,
+    lastmod: today,
+    changefreq: 'monthly',
+    priority: '0.8',
+  }));
+}
 
 const publishedManifest = new Map(
   manifest.episodes
@@ -45,6 +61,8 @@ const episodeUrls = publishedEps.map(ep => ({
 const allUrls = [
   { loc: '/', lastmod: today, changefreq: 'weekly', priority: '1.0' },
   ...blogUrls,
+  ...staticUrls,
+  ...researchUrls,
   { loc: '/series/demystifying-ai', lastmod: today, changefreq: 'weekly', priority: '0.9' },
   ...episodeUrls,
 ];
@@ -61,4 +79,6 @@ ${allUrls.map(u => `  <url>
 `;
 
 writeFileSync(resolve(root, 'public/sitemap.xml'), xml);
-console.log(`Sitemap generated: ${allUrls.length} URLs (${blogUrls.length} blogs, ${publishedEps.length} episodes).`);
+console.log(
+  `Sitemap generated: ${allUrls.length} URLs (${blogUrls.length} blogs, ${staticUrls.length} static, ${researchUrls.length} research, ${publishedEps.length} episodes).`
+);
