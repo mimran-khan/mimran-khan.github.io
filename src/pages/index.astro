@@ -2,6 +2,7 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Hero from '../components/Hero.astro';
 import ProjectCard from '../components/ProjectCard.astro';
+import PublicationLogos from '../components/PublicationLogos.astro';
 import EducationTimeline from '../components/EducationTimeline.astro';
 import EventsCarousel from '../components/EventsCarousel.astro';
 import CommunityRescue from '../components/CommunityRescue.astro';
@@ -432,7 +433,7 @@ const seriesComplete = !nextEpisode;
         </p>
       </div>
 
-      <div class="grid grid-cols-2 gap-3 sm:gap-4">
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-4">
         {publications.map((paper) => (
           <a
             href={`/research/${paper.slug}`}
@@ -464,15 +465,9 @@ const seriesComplete = !nextEpisode;
               ))}
             </div>
 
-            <div class="flex items-center justify-between gap-3">
+            <div class="flex items-center justify-between gap-3 mt-auto">
               <span class="text-[10px] font-mono text-violet-400/70 group-hover:text-violet-400 transition-colors shrink-0">Open paper →</span>
-              <img
-                src={paper.venueLogo || '/research/adipec-adnoc-white.png?v=2'}
-                alt={paper.venueLogoAlt || 'Conference'}
-                class={`h-9 sm:h-10 w-auto max-w-[58%] object-contain object-right opacity-95 group-hover:opacity-100 transition-opacity ${paper.venueLogoOnDark === false ? 'rounded bg-white p-1' : ''}`}
-                loading="lazy"
-                decoding="async"
-              />
+              <PublicationLogos paper={paper} compact />
             </div>
           </a>
         ))}

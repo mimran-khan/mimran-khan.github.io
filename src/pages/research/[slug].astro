@@ -4,6 +4,7 @@ import ShareButtons from '../../components/ShareButtons.astro';
 import PptxSlideshow from '../../components/PptxSlideshow.astro';
 import PaperFigures from '../../components/PaperFigures.astro';
 import VideoPlayer from '../../components/VideoPlayer.astro';
+import PublicationLogos from '../../components/PublicationLogos.astro';
 import publications from '../../data/publications.json';
 
 export function getStaticPaths() {
@@ -14,19 +15,18 @@ export function getStaticPaths() {
 }
 
 const { paper } = Astro.props;
+const affiliations: { id: string; label: string; shortLabel?: string }[] = paper.affiliationList;
 const chartAccent = 'violet';
 const accentText = 'text-violet-400';
 const accentBorder = 'hover:border-violet-400/40';
 const glow = 'from-violet-500/15 via-transparent to-transparent';
 const paperUrl = paper.paperUrl;
 const readLabel = paper.readLabel || 'Read paper';
-const venueLogo = paper.venueLogo || '/research/adipec-adnoc-white.png?v=2';
-const venueLogoAlt = paper.venueLogoAlt || 'Conference';
-const venueLogoOnDark = paper.venueLogoOnDark !== false;
 const figuresIntro = paper.figuresIntro || 'Exact figures from the manuscript. Click any figure to enlarge.';
 const publishedDate = paper.publishedDate || '2026-11-02';
 const keywords = paper.keywords || `${paper.paperId}, ${paper.shortTitle}, published research`;
 const poster = paper.poster || null;
+const comparison = paper.comparison;
 ---
 
 <BaseLayout
@@ -47,13 +47,13 @@ const poster = paper.poster || null;
           Published Research
         </a>
 
-        <div class="flex flex-wrap items-center gap-2 mb-5">
+        <div class="grid grid-cols-[1fr_auto] sm:flex sm:flex-wrap items-center gap-x-3 gap-y-1 mb-5">
           <span class="text-[10px] font-mono text-secondary">{paper.venue}</span>
-          <span class="text-[10px] font-mono text-secondary">{paper.paperId}</span>
-          <span class="text-[10px] font-mono text-green sm:ml-auto">{paper.role}</span>
+          <span class="col-span-2 text-[10px] font-mono text-secondary">{paper.paperId}</span>
+          <span class="row-start-1 col-start-2 text-[10px] font-mono text-green sm:ml-auto">{paper.role}</span>
         </div>
 
-        <h1 class="text-2xl sm:text-4xl font-bold text-foreground leading-[1.15] tracking-tight max-w-4xl mb-4">
+        <h1 class="text-balance text-2xl sm:text-4xl font-bold text-foreground leading-[1.15] tracking-tight max-w-4xl mb-4">
           {paper.title}
         </h1>
 
@@ -62,37 +62,34 @@ const poster = paper.poster || null;
         </p>
 
         <div class="max-w-3xl mb-2">
-          <p class="text-sm text-secondary leading-relaxed">
+          <p class="text-sm text-secondary leading-relaxed text-balance">
             {paper.authorList.map((a, i) => (
-              <>
-                {i > 0 && <span>, </span>}
-                <span class="whitespace-nowrap text-foreground/90">
-                  {a.name}<sup class={`text-[10px] ${accentText}`}>{a.aff}</sup>
-                </span>
-              </>
+              <span class="inline-block text-foreground/90 mr-1">
+                {a.name}<sup class={`text-[10px] ${accentText}`}>{a.aff}</sup>{i < paper.authorList.length - 1 && ','}
+              </span>
             ))}
           </p>
           <ul class="mt-2 space-y-0.5">
-            {paper.affiliationList.map((aff) => (
-              <li class="text-[11px] text-secondary/80 leading-snug">
-                <span class={`font-mono ${accentText}`}>{aff.id}</span> {aff.label}
+            {affiliations.map((aff) => (
+              <li class="flex gap-2 text-[11px] text-secondary leading-snug" title={aff.shortLabel ? aff.label : undefined}>
+                <span class={`font-mono ${accentText}`}>{aff.id}</span> {aff.shortLabel || aff.label}
               </li>
             ))}
           </ul>
-          <p class="text-[10px] font-mono text-secondary/60 mt-2">DOI {paper.doi}</p>
+          <p class="text-[11px] font-mono text-secondary mt-2">DOI {paper.doi}</p>
         </div>
 
-        <div class="flex flex-wrap items-center gap-3 mt-6 mb-6">
+        <div class="grid grid-cols-2 sm:flex sm:flex-wrap items-stretch gap-2 sm:gap-3 my-6 [&>.btn]:max-sm:px-1 [&>.btn]:max-sm:text-xs">
           <a href={paperUrl} target="_blank" rel="noopener noreferrer" class="btn btn-primary text-sm">
             {readLabel}
           </a>
-          <a href="#explainer" data-play-explainer class="btn btn-secondary text-sm inline-flex items-center gap-2">
+          {paper.video && <a href="#explainer" data-play-explainer class="btn btn-secondary text-sm inline-flex items-center gap-2">
             <svg class="w-3.5 h-3.5" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
             Play explainer
-          </a>
-          <a href="#slides" class="btn btn-secondary text-sm">
+          </a>}
+          {paper.slides && <a href="#slides" class="btn btn-secondary text-sm">
             View slides
-          </a>
+          </a>}
           {poster && (
             <a href="#poster" class="btn btn-secondary text-sm">
               View poster
@@ -112,18 +109,19 @@ const poster = paper.poster || null;
         </div>
 
         <!-- Jump nav -->
-        <nav class="flex flex-wrap gap-2 text-[11px] font-mono">
+        <nav aria-label="Paper sections" class="grid grid-cols-3 sm:flex sm:flex-wrap gap-2 text-center text-[11px] font-mono">
           {[
-            ['#summary', 'Summary'],
-            ['#results', 'Results'],
-            ['#explainer', 'Explainer'],
-            ['#pipeline', 'Pipeline'],
+            ['#summary', 'Summary & results'],
+            ...(paper.video ? [['#explainer', 'Explainer']] : []),
+            ...(paper.pipeline ? [['#pipeline', 'Pipeline']] : []),
             ['#viz', 'Figures'],
             ['#findings', 'Findings'],
-            ['#slides', 'Slides'],
+            ...(paper.slides ? [['#slides', 'Slides']] : []),
             ...(poster ? [['#poster', 'Poster'] as [string, string]] : []),
           ].map(([href, label]) => (
-            <a href={href} class={`px-2.5 py-1 rounded-md border border-border bg-elevated/80 text-secondary ${accentBorder} hover:text-foreground transition-colors`}>{label}</a>
+            <a href={href} class={`flex items-center justify-center px-1 sm:px-2.5 py-1.5 sm:py-1 rounded-md border border-border bg-elevated/80 text-secondary ${accentBorder} hover:text-foreground transition-colors`}>
+              {href === '#summary' ? <span>Summary<span class="hidden sm:inline"> &amp; results</span></span> : label}
+            </a>
           ))}
         </nav>
       </div>
@@ -138,9 +136,9 @@ const poster = paper.poster || null;
             <p class="text-base text-foreground/95 leading-relaxed mb-4">{paper.summary}</p>
             <p class="text-sm text-secondary leading-relaxed">{paper.abstract}</p>
           </div>
-          <div id="results" class="lg:col-span-2 grid grid-cols-2 gap-3 content-start">
+          <div id="results" class="lg:col-span-2 grid grid-cols-2 gap-3 auto-rows-fr">
             {paper.results.map((r) => (
-              <div class={`p-4 rounded-2xl border border-border bg-elevated ${accentBorder} transition-colors`}>
+              <div class={`p-4 flex flex-col justify-center rounded-2xl border border-border bg-elevated ${accentBorder} transition-colors`}>
                 <p class={`font-mono text-2xl font-bold mb-1.5 ${accentText}`}>{r.value}</p>
                 <p class="text-[11px] text-secondary leading-snug">{r.label}</p>
               </div>
@@ -150,7 +148,7 @@ const poster = paper.poster || null;
       </section>
 
       <!-- Video -->
-      <section class="mb-14" id="explainer">
+      {paper.video && <section class="mb-14" id="explainer">
         <p class="text-[10px] font-mono text-green mb-3">// Explainer video</p>
         {paper.video.status === 'ready' && paper.video.src ? (
           <VideoPlayer src={paper.video.src} title={paper.video.title} />
@@ -168,7 +166,7 @@ const poster = paper.poster || null;
             <span class="text-[10px] font-mono text-secondary/60 px-2 py-0.5 rounded border border-border">Coming soon</span>
           </div>
         )}
-      </section>
+      </section>}
 
       <!-- Pipeline -->
       {paper.pipeline && (
@@ -229,12 +227,51 @@ const poster = paper.poster || null;
       <section id="viz" class="mb-14">
         <div class="mb-6 max-w-2xl">
           <p class="text-[10px] font-mono text-green mb-2">// Figures from the paper</p>
-          <h2 class="text-xl sm:text-2xl font-bold text-foreground mb-2">Graphs as published</h2>
+          <h2 class="text-xl sm:text-2xl font-bold text-foreground mb-2">{comparison ? 'Figures and results' : 'Graphs as published'}</h2>
           <p class="text-sm text-secondary leading-relaxed">
             {figuresIntro}
           </p>
         </div>
-        <PaperFigures figures={paper.figures as any} accent={chartAccent} />
+        <PaperFigures figures={paper.figures} accent={chartAccent}>
+          {comparison && (
+            <figure id="comparison" class="flex flex-col overflow-hidden rounded-xl border border-border bg-elevated">
+              <div class="px-3 py-2 border-b border-border bg-background/40">
+                <p class="text-[10px] font-mono text-violet-400">{comparison.source}</p>
+                <h3 class="text-xs sm:text-[13px] font-semibold leading-snug">{comparison.title}</h3>
+              </div>
+              <div class="flex flex-1 items-center bg-white px-3 py-4 sm:px-4 text-slate-900">
+                <table class="w-full table-fixed text-xs text-right tabular-nums">
+                  <caption class="sr-only">Exact-match accuracy by model and test split</caption>
+                  <thead class="text-slate-600">
+                    <tr>
+                      <th scope="col" class="pb-2 text-left font-medium">Model</th>
+                      <th scope="col" class="pb-2 font-medium">Standard</th>
+                      <th scope="col" class="pb-2 font-medium">Unseen bases</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {comparison.rows.map((row) => (
+                      <tr class="border-t border-slate-200">
+                        <th scope="row" class="py-3 text-left font-semibold">{row.model}</th>
+                        {[row.standard, row.disjoint].map((value, i) => (
+                          <td class="py-2 pl-3 font-mono">
+                            {value.toFixed(2)}%
+                            <div aria-hidden="true" class="mt-1 h-1.5 rounded-full bg-slate-100">
+                              <div class:list={['h-full rounded-full', i === 0 ? 'bg-blue-600' : 'bg-orange-500']} style={{ width: value + '%' }}></div>
+                            </div>
+                          </td>
+                        ))}
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+              <figcaption class="px-3 py-2 border-t border-border text-[11px] leading-snug text-secondary">
+                {comparison.description}
+              </figcaption>
+            </figure>
+          )}
+        </PaperFigures>
       </section>
 
       <!-- Findings -->
@@ -264,9 +301,9 @@ const poster = paper.poster || null;
       </section>
 
       <!-- Slideshow -->
-      <section id="slides" class="mb-12">
+      {paper.slides && <section id="slides" class="mb-12">
         <PptxSlideshow src={paper.slides} title={paper.shortTitle} slideCount={paper.slideCount} />
-      </section>
+      </section>}
 
       {/* Conference poster */}
       {poster && (
@@ -301,19 +338,13 @@ const poster = paper.poster || null;
         </section>
       )}
 
-      <div class="flex flex-wrap items-end justify-between gap-4 mb-10">
+      <div class="flex flex-wrap items-center justify-between gap-4 mb-10">
         <div class="flex flex-wrap items-center gap-3">
           <a href={paperUrl} target="_blank" rel="noopener noreferrer" class="btn btn-primary text-sm">
             {readLabel}
           </a>
         </div>
-        <img
-          src={venueLogo}
-          alt={venueLogoAlt}
-          class={`h-12 sm:h-14 w-auto opacity-95 shrink-0 ${venueLogoOnDark ? '' : 'rounded-md bg-white p-1.5'}`}
-          loading="lazy"
-          decoding="async"
-        />
+        <PublicationLogos paper={paper} />
       </div>
 
       <ShareButtons url={`/research/${paper.slug}`} title={paper.title} />

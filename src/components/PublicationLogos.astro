@@ -1,0 +1,35 @@
+---
+interface Props {
+  paper: {
+    venueLogo: string;
+    venueLogoAlt: string;
+    venueLogoOnDark: boolean;
+    publisherLogo?: { src: string; alt: string };
+  };
+  compact?: boolean;
+}
+
+const { paper, compact = false } = Astro.props;
+---
+
+<span class:list={[
+  'inline-flex items-center gap-2 opacity-95',
+  compact ? 'h-9 sm:h-10 max-w-[58%]' : 'h-12 sm:h-14',
+  !paper.venueLogoOnDark && 'light-background-logos',
+]}>
+  <img src={paper.venueLogo} alt={paper.venueLogoAlt} class="h-full w-auto min-w-0 object-contain" loading="lazy" decoding="async" />
+  {paper.publisherLogo && (
+    <img src={paper.publisherLogo.src} alt={paper.publisherLogo.alt} class="h-3/4 w-auto min-w-0 object-contain border-l border-border pl-2" loading="lazy" decoding="async" />
+  )}
+</span>
+
+<style>
+  /* Screen out the white paper in the original conference and publisher marks. */
+  .light-background-logos {
+    mix-blend-mode: screen;
+  }
+  .light-background-logos img {
+    filter: grayscale(1) invert(1) brightness(1.3) contrast(1.08);
+    border-color: #ddd;
+  }
+</style>

@@ -1,5 +1,214 @@
 [
   {
+    "slug": "sanskrit-base-word-prediction",
+    "title": "Exploring Transformer Models for Base Word Prediction in a Low-Resource Language: A Fine-Tuned Language Model Approach",
+    "shortTitle": "Sanskrit Base Word Prediction with Transformers",
+    "paperId": "CCIS 3283 · pp. 65-79",
+    "doi": "10.1007/978-3-032-47180-2_5",
+    "venue": "Springer · SPELLL 2026 · COIMBATORE",
+    "role": "First author",
+    "hook": "How does a model turn abhavat into bhū?",
+    "summary": "One Sanskrit verb root can take up to 180 forms. GPT-2 recovered the right dictionary entry for 94.18% of test forms whose base words were absent from fine-tuning.",
+    "abstract": "The study compared four transformers with a bidirectional LSTM on 5,039 manually curated pairs. The LSTM led the standard test at 96.30%. When the researchers reserved all 876 forms of 39 base words for testing, its accuracy fell to 31.51%. GPT-2 stayed close to 94% on both tests.",
+    "problem": "A search for deva misses forms like devam and devāya. Stripping an ending can help, but a verb like abhavat also carries a prefix and a vowel change that hide its root, bhū.",
+    "approach": "Each model spells out the dictionary form, or lemma. To test whether it can apply a familiar pattern to a new word, the researchers keep every form of each test lemma out of fine-tuning.",
+    "contributions": [
+      "5,039 pairs drawn from traditional Sanskrit grammars, covering 59 nominal bases and 200 verb roots.",
+      "Four transformers compared across three training settings, with a fresh checkpoint for each run.",
+      "A lemma-disjoint test that holds back all 876 forms of 39 base words.",
+      "An error analysis that distinguishes truncated roots, extra characters and incorrect endings."
+    ],
+    "method": [
+      "Transliterate both words in each pair using IAST to preserve distinctions such as u and ū.",
+      "Split the pairs into 3,527 for training, 756 for validation and 756 for testing.",
+      "Fine-tune GPT-2, DistilGPT-2, GPT-Neo-125M and T5-Small for 3, 5 or 10 epochs.",
+      "Score exact matches and edit distance. Repeat the evaluation on held-out lemmas."
+    ],
+    "results": [
+      {
+        "value": "93.78%",
+        "label": "GPT-2 accuracy on the standard split"
+      },
+      {
+        "value": "94.18%",
+        "label": "GPT-2 accuracy on unseen lemmas"
+      },
+      {
+        "value": "5,039",
+        "label": "manually curated Sanskrit word pairs"
+      },
+      {
+        "value": "259",
+        "label": "base words across nouns, pronouns and verbs"
+      }
+    ],
+    "comparison": {
+      "title": "Standard vs. lemma-disjoint accuracy",
+      "description": "The standard split can share lemmas across sets. The second split holds out all forms of 39 lemmas.",
+      "source": "Table 8, page 75",
+      "rows": [
+        {
+          "model": "BiLSTM",
+          "standard": 96.3,
+          "disjoint": 31.51
+        },
+        {
+          "model": "GPT-2",
+          "standard": 93.78,
+          "disjoint": 94.18
+        },
+        {
+          "model": "T5-Small",
+          "standard": 26.72,
+          "disjoint": 24.54
+        }
+      ]
+    },
+    "findings": [
+      "The BiLSTM led on the standard split but lost 64.79 percentage points when the test held out entire lemmas.",
+      "GPT-2 transferred familiar patterns to unseen words. The 0.40-point difference between its scores is too small to interpret from one seed.",
+      "DistilGPT-2 reached 91.40% with 82 million parameters, 2.38 points behind GPT-2 with 124 million.",
+      "T5-Small peaked at 26.72%. The models differed in tokenizer, size and pretraining, so the study cannot isolate a single cause.",
+      "GPT-2 got 13 of 15 forms with at least 15 characters right. Table 5 groups these together, while Figure 3 shows smaller length bands.",
+      "The study covers Sanskrit nouns, pronouns and verbs. Compounds, indeclinables and transfer to other languages remain untested."
+    ],
+    "tags": [
+      {
+        "label": "Sanskrit",
+        "detail": "1,543 nominal forms and 3,496 verb forms"
+      },
+      {
+        "label": "Lemmatization",
+        "detail": "recover the dictionary entry"
+      },
+      {
+        "label": "Transformers",
+        "detail": "4 models across 12 runs"
+      },
+      {
+        "label": "Unseen lemmas",
+        "detail": "876 forms from 39 held-out bases"
+      }
+    ],
+    "paperUrl": "https://link.springer.com/chapter/10.1007/978-3-032-47180-2_5",
+    "readLabel": "Read on Springer",
+    "figuresIntro": "Five figures and the model comparison from the SPELLL 2026 paper. Select a figure to enlarge it.",
+    "publishedDate": "2026-12-14",
+    "keywords": "Sanskrit, lemmatization, morphology, base word prediction, GPT-2, low-resource NLP, SPELLL 2026, Springer CCIS 3283",
+    "slides": "/research/slides/spelll-2026-sanskrit-base-word-prediction.pptx",
+    "slideCount": 16,
+    "video": {
+      "status": "ready",
+      "title": "Cracking Sanskrit",
+      "src": "/research/videos/sanskrit-base-word-prediction-explainer.mp4"
+    },
+    "pipeline": [
+      {
+        "step": "Collect",
+        "detail": "Pair each form with its lemma."
+      },
+      {
+        "step": "Split",
+        "detail": "Hold out forms or whole lemmas."
+      },
+      {
+        "step": "Fine-tune",
+        "detail": "Train each model three ways."
+      },
+      {
+        "step": "Evaluate",
+        "detail": "Check each predicted spelling."
+      }
+    ],
+    "figures": [
+      {
+        "id": "Fig. 1",
+        "src": "/research/figures/sanskrit/fig1.png",
+        "title": "From word pairs to predictions",
+        "caption": "The standard split takes 5,039 word pairs through 12 training runs."
+      },
+      {
+        "id": "Fig. 2",
+        "src": "/research/figures/sanskrit/fig2.png",
+        "title": "Four models across three training settings",
+        "caption": "GPT-2 peaked at 93.78% after five epochs and scored 91.93% after ten."
+      },
+      {
+        "id": "Fig. 3",
+        "src": "/research/figures/sanskrit/fig3.png",
+        "title": "Accuracy by word type and length",
+        "caption": "GPT-2 recovered 94.22% of verbs and 92.83% of nominals."
+      },
+      {
+        "id": "Fig. 4",
+        "src": "/research/figures/sanskrit/fig4.png",
+        "title": "Familiar forms and unseen base words",
+        "caption": "GPT-2 stayed near 94% on unseen words with familiar patterns."
+      },
+      {
+        "id": "Fig. 5",
+        "src": "/research/figures/sanskrit/fig5.png",
+        "title": "Where T5-Small went wrong",
+        "caption": "Truncation and invented words accounted for most of the 151 errors."
+      }
+    ],
+    "authorList": [
+      {
+        "name": "Mohammed Imran Khan",
+        "aff": "1"
+      },
+      {
+        "name": "Manju Khanna",
+        "aff": "1"
+      },
+      {
+        "name": "Manish Rajan Walvekar",
+        "aff": "2"
+      },
+      {
+        "name": "Amara Pranav",
+        "aff": "3"
+      },
+      {
+        "name": "Likhit Prashant Hegde",
+        "aff": "3"
+      },
+      {
+        "name": "Sanhita Joshi-Ranade",
+        "aff": "4"
+      }
+    ],
+    "affiliationList": [
+      {
+        "id": "1",
+        "label": "Department of Computer Science and Engineering, Amrita School of Computing, Amrita Vishwa Vidyapeetham, Bengaluru, India",
+        "shortLabel": "Amrita School of Computing, Amrita Vishwa Vidyapeetham, Bengaluru, India"
+      },
+      {
+        "id": "2",
+        "label": "Department of Vedic Sciences, School of Vedic Sciences, MIT Art, Design and Technology University, Pune, India",
+        "shortLabel": "School of Vedic Sciences, MIT Art, Design and Technology University, Pune, India"
+      },
+      {
+        "id": "3",
+        "label": "Department of Artificial Intelligence, Amrita School of Artificial Intelligence, Amrita Vishwa Vidyapeetham, Bengaluru, India",
+        "shortLabel": "Amrita School of Artificial Intelligence, Amrita Vishwa Vidyapeetham, Bengaluru, India"
+      },
+      {
+        "id": "4",
+        "label": "Deccan College Post Graduate and Research Institute, Pune, India"
+      }
+    ],
+    "citation": "Khan, M. I., Khanna, M., Walvekar, M. R., Pranav, A., Hegde, L. P., & Joshi-Ranade, S. (2027). Exploring Transformer Models for Base Word Prediction in a Low-Resource Language: A Fine-Tuned Language Model Approach. In B. R. Chakravarthi et al. (Eds.), Speech and Language Technologies for Low-Resource Languages (SPELLL 2026), Communications in Computer and Information Science, vol. 3283, pp. 65-79. Springer, Cham. https://doi.org/10.1007/978-3-032-47180-2_5",
+    "venueLogo": "/research/spelll-2026.jpg",
+    "venueLogoAlt": "SPELLL 2026",
+    "venueLogoOnDark": false,
+    "publisherLogo": {
+      "src": "/research/springer.png",
+      "alt": "Springer"
+    }
+  },
+  {
     "slug": "well-typed-agents",
     "title": "Well-Typed Agents Don't Deadlock: Session Types for MCP and A2A Composition",
     "shortTitle": "Well-Typed Agents Don't Deadlock",

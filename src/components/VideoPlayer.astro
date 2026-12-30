@@ -209,9 +209,11 @@ const { src, title = 'Explainer video', poster } = Astro.props;
       bigPlay.style.pointerEvents = 'auto';
     });
 
-    video.addEventListener('loadedmetadata', () => {
+    const syncDuration = () => {
       dur.textContent = fmt(video.duration);
-    });
+    };
+    video.addEventListener('durationchange', syncDuration);
+    syncDuration();
     video.addEventListener('timeupdate', () => {
       if (seeking) return;
       cur.textContent = fmt(video.currentTime);
