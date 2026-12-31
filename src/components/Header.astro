@@ -1,8 +1,9 @@
 ---
+const seriesLink = '/series/demystifying-ai';
 const navLinks = [
   { href: '/#research', label: 'Publications' },
   { href: '/#experience', label: 'Experience' },
-  { href: '/series/demystifying-ai', label: 'Series' },
+  { href: seriesLink, label: 'Series' },
   { href: '/#blog', label: 'Blog' },
   { href: '/#projects', label: 'Projects' },
   { href: '/#contact', label: 'Contact' },
@@ -19,7 +20,7 @@ const topmateUrl = 'https://topmate.io/mohdimran_khan';
     </a>
     
     <div class="flex items-center gap-1">
-      <ul class="hidden md:flex items-center gap-1">
+      <ul class="hidden lg:flex items-center gap-1">
         {navLinks.map(({ href, label }) => (
           <li>
             <a 
@@ -36,15 +37,15 @@ const topmateUrl = 'https://topmate.io/mohdimran_khan';
         href={topmateUrl}
         target="_blank"
         rel="noopener noreferrer"
-        class="hidden md:flex btn btn-primary text-small py-1.5 px-3 ml-4"
+        class="hidden lg:flex btn btn-primary text-small py-1.5 px-3 ml-4"
       >
         Book a Call
       </a>
       
       <button 
         id="mobile-menu-toggle"
-        class="md:hidden p-2 text-secondary hover:text-green transition-colors"
-        aria-label="Toggle menu"
+        class="lg:hidden p-2 text-secondary hover:text-green transition-colors"
+        aria-label="Toggle menu" aria-controls="mobile-menu" aria-expanded="false"
       >
         <svg id="menu-open-icon" class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
           <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M4 6h16M4 12h16M4 18h16"/>
@@ -56,7 +57,7 @@ const topmateUrl = 'https://topmate.io/mohdimran_khan';
     </div>
   </nav>
   
-  <div id="mobile-menu" class="hidden md:hidden bg-background border-b border-border">
+  <div id="mobile-menu" class="hidden lg:hidden bg-background border-b border-border">
     <ul class="container-main py-4 space-y-1">
       {navLinks.map(({ href, label }) => (
         <li>
@@ -91,6 +92,7 @@ const topmateUrl = 'https://topmate.io/mohdimran_khan';
   
   toggle?.addEventListener('click', () => {
     const isHidden = menu?.classList.toggle('hidden');
+    toggle.setAttribute('aria-expanded', String(!isHidden));
     openIcon?.classList.toggle('hidden', !isHidden);
     closeIcon?.classList.toggle('hidden', isHidden);
   });
@@ -98,6 +100,7 @@ const topmateUrl = 'https://topmate.io/mohdimran_khan';
   document.querySelectorAll('#mobile-menu a').forEach(link => {
     link.addEventListener('click', () => {
       menu?.classList.add('hidden');
+      toggle?.setAttribute('aria-expanded', 'false');
       openIcon?.classList.remove('hidden');
       closeIcon?.classList.add('hidden');
     });

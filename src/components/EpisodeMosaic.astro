@@ -1,0 +1,78 @@
+---
+import episodes from '../data/episodes.json';
+
+const covers = episodes.filter(ep => ep.published);
+const categories = [
+  ['hot-topic', 'Hot topics'],
+  ['research-paper', 'Research papers'],
+  ['new-release', 'New releases'],
+];
+const columns = 12;
+const rows = Math.ceil(covers.length / columns);
+---
+<figure class="mosaic">
+  <div class="tiles" role="toolbar" aria-label="Explore episodes by cover" aria-describedby="cover-keys">
+    {covers.map((ep,i) => (
+      <a href={'/series/demystifying-ai/'+ep.slug}
+        aria-label={'Episode '+ep.number+' · '+ep.title}>
+        <span aria-hidden="true" style={'background-size:'+columns*100+'% '+rows*100+'%;background-position:'+(i%columns)*100/(columns-1)+'% '+Math.floor(i/columns)*100/Math.max(1,rows-1)+'%'}></span>
+      </a>
+    ))}
+  </div>
+  <span class="sr-only" id="cover-keys">Use the arrow keys to explore covers. Press Enter to open an episode.</span>
+  <figcaption>
+    <div class="counts">
+      {categories.map(([key,label])=><span><b>{covers.filter(ep=>ep.category===key).length}</b> {label}</span>)}
+    </div>
+    <span class="selection" hidden></span>
+  </figcaption>
+</figure>
+<script>
+  for(const mosaic of document.querySelectorAll<HTMLElement>('.mosaic')){
+    const grid=mosaic.querySelector<HTMLElement>('.tiles')!;
+    const links=Array.from(grid.querySelectorAll('a'));
+    const selection=mosaic.querySelector<HTMLElement>('.selection')!;
+    const counts=mosaic.querySelector<HTMLElement>('.counts')!;
+    function show(link?:HTMLAnchorElement){
+      counts.hidden=!!link;
+      selection.hidden=!link;
+      selection.textContent=link?.getAttribute('aria-label') ?? '';
+    }
+    links.forEach((link,i)=>{
+      link.tabIndex=i===0?0:-1;
+      link.addEventListener('pointerenter',()=>show(link));
+      link.addEventListener('focus',()=>{
+        links.forEach(other=>other.tabIndex=other===link?0:-1);
+        show(link);
+      });
+      link.addEventListener('keydown',event=>{
+        const n=getComputedStyle(grid).gridTemplateColumns.split(' ').length;
+        const destinations: Record<string,number>={ArrowLeft:i-1,ArrowRight:i+1,ArrowUp:i-n,ArrowDown:i+n,Home:0,End:links.length-1};
+        if (!Object.hasOwn(destinations,event.key)) return;
+        event.preventDefault();
+        links[destinations[event.key]]?.focus();
+      });
+    });
+    grid.addEventListener('pointerleave',()=>show(links.find(link=>link===document.activeElement)));
+    grid.addEventListener('focusout',()=>show());
+  }
+</script>
+<style>
+  .mosaic {min-width:0;align-self:center;width:100%}
+  .tiles {display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:4px}
+  .tiles a {display:block;width:100%;min-width:0;aspect-ratio:14/9;min-height:24px;position:relative;overflow:hidden;background-color:#0d1117;border-radius:4px;transition:transform .18s}
+  /* The original covers put the headline on the left and the illustration on the right. */
+  .tiles a span {position:absolute;width:200%;height:172%;right:0;top:-36%;background-image:url('/episode-covers.webp');filter:brightness(1.45)}
+  .tiles a::after {content:"";position:absolute;inset:0;border-radius:inherit;box-shadow:inset 0 0 0 1px #ffffff24}
+  .tiles a:is(:hover,:focus-visible){z-index:1;outline:2px solid #d4c7ff;box-shadow:0 5px 12px #0009;transform:scale(1.45)}
+  figcaption {margin-top:.65rem;font-size:.81rem;line-height:1.3;color:#b3bfcb;min-height:2.6em;text-wrap:pretty}
+  .counts:not([hidden]) {display:flex;align-items:center;flex-wrap:wrap;justify-content:space-between;gap:.25rem .5rem}
+  b {color:#dfd6ff;font-weight:620}
+  .selection {color:#e6defd}
+  @media(max-width:759px){
+    .tiles {grid-template-columns:repeat(9,minmax(0,1fr));gap:3px}
+    .tiles a {max-height:37px}
+    figcaption{font-size:clamp(.72rem,3.25vw,.84rem)}
+  }
+  @media(prefers-reduced-motion:reduce){.tiles a:is(:hover,:focus-visible){transform:none}}
+</style>

@@ -60,8 +60,9 @@
     function gtag() { window.dataLayer.push(arguments); }
     window.gtag = gtag;
     const path = new URL(document.querySelector('link[rel="canonical"]')?.href || location.href).pathname;
+    const isArchive = url => /^\/series\/[^/]+\/?$/.test(url);
     const group = path === '/' ? 'Home'
-      : path === '/series/demystifying-ai' ? 'Series archive'
+      : isArchive(path) ? 'Series archive'
       : path.startsWith('/series/') ? 'Episode'
       : path.startsWith('/blog/') ? 'Blog'
       : path.startsWith('/research/') ? 'Research' : 'Community';
@@ -75,7 +76,7 @@
       && ['social','organic_social','email','referral'].includes(medium)) {
       attribution.campaign_source = source;
       attribution.campaign_medium = medium;
-      if (['demystifying_ai','research','blog','portfolio','series_finale'].includes(campaign)) {
+      if (['demystifying_ai','research','blog','portfolio','series_finale','engineering'].includes(campaign)) {
         attribution.campaign_name = campaign;
       }
     }
@@ -121,6 +122,31 @@
       }
       window.addEventListener('scroll', measureDepth, {passive: true});
     }
+    // Count the first two distinct choices once per demo, after consent.
+    if (group === 'Episode') for (const demo of document.querySelectorAll('main [data-demo]')) {
+      const labels = {article: path.split('/').pop(), demo: demo.dataset.demo};
+      if ('IntersectionObserver' in window) {
+        const visible = new IntersectionObserver(entries => {
+          if (!entries.some(entry => entry.isIntersecting)) return;
+          visible.disconnect();
+          track('demo_view', labels);
+        });
+        visible.observe(demo);
+      }
+      const states = new Set();
+      function changed() {
+        const state = demo.dataset.state;
+        if (!state || states.size >= 2 || states.has(state)) return;
+        states.add(state);
+        track(states.size === 1 ? 'demo_start' : 'demo_compare', labels);
+      }
+      demo.addEventListener('practice-complete', () => track('practice_complete', labels), {once:true});
+      demo.addEventListener('change', changed);
+      demo.addEventListener('submit', changed);
+      demo.addEventListener('click', event => {
+        if (event.target.closest('.modes button, .actions button, .words button, .presets button')) changed();
+      });
+    }
     document.querySelector('#ep-search')?.addEventListener('input', () => track('series_search'), {once:true});
     document.addEventListener('click', event => {
       if (event.target.closest('[data-cite-btn]')) return track('citation_click');
@@ -147,7 +173,7 @@
       else if (a.hash === '#research') track('research_click', {placement});
       else if (a.pathname === '/beyond-code') track('community_open', {placement});
       else if (a.hash === '#blog') track('blog_click', {placement});
-      else if (a.origin === location.origin && a.pathname === '/series/demystifying-ai' && !a.hash) track('series_click', {placement});
+      else if (a.origin === location.origin && isArchive(a.pathname) && !a.hash) track('series_click', {placement});
       else if (a.origin === location.origin && a.pathname !== location.pathname && /^\/(blog|series)\//.test(a.pathname)) {
         track('article_open', {article: a.pathname.replace(/\/$/, '').split('/').pop()});
       }

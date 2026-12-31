@@ -8,30 +8,41 @@ const first = published[0];
 const finale = published[published.length - 1];
 const series = '/series/demystifying-ai';
 ---
-<div class="closing">
-  <div class="byline">
-    <span class="status">
-      <svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-        <circle cx="12" cy="12" r="10"/><path d="m7.5 12 3 3 6-6"/>
-      </svg>
-      Series complete
-    </span>
-    <span>{published.length} episodes · {first.date} to {finale.date}, 2026</span>
-  </div>
+<div class:list={['closing',{past:!archive}]} role={archive ? undefined : 'region'} aria-labelledby={archive ? undefined : 'past-label past-heading'}>
   {archive ? (
-    <h1 class="text-3xl md:text-4xl font-bold text-foreground tracking-tight">Demystifying AI <span class="text-green">in 5 Minutes</span></h1>
+    <>
+      <div class="byline">
+        <span class="status">
+          <svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="10"/><path d="m7.5 12 3 3 6-6"/>
+          </svg>
+          Series complete
+        </span>
+        <span>{published.length} episodes · {first.date} to {finale.date}, 2026</span>
+      </div>
+      <h1 class="text-3xl md:text-4xl font-bold text-foreground tracking-tight">Demystifying AI <span class="text-green">in 5 Minutes</span></h1>
+    </>
   ) : (
-    <h2 class="text-lg md:text-xl font-bold text-foreground"><a class="hover:text-green" href={series}>Demystifying AI in 5 Minutes</a></h2>
+    <>
+      <div class="past-label" id="past-label">
+        <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round">
+          <rect x="2" y="4" width="20" height="5" rx="1.5"/><path d="M4 9v10q0 1.5 1.5 1.5h13Q20 20.5 20 19V9M10 13h4"/>
+        </svg>
+        Past series
+      </div>
+      <h2 id="past-heading"><a href={series}>Demystifying AI in 5 Minutes</a></h2>
+      <div class="byline">{published.length} episodes · {first.date} to {finale.date}, 2026</div>
+    </>
   )}
   <p class="text-sm md:text-base text-secondary">
-    I started with how AI agents work. I ended by asking when they should stop.
-    {archive && ' Thanks for reading along.'}
+    {archive
+      ? 'I started with how AI agents work. I ended by asking when they should stop. Thanks for reading along.'
+      : 'Learn how AI agents choose tools, what can go wrong when models train on their own answers, and when an agent should stop and ask for help.'}
   </p>
   <div class="links">
-    <a href={series + '/' + finale.slug} class="finale">Read the finale <span aria-hidden="true">→</span></a>
-    <a href={archive ? series + '/' + first.slug : series}>
-      {archive ? 'Start with episode 1' : 'Browse all ' + published.length + ' episodes'}
-    </a>
+    {!archive && <a href={series} class="primary">Browse all {published.length} episodes <span aria-hidden="true">→</span></a>}
+    {archive && <a href={series + '/' + finale.slug} class="primary">Read the finale <span aria-hidden="true">→</span></a>}
+    {archive && <a href={series + '/' + first.slug}>Start with episode 1</a>}
   </div>
 </div>
 <style>
@@ -41,8 +52,18 @@ const series = '/series/demystifying-ai';
   .status {gap:.4rem;font-size:.7rem;text-transform:uppercase;letter-spacing:.07em;color:#60d879}
   p {margin:.45rem 0 1rem;line-height:1.6;max-width:68ch;text-wrap:balance}
   .links a {font-size:.85rem;font-weight:500;min-height:2.5rem;gap:.55rem}
-  .finale {background:#3fb95016;border:1px solid #3fb95050;padding:0 .95rem;border-radius:.5rem;color:#60d879}
-  .finale:hover {background:#3fb95029}
+  .primary {background:#3fb95016;border:1px solid #3fb95050;padding:0 .95rem;border-radius:.5rem;color:#60d879}
+  .primary:hover {background:#3fb95029}
   .links a:last-child:hover {text-decoration:underline;text-underline-offset:4px}
-  @media(max-width:400px){.links {column-gap:.75rem}.links a {font-size:.78rem}.finale {padding:0 .65rem}}
+  @media(max-width:400px){.links {column-gap:.75rem}.links a {font-size:.78rem}.primary {padding:0 .65rem}}
+  .past {display:flex;flex-direction:column;align-items:flex-start}
+  .past-label {display:flex;align-items:center;gap:.55rem;width:100%;min-height:1.4rem;margin-bottom:.65rem;font:600 .75rem 'Geist Mono',monospace;color:#c6b5fa;letter-spacing:.1em;text-transform:uppercase}
+  .past-label::after {content:"";height:1px;background:#373548;flex:1;margin-left:.3rem}
+  .past h2 {font-size:clamp(1.32rem,2.2vw,1.65rem);line-height:1.2;letter-spacing:-.035em;font-weight:630;margin-bottom:.6rem}
+  .past h2 a:hover {color:#c6b5fa}
+  .past .byline {font-size:.74rem;line-height:1.5;margin-bottom:.6rem}
+  .past p {font-size:.94rem;line-height:1.55;color:#b3bfcb;text-wrap:pretty;margin:0 0 1rem}
+  .past .links {margin-top:auto}
+  .past .primary {color:#d2c6ff;background:#a78bfa14;border-color:#a78bfa52}
+  .past .primary:hover {background:#a78bfa25}
 </style>

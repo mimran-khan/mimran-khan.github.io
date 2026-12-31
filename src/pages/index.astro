@@ -1,6 +1,7 @@
 ---
 import { contactEmail, contactHref } from '../data/contact';
 import BaseLayout from '../layouts/BaseLayout.astro';
+import EpisodeMosaic from '../components/EpisodeMosaic.astro';
 import SeriesClosing from '../components/SeriesClosing.astro';
 import Hero from '../components/Hero.astro';
 import ProjectCard from '../components/ProjectCard.astro';
@@ -9,7 +10,6 @@ import EducationTimeline from '../components/EducationTimeline.astro';
 import EventsCarousel from '../components/EventsCarousel.astro';
 import CommunityRescue from '../components/CommunityRescue.astro';
 import { getCollection } from 'astro:content';
-import episodes from '../data/episodes.json';
 import publications from '../data/publications.json';
 
 import iitk from '../assets/images/education/iitk.png';
@@ -26,23 +26,6 @@ const companyLogos: Record<string, { src: string; height: string; invert: boolea
   'Hinduja Global Solutions': { src: '/logos/hgs.png', height: 'h-14', invert: true },
 };
 const projects = (await getCollection('projects')).filter(p => p.data.featured).sort((a, b) => a.data.order - b.data.order);
-
-const categoryConfig: Record<string, { label: string; color: string; bg: string; border: string; text: string; hoverBorder: string }> = {
-  'hot-topic': { label: 'Hot Topic', color: 'green', bg: 'bg-green/10', border: 'border-green/20', text: 'text-green', hoverBorder: 'hover:border-green/40' },
-  'research-paper': { label: 'Research Paper', color: 'violet', bg: 'bg-violet-500/10', border: 'border-violet-500/20', text: 'text-violet-400', hoverBorder: 'hover:border-violet-500/40' },
-  'new-release': { label: 'New Release', color: 'cyan', bg: 'bg-cyan/10', border: 'border-cyan/20', text: 'text-cyan', hoverBorder: 'hover:border-cyan/40' },
-};
-
-const accentBorderSolid: Record<string, string> = { green: 'border-green/60', violet: 'border-violet-500/60', cyan: 'border-cyan/60' };
-const accentSidebar: Record<string, string> = { green: 'bg-green/60', violet: 'bg-violet-500/60', cyan: 'bg-cyan/60' };
-
-const publishedEpisodes = episodes.filter((ep: any) => ep.published).reverse();
-const nextEpisode = episodes.find((ep: any) => !ep.published);
-
-const dayLabel: Record<string, string> = {
-  Mon: 'Monday', Tue: 'Tuesday', Wed: 'Wednesday', Thu: 'Thursday',
-  Fri: 'Friday', Sat: 'Saturday', Sun: 'Sunday',
-};
 
 const skillGroups = [
   {
@@ -102,7 +85,6 @@ const education = [
   },
 ];
 
-const seriesComplete = !nextEpisode;
 
 ---
 
@@ -112,187 +94,13 @@ const seriesComplete = !nextEpisode;
 >
   <Hero />
 
-  <!-- Series: Demystifying AI -->
-  <section id="series" class="relative border-t border-border overflow-hidden">
-    <div class="absolute inset-0 bg-gradient-to-br from-green/[0.03] via-background to-violet-500/[0.03]"></div>
-    <div class="absolute inset-0 bg-[radial-gradient(ellipse_at_30%_50%,rgba(63,185,80,0.05)_0%,transparent_50%)]"></div>
-
-    <div class="relative container-main py-6 md:py-10">
-      {seriesComplete ? (
-        <div class="mb-6"><SeriesClosing /></div>
-      ) : (
-      <>
-      <div class="flex items-center justify-between mb-4 md:mb-6">
-        <div>
-          <div class="flex items-center gap-2 md:gap-3 mb-2">
-            <div class="w-7 h-7 md:w-8 md:h-8 rounded-lg bg-green/10 border border-green/20 flex items-center justify-center shrink-0">
-              <svg class="w-3.5 h-3.5 md:w-4 md:h-4 text-green" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
-            </div>
-            <h2><a href="/series/demystifying-ai" class="text-lg md:text-xl font-bold text-foreground hover:text-green transition-colors">Demystifying AI in 5 Minutes</a></h2>
-              <span class="flex items-center gap-1 text-[10px] text-green font-mono"><span class="w-1.5 h-1.5 rounded-full bg-green animate-pulse"></span>LIVE</span>
-          </div>
-          <p class="text-xs md:text-sm text-secondary">
-            Deep dives into cutting-edge AI. Research papers, hot topics, and new releases broken down for builders.
-          </p>
-        </div>
-        <a href="/series/demystifying-ai" class="hidden md:inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-green/10 border border-green/20 text-green text-xs font-mono hover:bg-green/20 transition-colors shrink-0">
-          Full series <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
-        </a>
+  <!-- Interactive series and completed archive -->
+  <section id="series" aria-label="Series" class="border-t border-border">
+    <div class="container-main series-layout">
+      <div class="archive-row">
+        <SeriesClosing />
+        <EpisodeMosaic />
       </div>
-
-      <div class="hidden md:grid grid-cols-7 gap-2 mb-6">
-        <div class="flex flex-col items-center gap-1 px-2 py-2 rounded-lg bg-green/5 border border-green/10">
-          <span class="text-[9px] font-mono text-secondary">MON</span>
-          <span class="w-2 h-2 rounded-full bg-green"></span>
-          <span class="text-[8px] font-mono text-green">HOT</span>
-        </div>
-        <div class="flex flex-col items-center gap-1 px-2 py-2 rounded-lg bg-subtle/30 border border-border/50 opacity-40">
-          <span class="text-[9px] font-mono text-secondary">TUE</span>
-          <span class="w-1.5 h-1.5 rounded-full bg-border"></span>
-        </div>
-        <div class="flex flex-col items-center gap-1 px-2 py-2 rounded-lg bg-violet-500/5 border border-violet-500/10">
-          <span class="text-[9px] font-mono text-secondary">WED</span>
-          <span class="w-2 h-2 rounded-full bg-violet-400"></span>
-          <span class="text-[8px] font-mono text-violet-400">PAPER</span>
-        </div>
-        <div class="flex flex-col items-center gap-1 px-2 py-2 rounded-lg bg-subtle/30 border border-border/50 opacity-40">
-          <span class="text-[9px] font-mono text-secondary">THU</span>
-          <span class="w-1.5 h-1.5 rounded-full bg-border"></span>
-        </div>
-        <div class="flex flex-col items-center gap-1 px-2 py-2 rounded-lg bg-subtle/30 border border-border/50 opacity-40">
-          <span class="text-[9px] font-mono text-secondary">FRI</span>
-          <span class="w-1.5 h-1.5 rounded-full bg-border"></span>
-        </div>
-        <div class="flex flex-col items-center gap-1 px-2 py-2 rounded-lg bg-cyan/5 border border-cyan/10">
-          <span class="text-[9px] font-mono text-secondary">SAT</span>
-          <span class="w-2 h-2 rounded-full bg-cyan"></span>
-          <span class="text-[8px] font-mono text-cyan">RELEASE</span>
-        </div>
-        <div class="flex flex-col items-center gap-1 px-2 py-2 rounded-lg bg-subtle/30 border border-border/50 opacity-40">
-          <span class="text-[9px] font-mono text-secondary">SUN</span>
-          <span class="w-1.5 h-1.5 rounded-full bg-border"></span>
-        </div>
-      </div>
-      <div class="flex md:hidden items-center gap-2 mb-4 overflow-x-auto scrollbar-hide">
-        <div class="flex items-center gap-1.5 px-2.5 py-1.5 rounded-full bg-green/5 border border-green/10 shrink-0">
-          <span class="w-1.5 h-1.5 rounded-full bg-green"></span>
-          <span class="text-[9px] font-mono text-green">Mon</span>
-        </div>
-        <div class="flex items-center gap-1.5 px-2.5 py-1.5 rounded-full bg-violet-500/5 border border-violet-500/10 shrink-0">
-          <span class="w-1.5 h-1.5 rounded-full bg-violet-400"></span>
-          <span class="text-[9px] font-mono text-violet-400">Wed</span>
-        </div>
-        <div class="flex items-center gap-1.5 px-2.5 py-1.5 rounded-full bg-cyan/5 border border-cyan/10 shrink-0">
-          <span class="w-1.5 h-1.5 rounded-full bg-cyan"></span>
-          <span class="text-[9px] font-mono text-cyan">Sat</span>
-        </div>
-      </div>
-
-      <!-- Series Progress -->
-      <div class="mt-4 mb-4">
-        <div class="flex items-center justify-between mb-1.5">
-          <span class="text-[10px] font-mono text-secondary">Series progress</span>
-          <span class="text-[10px] font-mono text-green">{Math.round((publishedEpisodes.length / 72) * 100)}%</span>
-        </div>
-        <div class="w-full h-1.5 rounded-full bg-border overflow-hidden">
-          <div class="h-full rounded-full bg-gradient-to-r from-green via-green/80 to-green/60 transition-all duration-500" style={`width: ${(publishedEpisodes.length / 72) * 100}%`}></div>
-        </div>
-        <div class="flex items-center justify-between mt-1.5">
-          <span class="text-[9px] font-mono text-secondary/60">Jul 6, 2026</span>
-          <span class="text-[9px] font-mono text-secondary/60">Dec 19, 2026</span>
-        </div>
-      </div>
-
-      </>
-      )}
-
-      <!-- Published -->
-      <div class="mb-4 md:mb-6">
-        <div class="flex items-center gap-3 mb-3 md:mb-4">
-          <p class="text-xs font-mono text-green">{seriesComplete ? '// Episode archive' : '// Published'}</p>
-          <div class="flex-1 h-px bg-border"></div>
-          {!seriesComplete && <span class="text-[10px] font-mono text-secondary">{publishedEpisodes.length} episodes</span>}
-        </div>
-
-        <div id="series-published-track" class="flex gap-3 md:gap-4 overflow-x-auto pb-2 snap-x snap-mandatory scrollbar-hide">
-          {publishedEpisodes.map((ep: any, idx: number) => {
-            const cat = categoryConfig[ep.category];
-            const isLatest = idx === 0;
-            const padded = String(ep.number).padStart(2, '0');
-            return (
-              <a href={`/series/demystifying-ai/${ep.slug}`} class={`snap-start shrink-0 w-[85vw] md:w-[calc(50%-0.5rem)] group relative rounded-xl border ${isLatest ? `${accentBorderSolid[cat.color].replace('/60', '/40')} ring-1 ring-${cat.color}/20` : 'border-border'} bg-elevated overflow-hidden ${cat.hoverBorder} transition-all duration-300`}>
-                <div class={`absolute top-0 left-0 w-1 h-full ${accentSidebar[cat.color]} rounded-l-xl`}></div>
-                <div class="p-5 pl-6">
-                  <div class="flex flex-wrap items-center gap-2 mb-2">
-                    <span class={`text-xs font-mono ${cat.text} font-bold`}>#{padded}</span>
-                    <span class={`px-2 py-0.5 text-[9px] font-mono ${cat.bg} border ${cat.border} ${cat.text} rounded`}>{cat.label}</span>
-                    {isLatest && (
-                      <span class="px-2 py-0.5 text-[9px] font-mono bg-green/20 border border-green/30 text-green rounded flex items-center gap-1">{seriesComplete ? 'Finale' : 'Latest'}</span>
-                    )}
-                    <span class="text-[10px] text-secondary ml-auto">{dayLabel[ep.day] || ep.day}, {ep.date}</span>
-                  </div>
-                  <h3 class={`text-base font-semibold text-foreground group-hover:${cat.text} transition-colors mb-2`}>
-                    {ep.title}
-                  </h3>
-                  <p class="text-xs text-secondary line-clamp-2">{ep.hook}</p>
-                  <div class="flex items-center gap-2 mt-3">
-                    <span class="text-[10px] text-secondary">{ep.readTime} read</span>
-                    <span class={`text-[10px] ${cat.text} group-hover:translate-x-1 transition-transform flex items-center gap-1 ml-auto`}>Read <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg></span>
-                  </div>
-                </div>
-              </a>
-            );
-          })}
-        </div>
-      </div>
-
-      <!-- Up Next -->
-      {nextEpisode && (() => {
-        const cat = categoryConfig[nextEpisode.category];
-        const padded = String(nextEpisode.number).padStart(2, '0');
-        return (
-          <div>
-            <div class="flex items-center gap-3 mb-4">
-              <p class="text-xs font-mono text-green">// Up Next</p>
-              <div class="flex-1 h-px bg-border"></div>
-              <span class="text-[10px] font-mono text-secondary">{dayLabel[nextEpisode.day] || nextEpisode.day}, {nextEpisode.date}</span>
-            </div>
-
-            <div class="group relative rounded-xl border border-dashed border-green/30 bg-elevated/50 overflow-hidden cursor-default">
-              <div class="absolute top-0 left-0 w-1 h-full bg-green/30 rounded-l-xl"></div>
-              <div class="p-5 pl-6">
-                <div class="flex items-center gap-2 mb-2">
-                  <span class={`text-xs font-mono ${cat.text} font-bold`}>#{padded}</span>
-                  <span class="px-2 py-0.5 text-[9px] font-mono bg-yellow-500/10 border border-yellow-500/20 text-yellow-400 rounded">Upcoming</span>
-                </div>
-                <h3 class="text-base font-semibold text-foreground/70 mb-2">
-                  {nextEpisode.title}
-                </h3>
-                <p class="text-xs text-secondary/70 line-clamp-2">{nextEpisode.hook}</p>
-                <div class="flex items-center gap-2 mt-3">
-                  <span class="text-[10px] text-secondary">{nextEpisode.readTime} read</span>
-                  <span class="text-[10px] text-green/60 flex items-center gap-1 ml-auto">Drops {nextEpisode.day}</span>
-                </div>
-              </div>
-            </div>
-          </div>
-        );
-      })()}
-
-      {nextEpisode && (
-      <div class="flex items-center justify-between mt-4 md:mt-6">
-        <div class="flex items-center gap-2 md:gap-4 text-[9px] md:text-[10px] text-secondary font-mono flex-wrap">
-              <span>3x/week</span>
-              <span class="text-border">|</span>
-              <span>Mon &middot; Wed &middot; Sat</span>
-              <span class="text-border hidden md:inline">|</span>
-          <span class="hidden md:inline">{publishedEpisodes.length} of 72 episodes</span>
-        </div>
-        <a href="/series/demystifying-ai" class="md:hidden text-xs text-green flex items-center gap-1 font-mono shrink-0">
-          All <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
-        </a>
-      </div>
-      )}
     </div>
   </section>
 
@@ -849,8 +657,8 @@ const seriesComplete = !nextEpisode;
           >
             Book a Call
           </a>
-          <a href={contactHref} class="btn btn-secondary">
-            {contactEmail}
+          <a href={contactHref} class="btn btn-secondary" title={'Drop me an email at ' + contactEmail} aria-label={'Email ' + contactEmail}>
+            Email
           </a>
           <a
             href="https://www.linkedin.com/in/mohdimran-khan/"
@@ -865,3 +673,13 @@ const seriesComplete = !nextEpisode;
     </div>
   </section>
 </BaseLayout>
+
+<style>
+  #series {background:linear-gradient(165deg,#3fb95008,transparent 50%,#a78bfa08)}
+  .series-layout {padding-block:clamp(1.5rem,3vw,2.5rem)}
+  .archive-row {display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(1.2rem,4vw,3.25rem)}
+  .archive-row:not(:first-child) {margin-top:1.65rem;padding-top:1.55rem;border-top:1px solid rgb(var(--color-border))}
+  @media(max-width:759px){
+    .archive-row {grid-template-columns:minmax(0,1fr)}
+  }
+</style>
