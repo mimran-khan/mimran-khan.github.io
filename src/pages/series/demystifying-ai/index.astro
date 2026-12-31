@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../../../layouts/BaseLayout.astro';
+import SeriesClosing from '../../../components/SeriesClosing.astro';
 import ShareButtons from '../../../components/ShareButtons.astro';
 import episodes from '../../../data/episodes.json';
 
@@ -30,7 +31,7 @@ const seriesSchema = {
 ---
 
 <BaseLayout
-  title="Demystifying AI in 5 Minutes | Series"
+  title={nextEpisode ? 'Demystifying AI in 5 Minutes | Series' : 'Demystifying AI in 5 Minutes | Complete Series'}
   description="Explore 72 short articles on AI research, engineering and new releases. Search by topic or browse the full series."
   keywords="AI, Machine Learning, Demystifying AI, Research Papers, Agentic AI, LLMs, MCP, A2A, Deep Agents, Context Engineering"
 >
@@ -47,6 +48,13 @@ const seriesSchema = {
           cd ~/home
         </a>
 
+        {!nextEpisode ? (
+          <>
+            <SeriesClosing archive />
+            <div class="mt-4"><ShareButtons title="Demystifying AI in 5 Minutes" url="/series/demystifying-ai" /></div>
+          </>
+        ) : (
+        <>
         <div class="flex flex-col md:flex-row md:items-end md:justify-between gap-6">
           <div>
             <div class="flex items-center gap-2 mb-4">
@@ -115,6 +123,8 @@ const seriesSchema = {
             <span class="text-[9px] font-mono text-secondary/60">Dec 19, 2026</span>
           </div>
         </div>
+        </>
+        )}
       </div>
     </section>
 
@@ -147,7 +157,7 @@ const seriesSchema = {
           <!-- Header -->
           <div class="flex items-center justify-between mb-4">
             <div class="flex items-center gap-3">
-              <h2 class="text-lg font-semibold text-foreground">Published</h2>
+              <h2 class="text-lg font-semibold text-foreground">{nextEpisode ? 'Published' : 'Episode archive'}</h2>
               <span id="ep-visible-count" class="text-xs font-mono text-secondary">{publishedEpisodes.length} episode{publishedEpisodes.length > 1 ? 's' : ''}</span>
             </div>
           </div>
@@ -181,7 +191,7 @@ const seriesSchema = {
                   )}
                   {/* Timeline dot */}
                   <div class="absolute left-1 md:left-1.5 top-1.5 w-5 h-5 md:w-7 md:h-7 rounded-full bg-elevated border-2 border-green/40 flex items-center justify-center z-10">
-                    <div class={`w-2 h-2 md:w-2.5 md:h-2.5 rounded-full ${wIdx === 0 ? 'bg-green animate-pulse' : 'bg-green/50'}`}></div>
+                    <div class={`w-2 h-2 md:w-2.5 md:h-2.5 rounded-full ${wIdx === 0 && nextEpisode ? 'bg-green animate-pulse' : 'bg-green/50'}`}></div>
                   </div>
 
                   {/* Week label */}
@@ -189,7 +199,7 @@ const seriesSchema = {
                     <span class="text-xs font-mono font-bold text-foreground">Week {week.weekNum}</span>
                     <span class="text-[10px] font-mono text-secondary">{week.dateRange}</span>
                     {wIdx === 0 && (
-                      <span class="px-2 py-0.5 text-[9px] font-mono bg-green/10 border border-green/20 text-green rounded-full">Latest</span>
+                      <span class="px-2 py-0.5 text-[9px] font-mono bg-green/10 border border-green/20 text-green rounded-full">{nextEpisode ? 'Latest' : 'Final week'}</span>
                     )}
                   </div>
 
@@ -216,6 +226,7 @@ const seriesSchema = {
                             )}
                             <div class="absolute inset-0 bg-gradient-to-t from-[#0d1117] via-[#0d1117]/30 to-transparent"></div>
                             <div class="absolute top-2.5 left-2.5 flex items-center gap-1.5">
+                              {isLatest && !nextEpisode && <span class="px-2 py-0.5 text-[10px] font-mono rounded bg-green text-background font-semibold">Finale</span>}
                               <span class={`px-1.5 py-0.5 text-[8px] font-mono rounded ${cat.bg} ${cat.border} border ${cat.text} backdrop-blur-sm`}>{cat.label}</span>
                             </div>
                             <div class="absolute bottom-2 left-3">

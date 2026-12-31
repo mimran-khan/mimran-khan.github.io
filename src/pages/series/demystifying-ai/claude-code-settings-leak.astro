@@ -170,7 +170,7 @@ import NextEpisodeTeaser from '../../../components/NextEpisodeTeaser.astro';
         </div>
         <div class="rounded-xl border border-red-500/30 bg-red-500/[0.04] p-4 viz-card">
           <div class="text-[10px] font-mono text-red-400 font-bold mb-2">LEAK MODE</div>
-          <pre class="text-[11px] font-mono text-foreground/80 leading-relaxed mb-2"><span class="text-red-400">"Bash(PGPASSWORD=hunter2 psql -c 'select 1')"</span></pre>
+          <pre class="text-[11px] font-mono text-foreground/80 leading-relaxed mb-2"><span class="text-red-400">"Bash([inline database password redacted] psql -c 'select 1')"</span></pre>
           <p class="text-[10px] text-secondary mb-0">Exact string. Password in plain text. One commit away from public search.</p>
         </div>
       </div>
@@ -488,7 +488,7 @@ import NextEpisodeTeaser from '../../../components/NextEpisodeTeaser.astro';
     <div class="max-w-3xl mt-10 flex flex-col sm:flex-row items-center justify-between gap-4 p-5 rounded-xl border border-border bg-elevated">
       <div>
         <p class="text-sm font-semibold text-foreground mb-0.5">Enjoyed this?</p>
-        <p class="text-xs text-secondary">New episodes Mon, Wed, Sat.</p>
+        <p class="text-xs text-secondary">The series is complete. Browse the full archive.</p>
       </div>
       <div class="flex items-center gap-3">
         <a href="/series/demystifying-ai" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg border border-border text-xs text-secondary hover:text-green hover:border-green/30 transition-colors">All Episodes</a>

@@ -1,0 +1,48 @@
+---
+import episodes from '../data/episodes.json';
+
+interface Props { archive?: boolean }
+const { archive = false } = Astro.props;
+const published = episodes.filter(ep => ep.published);
+const first = published[0];
+const finale = published[published.length - 1];
+const series = '/series/demystifying-ai';
+---
+<div class="closing">
+  <div class="byline">
+    <span class="status">
+      <svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="12" cy="12" r="10"/><path d="m7.5 12 3 3 6-6"/>
+      </svg>
+      Series complete
+    </span>
+    <span>{published.length} episodes · {first.date} to {finale.date}, 2026</span>
+  </div>
+  {archive ? (
+    <h1 class="text-3xl md:text-4xl font-bold text-foreground tracking-tight">Demystifying AI <span class="text-green">in 5 Minutes</span></h1>
+  ) : (
+    <h2 class="text-lg md:text-xl font-bold text-foreground"><a class="hover:text-green" href={series}>Demystifying AI in 5 Minutes</a></h2>
+  )}
+  <p class="text-sm md:text-base text-secondary">
+    I started with how AI agents work. I ended by asking when they should stop.
+    {archive && ' Thanks for reading along.'}
+  </p>
+  <div class="links">
+    <a href={series + '/' + finale.slug} class="finale">Read the finale <span aria-hidden="true">→</span></a>
+    <a href={archive ? series + '/' + first.slug : series}>
+      {archive ? 'Start with episode 1' : 'Browse all ' + published.length + ' episodes'}
+    </a>
+  </div>
+</div>
+<style>
+  .byline,.status,.links,.links a {display:flex;align-items:center}
+  .byline,.links {flex-wrap:wrap;gap:.55rem 1rem}
+  .byline {font: .75rem 'Geist Mono',monospace;color:#abb6c3;margin-bottom:.8rem}
+  .status {gap:.4rem;font-size:.7rem;text-transform:uppercase;letter-spacing:.07em;color:#60d879}
+  p {margin:.45rem 0 1rem;line-height:1.6;max-width:68ch;text-wrap:balance}
+  .links a {font-size:.85rem;font-weight:500;min-height:2.5rem;gap:.55rem}
+  .finale {background:#3fb95016;border:1px solid #3fb95050;padding:0 .95rem;border-radius:.5rem;color:#60d879}
+  .finale:hover {background:#3fb95029}
+  .links a:last-child:hover {text-decoration:underline;text-underline-offset:4px}
+  @media(max-width:400px){.links {column-gap:.75rem}.links a {font-size:.78rem}.finale {padding:0 .65rem}}
+</style>

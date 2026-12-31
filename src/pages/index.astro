@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import SeriesClosing from '../components/SeriesClosing.astro';
 import Hero from '../components/Hero.astro';
 import ProjectCard from '../components/ProjectCard.astro';
 import PublicationLogos from '../components/PublicationLogos.astro';
@@ -116,6 +117,10 @@ const seriesComplete = !nextEpisode;
     <div class="absolute inset-0 bg-[radial-gradient(ellipse_at_30%_50%,rgba(63,185,80,0.05)_0%,transparent_50%)]"></div>
 
     <div class="relative container-main py-6 md:py-10">
+      {seriesComplete ? (
+        <div class="mb-6"><SeriesClosing /></div>
+      ) : (
+      <>
       <div class="flex items-center justify-between mb-4 md:mb-6">
         <div>
           <div class="flex items-center gap-2 md:gap-3 mb-2">
@@ -123,26 +128,17 @@ const seriesComplete = !nextEpisode;
               <svg class="w-3.5 h-3.5 md:w-4 md:h-4 text-green" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
             </div>
             <h2><a href="/series/demystifying-ai" class="text-lg md:text-xl font-bold text-foreground hover:text-green transition-colors">Demystifying AI in 5 Minutes</a></h2>
-            {seriesComplete ? (
-              <span class="flex items-center gap-1 text-[10px] text-green font-mono px-2 py-0.5 rounded bg-green/10 border border-green/20">COMPLETE</span>
-            ) : (
               <span class="flex items-center gap-1 text-[10px] text-green font-mono"><span class="w-1.5 h-1.5 rounded-full bg-green animate-pulse"></span>LIVE</span>
-            )}
           </div>
           <p class="text-xs md:text-sm text-secondary">
-            {seriesComplete
-              ? '72 episodes. Research papers, hot topics, and new releases broken down for builders.'
-              : 'Deep dives into cutting-edge AI. Research papers, hot topics, and new releases broken down for builders.'}
+            Deep dives into cutting-edge AI. Research papers, hot topics, and new releases broken down for builders.
           </p>
         </div>
         <a href="/series/demystifying-ai" class="hidden md:inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-green/10 border border-green/20 text-green text-xs font-mono hover:bg-green/20 transition-colors shrink-0">
-          {seriesComplete ? 'Browse all episodes' : 'Full series'} <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
+          Full series <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
         </a>
       </div>
 
-      {/* Schedule strip only while the series is still releasing */}
-      {!seriesComplete && (
-      <>
       <div class="hidden md:grid grid-cols-7 gap-2 mb-6">
         <div class="flex flex-col items-center gap-1 px-2 py-2 rounded-lg bg-green/5 border border-green/10">
           <span class="text-[9px] font-mono text-secondary">MON</span>
@@ -190,8 +186,6 @@ const seriesComplete = !nextEpisode;
           <span class="text-[9px] font-mono text-cyan">Sat</span>
         </div>
       </div>
-      </>
-      )}
 
       <!-- Series Progress -->
       <div class="mt-4 mb-4">
@@ -208,12 +202,15 @@ const seriesComplete = !nextEpisode;
         </div>
       </div>
 
+      </>
+      )}
+
       <!-- Published -->
       <div class="mb-4 md:mb-6">
         <div class="flex items-center gap-3 mb-3 md:mb-4">
-          <p class="text-xs font-mono text-green">// Published</p>
+          <p class="text-xs font-mono text-green">{seriesComplete ? '// Episode archive' : '// Published'}</p>
           <div class="flex-1 h-px bg-border"></div>
-          <span class="text-[10px] font-mono text-secondary">{publishedEpisodes.length} episode{publishedEpisodes.length !== 1 ? 's' : ''}</span>
+          {!seriesComplete && <span class="text-[10px] font-mono text-secondary">{publishedEpisodes.length} episodes</span>}
         </div>
 
         <div id="series-published-track" class="flex gap-3 md:gap-4 overflow-x-auto pb-2 snap-x snap-mandatory scrollbar-hide">
@@ -225,11 +222,11 @@ const seriesComplete = !nextEpisode;
               <a href={`/series/demystifying-ai/${ep.slug}`} class={`snap-start shrink-0 w-[85vw] md:w-[calc(50%-0.5rem)] group relative rounded-xl border ${isLatest ? `${accentBorderSolid[cat.color].replace('/60', '/40')} ring-1 ring-${cat.color}/20` : 'border-border'} bg-elevated overflow-hidden ${cat.hoverBorder} transition-all duration-300`}>
                 <div class={`absolute top-0 left-0 w-1 h-full ${accentSidebar[cat.color]} rounded-l-xl`}></div>
                 <div class="p-5 pl-6">
-                  <div class="flex items-center gap-2 mb-2">
+                  <div class="flex flex-wrap items-center gap-2 mb-2">
                     <span class={`text-xs font-mono ${cat.text} font-bold`}>#{padded}</span>
                     <span class={`px-2 py-0.5 text-[9px] font-mono ${cat.bg} border ${cat.border} ${cat.text} rounded`}>{cat.label}</span>
                     {isLatest && (
-                      <span class="px-2 py-0.5 text-[9px] font-mono bg-green/20 border border-green/30 text-green rounded flex items-center gap-1"><span class="w-1.5 h-1.5 rounded-full bg-green animate-pulse"></span>Latest</span>
+                      <span class="px-2 py-0.5 text-[9px] font-mono bg-green/20 border border-green/30 text-green rounded flex items-center gap-1">{seriesComplete ? 'Finale' : 'Latest'}</span>
                     )}
                     <span class="text-[10px] text-secondary ml-auto">{dayLabel[ep.day] || ep.day}, {ep.date}</span>
                   </div>
@@ -281,27 +278,20 @@ const seriesComplete = !nextEpisode;
         );
       })()}
 
+      {nextEpisode && (
       <div class="flex items-center justify-between mt-4 md:mt-6">
         <div class="flex items-center gap-2 md:gap-4 text-[9px] md:text-[10px] text-secondary font-mono flex-wrap">
-          {nextEpisode ? (
-            <>
               <span>3x/week</span>
               <span class="text-border">|</span>
               <span>Mon &middot; Wed &middot; Sat</span>
               <span class="text-border hidden md:inline">|</span>
-            </>
-          ) : (
-            <>
-              <span>Series complete</span>
-              <span class="text-border hidden md:inline">|</span>
-            </>
-          )}
           <span class="hidden md:inline">{publishedEpisodes.length} of 72 episodes</span>
         </div>
         <a href="/series/demystifying-ai" class="md:hidden text-xs text-green flex items-center gap-1 font-mono shrink-0">
           All <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
         </a>
       </div>
+      )}
     </div>
   </section>
 
