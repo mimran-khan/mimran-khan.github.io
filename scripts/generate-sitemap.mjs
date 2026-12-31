@@ -8,7 +8,7 @@ const root = resolve(__dirname, '..');
 const episodes = JSON.parse(readFileSync(resolve(root, 'src/data/episodes.json'), 'utf-8'));
 const manifestFile = resolve(root, 'manifest.json');
 const manifest = existsSync(manifestFile) ? JSON.parse(readFileSync(manifestFile, 'utf-8')) : { episodes: [] };
-const BASE = 'https://mimran-khan.github.io';
+const BASE = 'https://mimrankhan.com';
 
 
 const blogUrls = [

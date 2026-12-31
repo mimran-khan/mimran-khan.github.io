@@ -113,7 +113,7 @@ const blogOgSvg = `
   <text x="80" y="578" font-family="system-ui, -apple-system, sans-serif" font-size="34" font-weight="700" fill="#f0f6fc">Agents All the Way Down</text>
   <text x="80" y="610" font-family="system-ui, -apple-system, sans-serif" font-size="18" fill="#8b949e">The Architecture Nobody Talks About</text>
   
-  <text x="1120" y="610" text-anchor="end" font-family="monospace" font-size="14" fill="rgb(63,185,80)">mimran-khan.github.io</text>
+  <text x="1120" y="610" text-anchor="end" font-family="monospace" font-size="14" fill="rgb(63,185,80)">mimrankhan.com</text>
   
   <!-- Red Hat accent bar -->
   <rect x="80" y="490" width="80" height="3" rx="1.5" fill="#EE0000"/>
@@ -140,7 +140,7 @@ const defaultOgSvg = `
   <text x="115" y="500" font-family="monospace" font-size="20" fill="#f0f6fc">PhD Research | Amrita Vishwa Vidyapeetham</text>
   
   <rect x="80" y="555" width="100" height="4" rx="2" fill="#3fb950"/>
-  <text x="1120" y="595" font-family="monospace" font-size="18" fill="#3fb950" text-anchor="end">mimran-khan.github.io</text>
+  <text x="1120" y="595" font-family="monospace" font-size="18" fill="#3fb950" text-anchor="end">mimrankhan.com</text>
 </svg>`;
 
 async function generate(svg, filename) {

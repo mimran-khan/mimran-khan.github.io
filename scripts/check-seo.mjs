@@ -2,7 +2,7 @@
 import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import { parse } from 'parse5';
 
-const origin = 'https://mimran-khan.github.io';
+const origin = 'https://mimrankhan.com';
 const read = file => readFileSync('dist/' + file, 'utf8');
 const errors = [];
 const check = (ok, message) => { if (!ok) errors.push(message); };

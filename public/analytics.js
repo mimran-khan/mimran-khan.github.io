@@ -1,6 +1,6 @@
 // One tag for Astro and the standalone blog page. No measurement on local previews.
 (() => {
-  if (location.origin !== 'https://mimran-khan.github.io') return;
+  if (location.origin !== 'https://mimrankhan.com') return;
   const id = 'G-98S97VYPW9';
   const key = 'portfolio-analytics';
   const settings = document.querySelector('[data-analytics-choice]');

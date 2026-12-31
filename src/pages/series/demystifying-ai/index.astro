@@ -13,7 +13,7 @@ const categoryConfig: Record<string, { label: string; color: string; bg: string;
 const publishedEpisodes = episodes.filter(ep => ep.published).reverse();
 const nextEpisode = episodes.find(ep => !ep.published);
 
-const siteUrl = 'https://mimran-khan.github.io';
+const siteUrl = Astro.site!.origin;
 const seriesSchema = {
   "@context": "https://schema.org",
   "@type": "ItemList",

@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://mimran-khan.github.io/sitemap.xml
+Sitemap: https://mimrankhan.com/sitemap.xml
