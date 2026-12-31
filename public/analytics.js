@@ -1,7 +1,7 @@
 // One tag for Astro and the standalone blog page. No measurement on local previews.
 (() => {
   if (location.origin !== 'https://mimran-khan.github.io') return;
-  const id = 'G-SW4GRWXV31';
+  const id = 'G-98S97VYPW9';
   const key = 'portfolio-analytics';
   const settings = document.querySelector('[data-analytics-choice]');
   const privacySignal = navigator.globalPrivacyControl || navigator.doNotTrack === '1';
@@ -12,7 +12,7 @@
   const panel = document.createElement('aside');
   panel.setAttribute('aria-label', 'Analytics preferences');
   panel.style.cssText = 'position:fixed;bottom:12px;right:12px;z-index:60;max-width:min(390px,calc(100% - 24px));padding:16px;box-sizing:border-box;background:#161b22;border:1px solid #52606d;border-radius:12px;color:#f0f6fc;font:14px/1.45 system-ui;box-shadow:0 6px 24px #0004';
-  panel.innerHTML = '<p style="margin:0 0 12px">May I use Google Analytics cookies to see which pages and links people use? You can change this in the footer.</p>';
+  panel.innerHTML = '<p style="margin:0 0 12px">May I use Google Analytics cookies to see how people find this site, how far they scroll and which links and media they use? You can change this in the footer.</p>';
   for (const value of ['yes', 'no']) {
     const button = document.createElement('button');
     button.type = 'button';
@@ -60,8 +60,29 @@
     function gtag() { window.dataLayer.push(arguments); }
     window.gtag = gtag;
     const path = new URL(document.querySelector('link[rel="canonical"]')?.href || location.href).pathname;
+    const group = path === '/' ? 'Home'
+      : path === '/series/demystifying-ai' ? 'Series archive'
+      : path.startsWith('/series/') ? 'Episode'
+      : path.startsWith('/blog/') ? 'Blog'
+      : path.startsWith('/research/') ? 'Research' : 'Community';
+    // Keep the URL clean and attribute only known public campaign labels.
+    const query = new URLSearchParams(location.search);
+    const source = query.get('utm_source')?.toLowerCase();
+    const medium = query.get('utm_medium')?.toLowerCase();
+    const campaign = query.get('utm_campaign')?.toLowerCase();
+    const attribution = {};
+    if (['linkedin','github','whatsapp','newsletter','x','medium','youtube','reddit'].includes(source)
+      && ['social','organic_social','email','referral'].includes(medium)) {
+      attribution.campaign_source = source;
+      attribution.campaign_medium = medium;
+      if (['demystifying_ai','research','blog','portfolio','series_finale'].includes(campaign)) {
+        attribution.campaign_name = campaign;
+      }
+    }
     gtag('js', new Date());
     gtag('config', id, {
+      ...attribution,
+      content_group: group,
       page_location: location.origin + path,
       page_referrer: document.referrer ? new URL(document.referrer).origin : '',
       allow_google_signals: false,
@@ -71,8 +92,39 @@
 
     // Only fixed labels and public content slugs, never search text or contact addresses.
     const track = (event, params = {}) => gtag('event', event, params);
+    if (group === 'Home' && 'IntersectionObserver' in window) {
+      // Observe a section's heading rather than a percentage of a long section.
+      const observer = new IntersectionObserver(entries => {
+        for (const entry of entries) {
+          if (!entry.isIntersecting || entry.intersectionRatio < 0.5) continue;
+          observer.unobserve(entry.target);
+          track('section_view', {section_name: entry.target.closest('section[id]').id});
+        }
+      }, {threshold: 0.5});
+      for (const name of ['series','blog','research','experience','projects','beyond-code','contact']) {
+        const heading = document.querySelector('#' + name + ' h2');
+        if (heading) observer.observe(heading);
+      }
+    }
+    if (['Episode','Blog','Research'].includes(group)) {
+      // Each threshold fires once per page. Reaching it does not prove a full read.
+      const content = document.querySelector('main article') || document.querySelector('main') || document.body;
+      const thresholds = [50, 90];
+      function measureDepth() {
+        const {top, height} = content.getBoundingClientRect();
+        if (height <= innerHeight || document.hidden) return;
+        const percent = 100 * (innerHeight - top) / height;
+        while (thresholds.length && percent >= thresholds[0]) {
+          track('content_depth', {depth_percent: thresholds.shift()});
+        }
+        if (!thresholds.length) window.removeEventListener('scroll', measureDepth);
+      }
+      window.addEventListener('scroll', measureDepth, {passive: true});
+    }
     document.querySelector('#ep-search')?.addEventListener('input', () => track('series_search'), {once:true});
     document.addEventListener('click', event => {
+      if (event.target.closest('[data-cite-btn]')) return track('citation_click');
+      if (event.target.closest('.share-copy-btn')) return track('share_click', {method: 'copy_link'});
       const gallery = event.target.closest('[data-event-id]');
       if (gallery) {
         track('milestone_open', {item: gallery.dataset.eventId});
@@ -81,7 +133,9 @@
       const a = event.target.closest('a');
       if (!a) return;
       const placement = a.closest('header') ? 'header' : a.closest('footer') ? 'footer' : 'content';
-      if (a.protocol === 'mailto:') track('email_click', {placement});
+      if (a.hostname === 'www.linkedin.com' && a.pathname === '/shareArticle') track('share_click', {method: 'linkedin'});
+      else if (a.hostname === 'wa.me') track('share_click', {method: 'whatsapp'});
+      else if (a.protocol === 'mailto:') track('email_click', {placement});
       else if (a.hostname === 'topmate.io') track('booking_click', {placement});
       else if (a.matches('[data-paper-link]')) track('paper_open', {paper: path.split('/').pop()});
       else if (a.closest('#projects')) track('project_open', {project: (a.closest('article') || a).querySelector('h3')?.textContent.trim() || 'All repositories'});
