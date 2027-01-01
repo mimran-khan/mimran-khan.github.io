@@ -5,7 +5,8 @@ import ShareButtons from '../../../components/ShareButtons.astro';
 import Walkthrough from '../../../components/engineering/Walkthrough.astro';
 import Practice from '../../../components/engineering/Practice.astro';
 import StoryList from '../../../components/engineering/StoryList.astro';
-import { engineeringStories, seriesPath, seriesTitle, numberLabel, dateLabel } from '../../../lib/engineering';
+import NextEpisodeTeaser from '../../../components/NextEpisodeTeaser.astro';
+import { engineeringStories, seriesPath, seriesTitle, numberLabel, dateLabel, upcoming } from '../../../lib/engineering';
 import profile from '../../../assets/images/profile.png';
 import '../../../styles/engineering.css';
 
@@ -33,6 +34,10 @@ const lessons = import.meta.glob('../../../components/engineering/lessons/*/less
 const lesson = data ? lessons['../../../components/engineering/lessons/'+data.demo+'/lesson.ts'] as Lesson : undefined;
 if (data && !lesson) throw new Error('Missing interactive lesson for '+data.demo);
 const next = story && stories.find(item=>item.data.number > story.data.number);
+// Development includes unreleased lessons. Production only exports the approved announcement.
+const comingNext = next
+  ? (next.data.status === 'announced' && next.data.teaser ? {...next.data, teaser: next.data.teaser} : null)
+  : (data && upcoming?.number === data.number + 1 ? upcoming : null);
 const previous = story && stories.filter(item=>item.data.number < story.data.number).at(-1);
 const rendered = await story?.render();
 const Content = rendered?.Content;
@@ -131,10 +136,14 @@ const chapters = data && rendered && lesson ? [
               <span class="kicker">← {previous?'Previous story':'All stories'}</span>
               <strong>{previous?.data.title ?? seriesTitle}</strong>
             </a>
-            <a href={next ? seriesPath+'/'+next.slug : '/series/demystifying-ai'}>
-              <span class="kicker">{next?'Next story':'From the archive'} →</span>
-              <strong>{next?.data.title ?? 'Demystifying AI in 5 Minutes'}</strong>
-            </a>
+            {comingNext ? (
+              <NextEpisodeTeaser compact current={data.number} upcoming={comingNext}/>
+            ) : (
+              <a href={next ? seriesPath+'/'+next.slug : '/series/demystifying-ai'}>
+                <span class="kicker">{next?'Next story':'From the archive'} →</span>
+                <strong>{next?.data.title ?? 'Demystifying AI in 5 Minutes'}</strong>
+              </a>
+            )}
           </nav>
         </article>
       ) : (

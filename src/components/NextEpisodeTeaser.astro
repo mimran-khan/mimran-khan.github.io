@@ -5,9 +5,10 @@ import episodes from '../data/episodes.json';
 interface Props {
   current: number;
   upcoming?: Upcoming;
+  compact?: boolean;
 }
 
-const { current, upcoming } = Astro.props;
+const { current, upcoming, compact } = Astro.props;
 const releaseTime = upcoming && new Date(upcoming.date).toLocaleString('en-GB', {
   timeZone:'Asia/Kolkata', weekday:'short', day:'numeric', month:'short', year:'numeric',
   hour:'numeric', minute:'2-digit', hour12:true,
@@ -48,7 +49,18 @@ const borderDashed: Record<string, string> = {
 };
 ---
 
-{upcoming ? (
+{upcoming && compact ? (
+  <div class="coming-next">
+    <span class="kicker">Coming next · Story {String(upcoming.number).padStart(2,'0')}</span>
+    <strong>{upcoming.title}</strong>
+    <time datetime={upcoming.date}>
+      <svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+        <circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>
+      </svg>
+      {releaseTime} IST
+    </time>
+  </div>
+) : upcoming ? (
   <section id="upcoming" class="upcoming" aria-label="Upcoming episode">
     <div class="when">
       <span class="px-2 py-1 font-mono bg-yellow-500/10 border border-yellow-500/20 text-yellow-400 rounded">Upcoming</span>
@@ -99,6 +111,9 @@ const borderDashed: Record<string, string> = {
 </div>
 )}
 <style>
+  .coming-next {display:grid;gap:.65rem;align-content:start;justify-items:end;text-align:right}
+  .coming-next time {display:flex;align-items:center;gap:.45rem;font:.8rem/1.5 var(--mono);color:#f4d6a2}
+  @media(max-width:760px){.coming-next{justify-items:start;text-align:left}}
   .upcoming {scroll-margin-top:6rem;margin:1.5rem 0 0;padding:clamp(1rem,3vw,1.55rem);border:1px dashed #596072;border-radius:1rem;background:linear-gradient(115deg,#1e2024,#101923);color:#eef3f9}
   .when {display:flex;align-items:center;gap:.7rem;flex-wrap:wrap;color:#bcc8d8;font:.81rem/1.5 'Geist Mono',monospace}
   .when time {margin-left:auto;color:#f4d6a2}
