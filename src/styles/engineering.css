@@ -174,3 +174,60 @@ body:has(main > .engineering) {overflow-x:clip}
 .engineering [data-demo=prediction] .trial p:not(.quote) {line-height:1.6;color:#cbd7e3}
 .engineering [data-demo=prediction] [data-kind=tools] .actions button {overflow-wrap:anywhere;min-width:0}
   @media(max-width:520px){.decision[data-kind=tools] .trial .actions {display:grid;grid-template-columns:1fr 1fr}[data-kind=tools] button:last-child{grid-column:1/-1}}
+
+/* The player owns the clock and pauses out of view. */
+.lesson-film .jf{opacity:0;transform:translateY(-5px);transition:opacity .28s,transform .45s}
+.lesson-film[data-frame="0"] .jf0,.lesson-film[data-frame="1"] .jf1,
+.lesson-film[data-frame="2"] .jf2,.lesson-film[data-frame="3"] .jf3{opacity:1;transform:none}
+.lesson-film[data-frame="0"] .jf0>*,.lesson-film[data-frame="1"] .jf1>*,
+.lesson-film[data-frame="2"] .jf2>*,.lesson-film[data-frame="3"] .jf3>*{animation:reveal-step .6s ease-out both;transform-box:fill-box;transform-origin:center}
+.lesson-film .jf>:nth-child(2n){animation-delay:.09s!important}
+.lesson-film .jf>:nth-child(3n){animation-delay:.17s!important}
+@keyframes reveal-step{from{opacity:.25;scale:.86}to{opacity:1;scale:1}}
+.engineering[data-edition=depth]{--ink:#96e5ff;--tone:#142936}
+.engineering[data-edition=judge]{--ink:#cbb9ff;--tone:#221f39}
+.engineering[data-edition=mango]{--ink:#ffd074;--tone:#302618}
+.engineering[data-edition=codes]{--ink:#f2aece;--tone:#2e2130}
+.engineering[data-edition=voice]{--ink:#7ae6d1;--tone:#142f33}
+.engineering[data-edition=signal]{--ink:#91c4ff;--tone:#18283d}
+.engineering[data-edition=dogs]{--ink:#ffc184;--tone:#342721}
+@media(max-width:760px){
+ .engineering .lab.bench .modes{flex-wrap:wrap;gap:.4rem}
+ .engineering .lab.bench .modes button,.engineering .lab.search .modes button{flex:1 1 auto;min-width:min-content;padding:.55rem .65rem;overflow-wrap:normal}
+ .engineering .bench .modes:has([data-rule]) small{flex-basis:100%}
+ .engineering .bench .modes:has([data-place]){display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+ .engineering .bench .modes:has([data-rule]) button{flex:1 1 0}
+ .engineering .bench .modes [data-rule]:nth-of-type(2){flex:2}
+ .engineering .lab.search .tools{align-items:flex-start}
+ .engineering .lab.search .modes{flex:1}
+ .engineering .lab.search .modes button{min-width:4rem}
+}
+.arena .annotate{display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,1fr);align-items:start;gap:1rem}
+.arena .annotate .pad{max-width:24rem;justify-self:center}
+.arena .boxmenu{display:grid;gap:.75rem;align-content:start}
+.arena .boxmenu [data-adjust]:not([hidden]){display:grid;grid-template-columns:1fr 1fr;gap:.4rem 1rem;margin-top:.5rem;font-size:.84rem}
+.arena .boxmenu input{accent-color:var(--ink)}
+@media(max-width:700px){.arena .annotate{grid-template-columns:1fr}.arena .boxmenu [data-check-box]{grid-row:2}.arena .annotate .pad{max-width:20rem}}
+.arena .requests{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.55rem}
+.arena .requests button{text-align:left;display:grid;align-content:space-between;gap:.4rem}
+.arena .requests button[aria-pressed=true]{background:var(--tone);color:var(--ink)}
+.arena .requests small{overflow-wrap:anywhere;font:.78rem var(--mono)}
+.arena [data-ranking] .meter{margin:.35rem 0 .6rem}
+@media(max-width:630px){.arena .requests{grid-template-columns:1fr 1fr}}
+.arena .rack,.arena .dest{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.55rem}
+.arena .dest{grid-template-columns:repeat(2,minmax(0,1fr))}
+.arena .dest span,.arena .dest small{display:block}
+.arena .dest button{background:#0c1520;border-style:dashed}
+.arena .dest button.hovering{border-color:var(--ink);background:#364157}
+.arena .rack button{touch-action:none;user-select:none;cursor:grab;padding:.45rem .25rem}
+.arena .rack svg{display:block;margin:0 auto .35rem;max-width:90%}
+.arena .rack button[aria-pressed=true] svg{filter:drop-shadow(0 1px 3px #0007);transform:rotate(-7deg)}
+.arena .verdict,.arena .switches{display:grid;gap:.6rem}
+.arena .verdict button{text-align:left;padding:1rem;line-height:1.6}
+.arena .verdict small{display:block;color:var(--ink);margin-bottom:.45rem}
+.arena .switches{margin-top:.65rem;grid-template-columns:minmax(0,1fr);grid-auto-rows:1fr}
+.arena .switches button{font-size:.87rem;padding:.55rem .28rem;min-height:55px}
+.arena summary{cursor:pointer;color:var(--ink);padding:.55rem 0}
+.arena .tray [data-phrase]{margin:.5rem 0}
+.arena .tray .meter+small{display:block;margin-top:1rem}
+.arena code{overflow-wrap:anywhere}

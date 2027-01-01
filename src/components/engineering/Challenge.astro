@@ -1,0 +1,55 @@
+---
+const {demo,task}=Astro.props;
+---
+<section id="challenge" class="interactive-part" data-play={demo}>
+  <div class="kicker">Your challenge</div>
+  <h2>{task[0]}</h2>
+  <p>{task[1]}</p>
+  <div class="arena" hidden>
+    <div class="scorebar"><strong></strong><button type="button" data-restart>Restart ↻</button></div>
+    <div class="board"></div>
+    <div class="coach" role="status"></div>
+  </div>
+  <small class="caption">{task[2]}</small>
+  <noscript>This activity needs JavaScript. The examples and explanations below still work.</noscript>
+</section>
+<script>
+  const modules=import.meta.glob('./lessons/*/challenge.mjs');
+  const section=document.querySelector<HTMLElement>('[data-play]');
+  if(section){
+    const start=modules['./lessons/'+section.dataset.play+'/challenge.mjs'];
+    if(start) start().then((mod:any)=>mod.default(section));
+  }
+</script>
+<style is:global>
+#challenge{margin-bottom:2.6rem;scroll-margin-top:5.2rem}
+.engineering .launch{display:inline-flex;margin-top:1.25rem}
+.arena{--dim:#afbed1;--ok:#79efc6;--warn:#ffb187;background:linear-gradient(150deg,var(--tone),#111c29 55%);border:1px solid #405166;border-radius:18px;overflow:clip;line-height:1.5}
+.arena .scorebar,.arena .flow{display:flex;flex-wrap:wrap;gap:.55rem;align-items:center}
+.arena .scorebar{justify-content:space-between;border-bottom:1px solid #ffffff1f;padding:.45rem 1rem}
+.arena .scorebar strong{font:600 .85rem/1.55 var(--mono);color:var(--ink)}
+.arena .board{display:grid;grid-template-columns:minmax(0,1fr);gap:.95rem;padding:clamp(.8rem,2.5vw,1.5rem);font-size:.97rem}
+.arena button,.arena input[type=text],.arena textarea,.arena select{border:1px solid #485d72;border-radius:.6rem;min-height:44px;padding:.55rem .8rem;background:#1b2b3c;color:#e3edf8;font-size:.91rem;font-weight:550;line-height:1.35;transition:background .2s,transform .2s;max-width:100%;min-width:0}
+.arena input[type=text],.arena textarea{display:block;font-size:1rem;width:100%;background:#09131f;resize:vertical}
+.arena button:hover:not(:disabled){border-color:var(--ink);transform:translateY(-1px)}
+.arena button:active:not(:disabled){transform:scale(.97)}
+.arena button:is([aria-pressed=true],.go){background:var(--ink);color:#081725;border-color:var(--ink)}
+.arena button:disabled{opacity:.5;cursor:default}
+.arena button[data-restart]{border:0;background:none;color:var(--dim);padding:.25rem}
+.arena .coach{padding:1rem clamp(.9rem,2.5vw,1.5rem);color:#dfeaf8;border-top:1px solid #ffffff20;background:#0f1825;font-size:.97rem}
+.arena[data-won] .coach{background:#112e29;color:var(--ok)}
+.arena .tray{background:#0b1522;border:1px solid #34465a;border-radius:12px;padding:.85rem;min-width:0}
+.arena .flow>*{flex:1 1 auto}
+.arena .cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.7rem}
+.arena small{font-size:.84rem;line-height:1.55;color:var(--dim)}
+.arena .readout{font:600 clamp(1.1rem,3vw,1.6rem)/1.4 var(--mono);color:var(--ink)}
+.arena .meter{height:8px;background:#304058;border-radius:8px;overflow:hidden}
+.arena .meter i{display:block;height:100%;background:var(--ink);transition:width .3s}
+.arena .pad{width:100%;display:block;touch-action:none;user-select:none;-webkit-user-select:none;cursor:crosshair;border-radius:12px;overflow:hidden;position:relative}
+.arena .pad svg{width:100%;display:block}
+.arena input[type=range]{display:block;width:100%;min-height:36px;accent-color:var(--ink)}
+.arena .good{color:var(--ok)}.arena .bad{color:var(--warn)}
+.arena .pop{animation:enter-play .34s ease-out both}
+@keyframes enter-play{from{opacity:.1;transform:translateY(7px)}}
+@media(max-width:520px){.arena .scorebar{padding:.3rem .8rem}.arena .scorebar strong{font-size:.76rem}.arena .board{font-size:.93rem}.arena button{font-size:.86rem;padding:.55rem .64rem}.arena .flow{gap:.38rem}.arena .tray{padding:.65rem}}
+</style>

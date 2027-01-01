@@ -42,7 +42,7 @@ const { stories, featured=false } = Astro.props;
   {!featured && upcoming && upcoming.number === stories.at(-1)!.data.number+1 && <NextEpisodeTeaser current={upcoming.number-1} upcoming={upcoming}/>}
 </section>
 <style>
-  .story-list {--muted:#b3bfcb;--line:#303b47;--accent:#b3ff9b}
+  .story-list {--muted:#b3bfcb;--line:#303b47;--accent:#b3ff9b;--ink:#8ce8dc}
   .list-head,.read,.details {display:flex;align-items:center;gap:.8rem}
   .list-head {margin-bottom:1.4rem;gap:1.3rem}
   .list-head h2 {font-size:clamp(1.4rem,3vw,1.85rem);font-weight:620;letter-spacing:-.034em}

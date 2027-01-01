@@ -49,7 +49,7 @@ const engineering = defineCollection({
     secondTitle: z.string(),
     secondIntro: z.string(),
     takeaway: z.string(),
-    demo: z.enum(['ngrams', 'tools']),
+    demo: z.enum(['ngrams', 'tools', 'depth', 'judge', 'mango', 'codes', 'voice', 'signal', 'dogs']),
     area: z.enum(['AI', 'Machine learning', 'Generative AI', 'Agentic AI']),
     teaser: z.string().trim().min(1).max(170).optional(),
     status: z.enum(['draft', 'announced', 'scheduled', 'published']).default('draft'),

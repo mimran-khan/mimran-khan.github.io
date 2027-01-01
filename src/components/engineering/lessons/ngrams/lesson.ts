@@ -3,6 +3,12 @@ import Prediction from './Prediction.astro';
 import Experiment from './Experiment.astro';
 
 export default {
+  task: [
+    'Find the repeated phrase',
+    'Type a sentence or edit the example. Tap any word to trace the last two and three words ending there. Can you make the two-word ending repeat while the longer one stays unique?',
+    'This small lookup table uses words as tokens and assigns a row to each distinct phrase. Your text stays in this tab.',
+    'Trace my own sentence',
+  ],
   Diagram,
   Prediction,
   Experiment,

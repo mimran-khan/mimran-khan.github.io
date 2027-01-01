@@ -3,6 +3,7 @@ import type {CollectionEntry} from 'astro:content';
 import BaseLayout from '../../../layouts/BaseLayout.astro';
 import ShareButtons from '../../../components/ShareButtons.astro';
 import Walkthrough from '../../../components/engineering/Walkthrough.astro';
+import Challenge from '../../../components/engineering/Challenge.astro';
 import Practice from '../../../components/engineering/Practice.astro';
 import StoryList from '../../../components/engineering/StoryList.astro';
 import NextEpisodeTeaser from '../../../components/NextEpisodeTeaser.astro';
@@ -20,6 +21,7 @@ export async function getStaticPaths() {
 }
 import type { AstroComponentFactory } from 'astro/runtime/server/index.js';
 interface Lesson {
+  task:string[];
   Diagram: AstroComponentFactory; Experiment: AstroComponentFactory; Prediction: AstroComponentFactory;
   label:string; captions:string[]; cases:{situation:string;question:string;choices:string[][];correct:number}[];
   predictionTitle:string; exploreTitle:string; experimentTitle:string; intro:string;
@@ -36,7 +38,7 @@ if (data && !lesson) throw new Error('Missing interactive lesson for '+data.demo
 const next = story && stories.find(item=>item.data.number > story.data.number);
 // Development includes unreleased lessons. Production only exports the approved announcement.
 const comingNext = next
-  ? (next.data.status === 'announced' && next.data.teaser ? {...next.data, teaser: next.data.teaser} : null)
+  ? (!import.meta.env.DEV && next.data.status === 'announced' && next.data.teaser ? {...next.data, teaser: next.data.teaser} : null)
   : (data && upcoming?.number === data.number + 1 ? upcoming : null);
 const previous = story && stories.filter(item=>item.data.number < story.data.number).at(-1);
 const rendered = await story?.render();
@@ -44,6 +46,7 @@ const Content = rendered?.Content;
 const preview = import.meta.env.DEV;
 const description = 'Explore AI, machine learning, generative AI and agentic AI through interactive experiments you can run in your browser.';
 const chapters = data && rendered && lesson ? [
+  {slug:'challenge',text:lesson.task[3]},
   {slug:'try-it',text:lesson.predictionTitle},
   {slug:'explore',text:lesson.exploreTitle},
   ...rendered.headings.filter(h=>h.depth===2),
@@ -68,6 +71,7 @@ const chapters = data && rendered && lesson ? [
               <div class="kicker"><span class="dash"></span>{data.area} · {data.topic}</div>
               <h1>{data.title}</h1>
               <p class="standfirst">{data.intro}</p>
+              <a href="#challenge" class="action launch">{lesson.task[3]} <span aria-hidden="true">↓</span></a>
               <div class="byline">
                 <img src={profile.src} width="36" height="36" alt=""/>
                 <div><a href="/#contact">Mohammed Imran Khan</a>
@@ -90,6 +94,7 @@ const chapters = data && rendered && lesson ? [
               </nav>
             </aside>
             <div class="story-body">
+              <Challenge demo={data.demo} task={lesson.task}/>
               <section id="try-it" class="interactive-part">
                 <div class="kicker">Make a prediction</div>
                 <h2>{lesson.predictionTitle}</h2>
