@@ -109,113 +109,6 @@ const featured = engineering.filter(s => s.data.status === 'published').at(-1) ?
     </div>
   </section>
 
-  <!-- Blog -->
-  <section id="blog" class="section border-t border-border">
-    <div class="container-main">
-      <h2 class="section-heading">Blog</h2>
-      
-      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-
-        <!-- Blog: Loop Engineering -->
-        <a href="/blog/loop-engineering" class="group block rounded-xl overflow-hidden border border-border hover:border-violet-500/50 transition-all duration-300">
-          <div class="relative h-40 overflow-hidden">
-            <img loading="lazy" decoding="async" src="/og-blog-loop-engineering.png" alt="Loop Engineering" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
-            <div class="absolute inset-0 bg-gradient-to-t from-[#0d1117] via-[#0d1117]/40 to-transparent"></div>
-            <div class="absolute bottom-3 left-4 right-4">
-              <div class="flex items-center gap-2 mb-1">
-                <span class="px-2 py-0.5 text-[10px] font-mono bg-violet-500/20 text-violet-300 rounded backdrop-blur-sm">Opinion</span>
-                <span class="text-[10px] text-white/70">6 min read</span>
-              </div>
-              <h3 class="text-sm font-semibold text-white group-hover:text-violet-300 transition-colors">
-                Loop Engineering: The Paradigm That Kills Prompt Engineering
-              </h3>
-            </div>
-          </div>
-          <div class="bg-elevated p-4">
-            <p class="text-xs text-secondary line-clamp-2">Design systems that prompt your agents for you. The biggest shift in developer workflow since CI/CD.</p>
-            <div class="flex items-center justify-between mt-3">
-              <span class="text-[10px] text-secondary">Jul 4, 2026</span>
-              <span class="text-[10px] text-violet-400 group-hover:translate-x-1 transition-transform flex items-center gap-1">Read <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg></span>
-            </div>
-          </div>
-        </a>
-
-        <!-- Blog: DeltaForge -->
-        <a href="/blog/deltaforge" class="group block rounded-xl overflow-hidden border border-border hover:border-green/50 transition-all duration-300">
-          <div class="relative h-40 overflow-hidden">
-            <img loading="lazy" decoding="async" src="/og-blog-deltaforge.jpg" alt="DeltaForge" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
-            <div class="absolute inset-0 bg-gradient-to-t from-[#0d1117] via-[#0d1117]/40 to-transparent"></div>
-            <div class="absolute bottom-3 left-4 right-4">
-              <div class="flex items-center gap-2 mb-1">
-                <span class="px-2 py-0.5 text-[10px] font-mono bg-green/20 text-green rounded backdrop-blur-sm">Build Log</span>
-                <span class="text-[10px] text-white/70">14 min read</span>
-              </div>
-              <h3 class="text-sm font-semibold text-white group-hover:text-green transition-colors">
-                DeltaForge: Building an Autonomous Options Trading System
-              </h3>
-            </div>
-          </div>
-          <div class="bg-elevated p-4">
-            <p class="text-xs text-secondary line-clamp-2">Multi-strategy signals, 9-gate risk management, compound sizing, and a kill switch. Backtest to production.</p>
-            <div class="flex items-center justify-between mt-3">
-              <span class="text-[10px] text-secondary">Jun 5, 2026</span>
-              <span class="text-[10px] text-green group-hover:translate-x-1 transition-transform flex items-center gap-1">Read <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg></span>
-            </div>
-          </div>
-        </a>
-
-        <!-- Blog: Agents All the Way Down -->
-        <a href="/blog/agents-all-the-way-down" class="group block rounded-xl overflow-hidden border border-border hover:border-green/50 transition-all duration-300">
-          <div class="relative h-40 overflow-hidden">
-            <img loading="lazy" decoding="async" src="/og-blog-agents-all-the-way-down.png" alt="Agents All the Way Down" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
-            <div class="absolute inset-0 bg-gradient-to-t from-[#0d1117] via-[#0d1117]/40 to-transparent"></div>
-            <div class="absolute bottom-3 left-4 right-4">
-              <div class="flex items-center gap-2 mb-1">
-                <span class="px-2 py-0.5 text-[10px] font-mono bg-green/20 text-green rounded backdrop-blur-sm">Deep Dive</span>
-                <span class="text-[10px] text-white/70">18 min read</span>
-              </div>
-              <h3 class="text-sm font-semibold text-white group-hover:text-green transition-colors">
-                Agents All the Way Down: The Architecture Nobody Talks About
-              </h3>
-            </div>
-          </div>
-          <div class="bg-elevated p-4">
-            <p class="text-xs text-secondary line-clamp-2">How hierarchical agent swarms actually ship code. Promotion loops, protocol wars, and failure modes.</p>
-            <div class="flex items-center justify-between mt-3">
-              <span class="text-[10px] text-secondary">Apr 29, 2026</span>
-              <span class="text-[10px] text-green group-hover:translate-x-1 transition-transform flex items-center gap-1">Read <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg></span>
-            </div>
-          </div>
-        </a>
-
-        <!-- Blog: Claude Code Source -->
-        <a href="/blog/claude-code-source/" class="group block rounded-xl overflow-hidden border border-border hover:border-green/50 transition-all duration-300">
-          <div class="relative h-40 overflow-hidden">
-            <img loading="lazy" decoding="async" src="/og-blog-claude-code-source.png" alt="Claude Code Source Exposed" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
-            <div class="absolute inset-0 bg-gradient-to-t from-[#0d1117] via-[#0d1117]/40 to-transparent"></div>
-            <div class="absolute bottom-3 left-4 right-4">
-              <div class="flex items-center gap-2 mb-1">
-                <span class="px-2 py-0.5 text-[10px] font-mono bg-green/20 text-green rounded backdrop-blur-sm">Featured</span>
-                <span class="text-[10px] text-white/70">10 min read</span>
-              </div>
-              <h3 class="text-sm font-semibold text-white group-hover:text-green transition-colors">
-                Claude Code Leaked | Anthropic's AI Agent Source Exposed
-              </h3>
-            </div>
-          </div>
-          <div class="bg-elevated p-4">
-            <p class="text-xs text-secondary line-clamp-2">Deep dive into Anthropic's most advanced AI coding assistant. The agentic loop, 40+ tools, and architectural patterns.</p>
-            <div class="flex items-center justify-between mt-3">
-              <span class="text-[10px] text-secondary">Mar 31, 2026</span>
-              <span class="text-[10px] text-green group-hover:translate-x-1 transition-transform flex items-center gap-1">Read <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg></span>
-            </div>
-          </div>
-        </a>
-
-      </div>
-    </div>
-  </section>
-
   <!-- Milestones & Moments -->
   <section class="section border-t border-border">
     <div class="container-main">
@@ -486,6 +379,113 @@ const featured = engineering.filter(s => s.data.status === 'published').at(-1) ?
             featured={project.data.featured}
           />
         ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Blog -->
+  <section id="blog" class="section border-t border-border">
+    <div class="container-main">
+      <h2 class="section-heading">Blog</h2>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+
+        <!-- Blog: Loop Engineering -->
+        <a href="/blog/loop-engineering" class="group block rounded-xl overflow-hidden border border-border hover:border-violet-500/50 transition-all duration-300">
+          <div class="relative h-40 overflow-hidden">
+            <img loading="lazy" decoding="async" src="/og-blog-loop-engineering.png" alt="Loop Engineering" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
+            <div class="absolute inset-0 bg-gradient-to-t from-[#0d1117] via-[#0d1117]/40 to-transparent"></div>
+            <div class="absolute bottom-3 left-4 right-4">
+              <div class="flex items-center gap-2 mb-1">
+                <span class="px-2 py-0.5 text-[10px] font-mono bg-violet-500/20 text-violet-300 rounded backdrop-blur-sm">Opinion</span>
+                <span class="text-[10px] text-white/70">6 min read</span>
+              </div>
+              <h3 class="text-sm font-semibold text-white group-hover:text-violet-300 transition-colors">
+                Loop Engineering: The Paradigm That Kills Prompt Engineering
+              </h3>
+            </div>
+          </div>
+          <div class="bg-elevated p-4">
+            <p class="text-xs text-secondary line-clamp-2">Design systems that prompt your agents for you. The biggest shift in developer workflow since CI/CD.</p>
+            <div class="flex items-center justify-between mt-3">
+              <span class="text-[10px] text-secondary">Jul 4, 2026</span>
+              <span class="text-[10px] text-violet-400 group-hover:translate-x-1 transition-transform flex items-center gap-1">Read <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg></span>
+            </div>
+          </div>
+        </a>
+
+        <!-- Blog: DeltaForge -->
+        <a href="/blog/deltaforge" class="group block rounded-xl overflow-hidden border border-border hover:border-green/50 transition-all duration-300">
+          <div class="relative h-40 overflow-hidden">
+            <img loading="lazy" decoding="async" src="/og-blog-deltaforge.jpg" alt="DeltaForge" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
+            <div class="absolute inset-0 bg-gradient-to-t from-[#0d1117] via-[#0d1117]/40 to-transparent"></div>
+            <div class="absolute bottom-3 left-4 right-4">
+              <div class="flex items-center gap-2 mb-1">
+                <span class="px-2 py-0.5 text-[10px] font-mono bg-green/20 text-green rounded backdrop-blur-sm">Build Log</span>
+                <span class="text-[10px] text-white/70">14 min read</span>
+              </div>
+              <h3 class="text-sm font-semibold text-white group-hover:text-green transition-colors">
+                DeltaForge: Building an Autonomous Options Trading System
+              </h3>
+            </div>
+          </div>
+          <div class="bg-elevated p-4">
+            <p class="text-xs text-secondary line-clamp-2">Multi-strategy signals, 9-gate risk management, compound sizing, and a kill switch. Backtest to production.</p>
+            <div class="flex items-center justify-between mt-3">
+              <span class="text-[10px] text-secondary">Jun 5, 2026</span>
+              <span class="text-[10px] text-green group-hover:translate-x-1 transition-transform flex items-center gap-1">Read <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg></span>
+            </div>
+          </div>
+        </a>
+
+        <!-- Blog: Agents All the Way Down -->
+        <a href="/blog/agents-all-the-way-down" class="group block rounded-xl overflow-hidden border border-border hover:border-green/50 transition-all duration-300">
+          <div class="relative h-40 overflow-hidden">
+            <img loading="lazy" decoding="async" src="/og-blog-agents-all-the-way-down.png" alt="Agents All the Way Down" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
+            <div class="absolute inset-0 bg-gradient-to-t from-[#0d1117] via-[#0d1117]/40 to-transparent"></div>
+            <div class="absolute bottom-3 left-4 right-4">
+              <div class="flex items-center gap-2 mb-1">
+                <span class="px-2 py-0.5 text-[10px] font-mono bg-green/20 text-green rounded backdrop-blur-sm">Deep Dive</span>
+                <span class="text-[10px] text-white/70">18 min read</span>
+              </div>
+              <h3 class="text-sm font-semibold text-white group-hover:text-green transition-colors">
+                Agents All the Way Down: The Architecture Nobody Talks About
+              </h3>
+            </div>
+          </div>
+          <div class="bg-elevated p-4">
+            <p class="text-xs text-secondary line-clamp-2">How hierarchical agent swarms actually ship code. Promotion loops, protocol wars, and failure modes.</p>
+            <div class="flex items-center justify-between mt-3">
+              <span class="text-[10px] text-secondary">Apr 29, 2026</span>
+              <span class="text-[10px] text-green group-hover:translate-x-1 transition-transform flex items-center gap-1">Read <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg></span>
+            </div>
+          </div>
+        </a>
+
+        <!-- Blog: Claude Code Source -->
+        <a href="/blog/claude-code-source/" class="group block rounded-xl overflow-hidden border border-border hover:border-green/50 transition-all duration-300">
+          <div class="relative h-40 overflow-hidden">
+            <img loading="lazy" decoding="async" src="/og-blog-claude-code-source.png" alt="Claude Code Source Exposed" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
+            <div class="absolute inset-0 bg-gradient-to-t from-[#0d1117] via-[#0d1117]/40 to-transparent"></div>
+            <div class="absolute bottom-3 left-4 right-4">
+              <div class="flex items-center gap-2 mb-1">
+                <span class="px-2 py-0.5 text-[10px] font-mono bg-green/20 text-green rounded backdrop-blur-sm">Featured</span>
+                <span class="text-[10px] text-white/70">10 min read</span>
+              </div>
+              <h3 class="text-sm font-semibold text-white group-hover:text-green transition-colors">
+                Claude Code Leaked | Anthropic's AI Agent Source Exposed
+              </h3>
+            </div>
+          </div>
+          <div class="bg-elevated p-4">
+            <p class="text-xs text-secondary line-clamp-2">Deep dive into Anthropic's most advanced AI coding assistant. The agentic loop, 40+ tools, and architectural patterns.</p>
+            <div class="flex items-center justify-between mt-3">
+              <span class="text-[10px] text-secondary">Mar 31, 2026</span>
+              <span class="text-[10px] text-green group-hover:translate-x-1 transition-transform flex items-center gap-1">Read <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg></span>
+            </div>
+          </div>
+        </a>
+
       </div>
     </div>
   </section>
