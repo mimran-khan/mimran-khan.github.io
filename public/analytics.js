@@ -1,4 +1,4 @@
-// One tag for Astro and the standalone blog page. No measurement on local previews.
+// Shared by Astro and the standalone blog. No measurement on previews.
 (() => {
   if (location.origin !== 'https://mimrankhan.com') return;
   const id = 'G-98S97VYPW9';
@@ -6,53 +6,103 @@
   const settings = document.querySelector('[data-analytics-choice]');
   const privacySignal = navigator.globalPrivacyControl || navigator.doNotTrack === '1';
   let choice;
-  try { choice = localStorage.getItem(key); } catch { /* Storage may be blocked. */ }
-
+  try { choice = localStorage.getItem(key); } catch { choice = 'no'; }
   if (privacySignal) return;
-  const panel = document.createElement('aside');
-  panel.setAttribute('aria-label', 'Analytics preferences');
-  panel.style.cssText = 'position:fixed;bottom:12px;right:12px;z-index:60;max-width:min(390px,calc(100% - 24px));padding:16px;box-sizing:border-box;background:#161b22;border:1px solid #52606d;border-radius:12px;color:#f0f6fc;font:14px/1.45 system-ui;box-shadow:0 6px 24px #0004';
-  panel.innerHTML = '<p style="margin:0 0 12px">May I use Google Analytics cookies to see how people find this site, how far they scroll and which links and media they use? You can change this in the footer.</p>';
-  for (const value of ['yes', 'no']) {
-    const button = document.createElement('button');
-    button.type = 'button';
-    button.textContent = value === 'yes' ? 'Allow analytics' : 'No thanks';
-    button.style.cssText = 'cursor:pointer;color:#f0f6fc;background:#21262d;border:1px solid #748190;border-radius:6px;padding:9px 12px;margin:2px 8px 2px 0;font:inherit';
-    button.addEventListener('click', () => {
-      try { localStorage.setItem(key, value); } catch { /* Use a per-page choice. */ }
-      panel.hidden = true;
-      if (choice === 'yes' && value === 'no') {
-        window['ga-disable-' + id] = true;
-        // Remove first-party GA cookies when consent is withdrawn.
-        for (const name of document.cookie.split(';').map(part => part.trim().split('=')[0])) {
-          if (name === '_ga' || name === '_ga_' + id.slice(2)) {
-            document.cookie = name + '=; Max-Age=0; Path=/; Secure';
-            document.cookie = name + '=; Max-Age=0; Path=/; Domain=' + location.hostname + '; Secure';
-          }
-        }
-        location.reload();
-        return;
-      }
-      if (value === 'yes' && choice !== 'yes') start();
-      choice = value;
-      if (openedFromFooter) settings.focus();
-    });
-    panel.append(button);
+  if (choice === null) choice = 'basic';
+  if (!['basic', 'yes', 'no'].includes(choice)) choice = 'no';
+
+  // This is the public site identifier from Cloudflare Web Analytics.
+  function startCounts() {
+    const siteId = '__CF_WEB_ANALYTICS_SITE_ID__';
+    if (!/^[a-f0-9]{32}$/.test(siteId)) return;
+    const beacon = document.createElement('script');
+    beacon.type = 'module';
+    beacon.src = 'https://static.cloudflareinsights.com/beacon.min.js';
+    beacon.dataset.cfBeacon = JSON.stringify({token: siteId});
+    beacon.referrerPolicy = 'origin';
+    document.body.append(beacon);
   }
-  let openedFromFooter = false;
-  panel.hidden = choice === 'yes' || choice === 'no';
-  document.body.append(panel);
+
+  function disableGoogle() {
+    window['ga-disable-' + id] = true;
+    for (const name of document.cookie.split(';').map(part => part.trim().split('=')[0])) {
+      if (name === '_ga' || name === '_ga_' + id.slice(2)) {
+        document.cookie = name + '=; Max-Age=0; Path=/; Secure';
+        document.cookie = name + '=; Max-Age=0; Path=/; Domain=' + location.hostname + '; Secure';
+      }
+    }
+  }
+
+  if (choice !== 'no') startCounts();
+  if (choice === 'yes') startGoogle();
+
+  // Create the preference dialog only when the visitor opens it from the footer.
   if (settings) {
     settings.hidden = false;
+    settings.setAttribute('aria-haspopup', 'dialog');
     settings.addEventListener('click', () => {
-      openedFromFooter = true;
-      panel.hidden = false;
-      panel.querySelector('button').focus();
+      const panel = document.createElement('dialog');
+      panel.setAttribute('aria-labelledby', 'analytics-title');
+      panel.style.cssText = 'margin:auto;width:min(420px,calc(100% - 32px));padding:22px;box-sizing:border-box;background:#161b22;border:1px solid #52606d;border-radius:14px;color:#f0f6fc;font:15px/1.45 system-ui;box-shadow:0 8px 44px #0006';
+      panel.innerHTML = `
+        <form method="dialog">
+          <h2 id="analytics-title" style="font-size:20px;font-weight:600;margin:0 0 14px">Analytics settings</h2>
+          <fieldset style="border:0;margin:0;padding:0;min-width:0">
+            <legend style="margin-bottom:10px">Choose what this site measures.</legend>
+          </fieldset>
+          <p role="status" style="margin:10px 0;color:#ffce91"></p>
+          <div style="display:flex;gap:12px;justify-content:flex-end">
+            <button type="button" style="padding:10px;color:inherit;background:transparent;border:0;cursor:pointer">Cancel</button>
+            <button type="submit" style="padding:10px 16px;border-radius:7px;background:#52ce70;color:#09150b;font-weight:600;cursor:pointer">Save choice</button>
+          </div>
+        </form>`;
+      const form = panel.querySelector('form');
+      for (const [value, title, detail] of [
+        ['basic', 'Basic counts', 'Cloudflare counts page views and visits without analytics cookies.'],
+        ['yes', 'Detailed analytics', 'Basic counts plus Google Analytics cookies to measure visits, clicks and reading depth.'],
+        ['no', 'Off', 'Disable both services on this browser.'],
+      ]) {
+        const label = document.createElement('label');
+        label.style.cssText = 'display:flex;align-items:flex-start;gap:12px;padding:10px 0;cursor:pointer';
+        label.innerHTML = '<input type="radio" name="level" style="margin:4px 0 0;accent-color:#52ce70">' +
+          '<span><strong>' + title + '</strong><span style="display:block;color:#bbc6d2;font-size:14px">' + detail + '</span></span>';
+        const radio = label.querySelector('input');
+        radio.value = value;
+        radio.checked = choice === value;
+        form.querySelector('fieldset').append(label);
+      }
+      panel.addEventListener('close', () => { panel.remove(); settings.focus(); }, {once: true});
+      form.querySelector('[type="button"]').onclick = () => panel.close();
+      form.onsubmit = event => {
+        event.preventDefault();
+        const value = form.elements.level.value;
+        try { localStorage.setItem(key, value); } catch {
+          panel.querySelector('[role="status"]').textContent = 'This browser blocked saving your preference. Refresh with site storage enabled to change it.';
+          return;
+        }
+        panel.close();
+        updateChoice(value);
+      };
+      document.body.append(panel);
+      panel.showModal();
     });
   }
-  if (choice === 'yes') start();
 
-  function start() {
+  function updateChoice(value) {
+    if (choice === value) return;
+    const previous = choice;
+    choice = value;
+    if (previous === 'yes') disableGoogle();
+    // A reload removes previously loaded third-party scripts on opt-out.
+    if (value === 'no' || previous === 'yes') return location.reload();
+    if (previous === 'no') startCounts();
+    if (value === 'yes') startGoogle();
+  }
+  window.addEventListener('storage', event => {
+    if (event.key === key && ['yes', 'no', 'basic'].includes(event.newValue)) updateChoice(event.newValue);
+  });
+
+  function startGoogle() {
     const tag = document.createElement('script');
     tag.async = true;
     tag.src = 'https://www.googletagmanager.com/gtag/js?id=' + id;
@@ -92,19 +142,25 @@
     document.head.append(tag);
 
     // Only fixed labels and public content slugs, never search text or contact addresses.
-    const track = (event, params = {}) => gtag('event', event, params);
+    const track = (event, params = {}) => {
+      if (choice === 'yes') gtag('event', event, params);
+    };
     if (group === 'Home' && 'IntersectionObserver' in window) {
-      // Observe a section's heading rather than a percentage of a long section.
+      // Associate headings with their tracked parent even when sections are nested.
+      const sectionNames = new Map();
       const observer = new IntersectionObserver(entries => {
         for (const entry of entries) {
           if (!entry.isIntersecting || entry.intersectionRatio < 0.5) continue;
           observer.unobserve(entry.target);
-          track('section_view', {section_name: entry.target.closest('section[id]').id});
+          track('section_view', {section_name: sectionNames.get(entry.target)});
         }
       }, {threshold: 0.5});
       for (const name of ['series','blog','research','experience','projects','beyond-code','contact']) {
         const heading = document.querySelector('#' + name + ' h2');
-        if (heading) observer.observe(heading);
+        if (heading) {
+          sectionNames.set(heading, name);
+          observer.observe(heading);
+        }
       }
     }
     if (['Episode','Blog','Research'].includes(group)) {

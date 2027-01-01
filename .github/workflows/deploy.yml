@@ -37,6 +37,11 @@ jobs:
       - name: Build with Astro
         run: npm run build
 
+      - name: Configure Cloudflare Web Analytics in the built site
+        env:
+          CF_WEB_ANALYTICS_SITE_ID: ${{ vars.CF_WEB_ANALYTICS_SITE_ID }}
+        run: node scripts/configure-analytics.mjs
+
       - name: Upload artifact
         if: github.repository == 'mimran-khan/mimran-khan.github.io'
         uses: actions/upload-pages-artifact@v3
