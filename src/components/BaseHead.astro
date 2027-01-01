@@ -1,8 +1,10 @@
 ---
+import { seriesPath, seriesTitle } from '../lib/engineering';
 import profile from '../assets/images/profile.png';
 import type publications from '../data/publications.json';
 
 interface Props {
+  preview?: boolean;
   paper?: typeof publications[number];
   title: string;
   description: string;
@@ -23,10 +25,15 @@ const video = paper?.video;
 const imageUrl = new URL(video?.thumbnail || image, Astro.site).href;
 const [imageWidth, imageHeight] = video?.thumbnail ? [1280,720] : image.startsWith('/og-blog-') ? [836,228] : [1200,630];
 const home = path === '/';
-const series = path === '/series/demystifying-ai';
+const archives = [
+  {name: 'Demystifying AI in 5 Minutes', path: '/series/demystifying-ai'},
+  {name: seriesTitle, path: seriesPath},
+];
+const series = archives.some(item => item.path === path);
+const parent = archives.find(item => path.startsWith(item.path + '/'));
 // The alternate EP35 draft isn't part of the published series.
-const noindex = ['/404', '/education-demo', '/effects-demo', '/series/demystifying-ai/jev-mem'].includes(path);
-const isArticle = path.startsWith('/blog/') || path.startsWith('/series/demystifying-ai/') || !!paper;
+const noindex = Astro.props.preview || ['/404', '/education-demo', '/effects-demo', '/series/demystifying-ai/jev-mem'].includes(path);
+const isArticle = path.startsWith('/blog/') || !!parent || !!paper;
 const headline = title.replace(/ \| Demystifying AI in 5 Minutes$/, '');
 const fullTitle = home ? 'Mohammed Imran Khan | Senior ML Engineer at IBM & AI Researcher'
   : headline.length > 65 ? headline : headline + ' | Imran Khan';
@@ -62,7 +69,7 @@ const breadcrumbs = {
   '@type': 'BreadcrumbList',
   itemListElement: [
     { name: 'Home', item: siteUrl },
-    ...(path.startsWith('/series/demystifying-ai/') ? [{ name: 'Demystifying AI in 5 Minutes', item: siteUrl + 'series/demystifying-ai' }] : []),
+    ...(parent ? [{ name: parent.name, item: new URL(parent.path, Astro.site).href }] : []),
     { name: headline, item: canonicalURL }
   ].map((entry,index) => ({ '@type': 'ListItem', position: index + 1, ...entry }))
 };

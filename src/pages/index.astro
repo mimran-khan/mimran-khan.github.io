@@ -1,6 +1,8 @@
 ---
 import { contactEmail, contactHref } from '../data/contact';
 import BaseLayout from '../layouts/BaseLayout.astro';
+import StoryList from '../components/engineering/StoryList.astro';
+import { engineeringStories } from '../lib/engineering';
 import EpisodeMosaic from '../components/EpisodeMosaic.astro';
 import SeriesClosing from '../components/SeriesClosing.astro';
 import Hero from '../components/Hero.astro';
@@ -85,6 +87,8 @@ const education = [
   },
 ];
 
+const engineering = await engineeringStories();
+const featured = engineering.filter(s => s.data.status === 'published').at(-1) ?? engineering[0];
 
 ---
 
@@ -97,6 +101,7 @@ const education = [
   <!-- Interactive series and completed archive -->
   <section id="series" aria-label="Series" class="border-t border-border">
     <div class="container-main series-layout">
+      {featured && <StoryList stories={[featured]} featured />}
       <div class="archive-row">
         <SeriesClosing />
         <EpisodeMosaic />

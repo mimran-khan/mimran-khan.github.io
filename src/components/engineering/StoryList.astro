@@ -1,0 +1,100 @@
+---
+import NextEpisodeTeaser from '../NextEpisodeTeaser.astro';
+import type {CollectionEntry} from 'astro:content';
+import { seriesPath, seriesTitle, numberLabel, dateLabel, upcoming } from '../../lib/engineering';
+
+interface Props { stories: CollectionEntry<'engineering'>[]; featured?: boolean }
+const { stories, featured=false } = Astro.props;
+---
+<section class:list={['story-list',{featured}]} id="stories" aria-labelledby={featured ? 'active-label story-heading' : 'story-heading'}>
+  {featured ? (
+    <>
+      <div class="list-head">
+        <span class="active" id="active-label">Active series</span>
+        <div class="rule"></div>
+        <a href={seriesPath}>Explore the series →</a>
+      </div>
+      <h2 id="story-heading">{seriesTitle}</h2>
+    </>
+  ) : (
+    <div class="list-head">
+      <h2 id="story-heading">The stories</h2>
+      <div class="rule"></div>
+      <span>{numberLabel(stories.length)} {stories.length === 1 ? 'story' : 'stories'}</span>
+    </div>
+  )}
+  <div class:list={["covers", {single:stories.length===1}]}>
+    {stories.map(({slug,data})=>(
+      <a class="story" data-plate={data.demo} href={seriesPath+'/'+slug}>
+        <div class="cover">
+          <img src={'/engineering-art/' + data.demo + '.webp'} alt="" loading={featured?'lazy':'eager'} width="1220" height="658"/>
+          <span class="index">No. {numberLabel(data.number)}</span>
+        </div>
+        <div class="story-copy">
+          <div class="details">{data.area}<i></i><time datetime={data.date}>{dateLabel(data.date)}</time></div>
+          <h3>{data.title}</h3>
+          <p>{data.summary}</p>
+          <div class="read">Read and experiment <span aria-hidden="true">→</span></div>
+        </div>
+      </a>
+    ))}
+  </div>
+  {!featured && upcoming && upcoming.number === stories.at(-1)!.data.number+1 && <NextEpisodeTeaser current={upcoming.number-1} upcoming={upcoming}/>}
+</section>
+<style>
+  .story-list {--muted:#b3bfcb;--line:#303b47;--accent:#b3ff9b}
+  .list-head,.read,.details {display:flex;align-items:center;gap:.8rem}
+  .list-head {margin-bottom:1.4rem;gap:1.3rem}
+  .list-head h2 {font-size:clamp(1.4rem,3vw,1.85rem);font-weight:620;letter-spacing:-.034em}
+  .rule {flex:1;height:1px;background:var(--line)}
+  .list-head a {color:var(--accent);font-size:.9rem}
+  .list-head span,.details,.index {font:500 .73rem 'Geist Mono',monospace;letter-spacing:.075em;text-transform:uppercase}
+  .list-head span {color:var(--muted)}
+  .covers {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(1.2rem,3vw,2.1rem)}
+  .single.covers {grid-template-columns:1fr}
+  .story {display:flex;flex-direction:column;color:inherit;overflow:hidden;border-radius:1rem;background:#121a23;border:1px solid var(--line);transition:border-color .25s}
+  [data-plate=ngrams] {--ink:#cebfff}
+  [data-plate=tools] {--ink:#ffca81}
+  .story:is(:hover,:focus-visible) {border-color:var(--ink)}
+  .cover {background:#0d1117;position:relative;overflow:hidden;aspect-ratio:1220/658;border-bottom:1px solid var(--line)}
+  .cover img {position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .5s}
+  .story:hover img {transform:scale(1.035)}
+  .index {position:absolute;top:1.15rem;left:1.15rem;color:var(--ink);background:#0d1117ee;padding:.38rem .6rem;border:1px solid #ffffff29;border-radius:5px}
+  .story-copy {display:flex;flex-direction:column;align-items:flex-start;flex:1;padding:clamp(1.2rem,2.4vw,1.85rem)}
+  .details {color:var(--ink);flex-wrap:wrap;gap:.65rem}
+  .details i {width:3px;height:3px;border-radius:50%;background:var(--muted)}
+  time {color:var(--muted);letter-spacing:.015em}
+  h3 {font-size:clamp(1.48rem,2.4vw,1.95rem);font-weight:630;letter-spacing:-.038em;line-height:1.17;margin:.82rem 0 .65rem;text-wrap:balance}
+  .story-copy p {color:var(--muted);font-size:1.015rem;line-height:1.6;max-width:58ch;margin-bottom:1.3rem}
+  .read {color:var(--ink);font-size:.94rem;font-weight:550;margin-top:auto}
+  .read span {transition:transform .25s;font-size:1.2rem}
+  .story:hover .read span {transform:translateX(.35rem)}
+  @media(min-width:761px){.single .story {display:grid;grid-template-columns:39% 1fr;align-items:center}.single .cover{aspect-ratio:auto;height:100%;border:0}.single .cover img{object-fit:contain}}
+  @media(max-width:760px){.covers {grid-template-columns:1fr}.list-head{gap:.5rem;flex-wrap:wrap}.featured .rule{display:none}.featured .list-head{justify-content:space-between}.index{font-size:.65rem;top:.7rem;left:.7rem}}
+  .featured .list-head {min-height:1.4rem;gap:.85rem;margin-bottom:.65rem}
+  .featured .active {display:flex;align-items:center;gap:.62rem;color:#70e49a;font-size:.75rem;letter-spacing:.1em;font-weight:600}
+  .active::before {content:"";width:.5rem;height:.5rem;border-radius:50%;background:#56da84;box-shadow:0 0 0 4px #56da8420;margin-left:4px}
+  .featured .list-head a {font-size:.85rem;color:#82e6a5}
+  .featured h2 {font-size:clamp(1.32rem,2.2vw,1.65rem);line-height:1.2;letter-spacing:-.035em;font-weight:630;margin-bottom:1rem}
+  .featured .story-copy {padding:1rem 1.25rem}
+  .featured h3 {font-size:clamp(1.14rem,2vw,1.42rem);margin:.5rem 0;line-height:1.24;text-wrap:pretty}
+  .featured .story-copy p {font-size:.94rem;line-height:1.45;margin-bottom:.65rem;max-width:72ch}
+  .featured .read {font-size:.88rem}
+  .featured .index {top:.6rem;left:.6rem;font-size:.65rem}
+  @media(min-width:761px){
+    .featured .story {grid-template-columns:29% 1fr}
+    .featured .cover img {object-fit:cover}
+  }
+  @media(max-width:760px){
+    .featured h3 {text-wrap:balance}
+    .featured .cover {aspect-ratio:auto;height:clamp(6rem,26vw,8rem)}
+    .featured .cover img {object-fit:contain}
+    .featured .story-copy {padding:.9rem 1rem}
+    .featured .details {font-size:.67rem;gap:.5rem}
+  }
+  @media(max-width:380px){
+    .featured .list-head {gap:.4rem}
+    .featured .list-head a {font-size:.79rem}
+    .featured .active {font-size:.68rem}
+  }
+</style>

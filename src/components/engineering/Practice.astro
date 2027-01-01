@@ -1,0 +1,92 @@
+---
+interface Props {
+  cases: {situation:string; question:string; choices:string[][]; correct:number}[];
+  recap:string;
+}
+const {cases,recap}=Astro.props;
+---
+<div class="lab decision practice" data-demo="practice">
+  <div class="trial">
+    <div class="heading"><span class="tag">Question 1 of 3</span><div class="marks" aria-hidden="true">{cases.map(()=><i></i>)}</div></div>
+    {cases.map(({situation,question,choices,correct},i)=>
+      <div class="case" data-answer={correct} hidden={i!==0}>
+        <p class="situation">{situation}</p>
+        <h3 tabindex="-1">{question}</h3>
+        <div class="actions interactive">
+          {choices.map(([choice,hint])=><button type="button" data-hint={hint}>{choice}</button>)}
+        </div>
+      </div>
+    )}
+    <div class="finish" hidden>
+      <h3 tabindex="-1">You worked through all three cases.</h3>
+      <p>{recap}</p>
+    </div>
+    <noscript>{cases.map(({question,choices,correct},i)=><details><summary>{i===0?'Show the explanation':question}</summary>{i>0 && <p>{cases[i].situation}</p>}<strong>{choices[correct][0]}</strong> · {choices[correct][1]}</details>)}</noscript>
+  </div>
+  <div class="feedback" hidden>
+    <p class="result" aria-live="polite"></p>
+    <div class="proceed"><a href="#explore">Revisit the example ↑</a><button type="button" hidden>Next question →</button></div>
+  </div>
+</div>
+<script>
+  document.querySelectorAll<HTMLElement>('.practice').forEach(lab=>{
+    const cases=Array.from(lab.querySelectorAll<HTMLElement>('.case'));
+    const marks=lab.querySelectorAll('i');
+    const label=lab.querySelector('.tag')!;
+    const feedback=lab.querySelector<HTMLElement>('.feedback')!;
+    const message=lab.querySelector('.result')!;
+    const go=feedback.querySelector('button')!;
+    const link=feedback.querySelector('a')!;
+    const finish=lab.querySelector<HTMLElement>('.finish')!;
+    let index=0;
+    function show(){
+      const done=index===cases.length;
+      finish.hidden=!done;
+      feedback.hidden=!done;
+      message.textContent='';
+      go.hidden=!done;
+      go.textContent=done?'Start again ↻':index===cases.length-1?'See recap →':'Next question →';
+      label.textContent=done?'3 of 3 solved':'Question '+(index+1)+' of 3';
+      cases.forEach((c,i)=>{
+        c.hidden=i!==index;
+        marks[i].classList.toggle('solved',i<index);
+        c.querySelectorAll('button').forEach(b=>b.removeAttribute('aria-pressed'));
+      });
+      link.href=index===2?'#experiment':'#explore';
+      (done?finish:cases[index]).querySelector('h3')!.focus();
+    }
+    cases.forEach((card,i)=>{
+      const buttons=card.querySelectorAll('button');
+      buttons.forEach((button,j)=>button.onclick=()=>{
+        const correct=Number(card.dataset.answer)===j;
+        feedback.hidden=false;
+        go.hidden=!correct;
+        go.textContent=i===cases.length-1?'See recap →':'Next question →';
+        lab.dataset.state=i+'-'+j;
+        lab.dataset.correct=String(correct);
+        marks[i].classList.toggle('solved',correct);
+        buttons.forEach(b=>b.setAttribute('aria-pressed',String(b===button)));
+        message.textContent=(correct?'Correct. ':'Try again. ')+button.dataset.hint;
+        if(correct && i===cases.length-1) lab.dispatchEvent(new Event('practice-complete'));
+      });
+    });
+    go.onclick=()=>{index=(index+1)%(cases.length+1);show()};
+    lab.dataset.ready='true';
+  });
+</script>
+<style>
+  .heading,.marks,.proceed{display:flex;align-items:center;gap:.5rem;justify-content:space-between}
+  .marks i{height:6px;width:25px;border-radius:4px;background:#435165;transition:background .25s}
+  .marks .solved{background:#78e1c8}
+  .situation{padding:.9rem 1rem;background:#0c141f;border-radius:.6rem;color:var(--ink);margin-top:1rem;font-size:1rem;line-height:1.65;white-space:pre-wrap}
+  h3{font-size:1.15rem;line-height:1.4;font-weight:570;margin:1rem 0;scroll-margin-top:8rem}
+  .practice.decision .case .actions{display:grid;gap:.6rem}
+  .case:not([hidden]),.finish:not([hidden]){animation:enter .32s ease-out}
+  @keyframes enter{from{opacity:0;transform:translateY(8px)}}
+  .proceed {padding:.7rem 1.1rem;flex-wrap:wrap}
+  .proceed a{color:#c2cfdf;text-decoration:underline;font-size:.87rem}
+  .practice .proceed button{background:var(--ink);color:#101620;min-height:44px}
+  .practice[data-correct=true] .result {background:#15342f;color:#91f0d7}
+  .practice .result:empty{display:none}
+  .finish p{color:#cedbe8;line-height:1.65}
+</style>

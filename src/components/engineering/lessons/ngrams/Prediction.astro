@@ -1,0 +1,44 @@
+---
+const options=['We','ship','red'];
+---
+<div class="decision lab" data-demo="prediction" data-kind="ngrams">
+  <div class="trial">
+    <div class="tag">Four tokens · focus on the last one</div>
+    <div class="sentence"><span>We</span><span>ship</span><span>red</span><b>boxes</b></div>
+    <p>The model looks up the last two and last three tokens. Which word could you replace without changing either lookup? Each try starts with the original sentence.</p>
+    <div class="actions interactive">
+      {options.map(word=><button type="button">{word}</button>)}
+    </div>
+    <div class="comparison" hidden>
+      <div><span>Last two</span><b></b></div><div><span>Last three</span><b></b></div>
+    </div>
+  </div>
+  <p class="result" role="status">Pick a word and see what stays the same.</p>
+  <noscript>Replacing “We” leaves “red boxes” and “ship red boxes” intact.</noscript>
+</div>
+<script>
+  document.querySelectorAll<HTMLElement>('[data-demo=prediction][data-kind=ngrams]').forEach(lab=>{
+    const buttons=lab.querySelectorAll('button');
+    buttons.forEach((button,i)=>button.addEventListener('click',()=>{
+      buttons.forEach(b=>b.setAttribute('aria-pressed',String(b===button)));
+      const result=lab.querySelector('.result')!;
+      const comparison=lab.querySelector<HTMLElement>('.comparison')!;
+      comparison.hidden=false;
+      const values=comparison.querySelectorAll('b');
+      const words=['We','ship','red','boxes'];
+      words[i]=['They','pack','blue'][i];
+      lab.querySelectorAll('.sentence span').forEach((s,j)=>{
+        s.textContent=words[j];
+        s.classList.toggle('edited',i===j);
+      });
+      values.forEach((value,j)=>{
+        const changed=i>=2-j;
+        value.textContent=words.slice(-2-j).join(' ')+(changed?' · changed':' · same');
+        value.classList.toggle('changed',changed);
+      });
+      result.textContent=['Exactly. Both endings stay the same. Earlier words can still matter elsewhere in the model.','The last three tokens are now “pack red boxes”. The shorter lookup stays the same.','Both endings changed. They now include “blue”.'][i];
+      lab.dataset.state=String(i);
+    }));
+    lab.dataset.ready='true';
+  });
+</script>

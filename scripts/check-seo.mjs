@@ -62,7 +62,9 @@ for (const file of readdirSync('dist', {recursive:true})) {
   });
   const hasType = type => graph.some(item => item['@type'] === type);
   test(url === origin + '/' ? hasType('ProfilePage') : hasType('BreadcrumbList'), 'Missing profile or breadcrumbs');
-  if (url.startsWith(origin+'/blog/') || url.startsWith(origin+'/series/demystifying-ai/')) {
+  const route = new URL(url).pathname;
+  if (/^\/series\/[^/]+$/.test(route)) test(hasType('CollectionPage') && !hasType('BlogPosting'), 'Expected a series archive');
+  if (url.startsWith(origin+'/blog/') || /^\/series\/[^/]+\/.+/.test(route)) {
     test(hasType('BlogPosting') && meta('article:published_time'), 'Missing dated article');
   }
   if (url.startsWith(origin+'/research/')) {

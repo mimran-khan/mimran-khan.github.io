@@ -1,0 +1,203 @@
+---
+import type {CollectionEntry} from 'astro:content';
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import ShareButtons from '../../../components/ShareButtons.astro';
+import Walkthrough from '../../../components/engineering/Walkthrough.astro';
+import Practice from '../../../components/engineering/Practice.astro';
+import StoryList from '../../../components/engineering/StoryList.astro';
+import { engineeringStories, seriesPath, seriesTitle, numberLabel, dateLabel } from '../../../lib/engineering';
+import profile from '../../../assets/images/profile.png';
+import '../../../styles/engineering.css';
+
+export async function getStaticPaths() {
+  const stories = await engineeringStories();
+  if (!stories.length) return [];
+  return [
+    { params: {slug: undefined}, props: {stories} },
+    ...stories.map(story => ({params: {slug: story.slug}, props: {stories,story}})),
+  ];
+}
+import type { AstroComponentFactory } from 'astro/runtime/server/index.js';
+interface Lesson {
+  Diagram: AstroComponentFactory; Experiment: AstroComponentFactory; Prediction: AstroComponentFactory;
+  label:string; captions:string[]; cases:{situation:string;question:string;choices:string[][];correct:number}[];
+  predictionTitle:string; exploreTitle:string; experimentTitle:string; intro:string;
+  predictionNote:string; labNote:string; recap:string;
+}
+type Story = CollectionEntry<'engineering'>;
+interface Props { stories: Story[]; story?: Story }
+const {stories,story} = Astro.props;
+const data = story?.data;
+// Public candidates contain only the modules for lessons already released.
+const lessons = import.meta.glob('../../../components/engineering/lessons/*/lesson.ts', { eager:true, import:'default' });
+const lesson = data ? lessons['../../../components/engineering/lessons/'+data.demo+'/lesson.ts'] as Lesson : undefined;
+if (data && !lesson) throw new Error('Missing interactive lesson for '+data.demo);
+const next = story && stories.find(item=>item.data.number > story.data.number);
+const previous = story && stories.filter(item=>item.data.number < story.data.number).at(-1);
+const rendered = await story?.render();
+const Content = rendered?.Content;
+const preview = import.meta.env.DEV;
+const description = 'Explore AI, machine learning, generative AI and agentic AI through interactive experiments you can run in your browser.';
+const chapters = data && rendered && lesson ? [
+  {slug:'try-it',text:lesson.predictionTitle},
+  {slug:'explore',text:lesson.exploreTitle},
+  ...rendered.headings.filter(h=>h.depth===2),
+  {slug:'experiment',text:lesson.experimentTitle},
+  {slug:'practice',text:'Try a new case'},
+  {slug:'notes',text:'Sources and limits'},
+] : [];
+---
+<BaseLayout title={data?.title ?? seriesTitle} description={data?.summary ?? description}
+  image={'/engineering-art/' + (data?.demo ?? 'issue') + '-share.jpg'} preview={preview} publishedDate={data && !preview ? data.date : undefined}
+  articleSection={data ? seriesTitle : undefined} articleTags={data ? [data.area, data.topic, seriesTitle] : undefined}>
+  <div class="engineering" data-edition={data?.demo ?? 'issue'}>
+    <div class="issue-width">
+      {story && data && Content && lesson ? (
+        <article>
+          <div class="edition-line">
+            <a href={seriesPath}>← {seriesTitle}</a>
+            <span>{preview && 'Draft · '}Story {numberLabel(data.number)}</span>
+          </div>
+          <header class="story-mast">
+            <div class="mast-copy">
+              <div class="kicker"><span class="dash"></span>{data.area} · {data.topic}</div>
+              <h1>{data.title}</h1>
+              <p class="standfirst">{data.intro}</p>
+              <div class="byline">
+                <img src={profile.src} width="36" height="36" alt=""/>
+                <div><a href="/#contact">Mohammed Imran Khan</a>
+                  <span>{dateLabel(data.date)} · Interactive lesson · No prerequisites</span>
+                </div>
+              </div>
+            </div>
+            <Walkthrough captions={lesson.captions} label={lesson.label}><lesson.Diagram/></Walkthrough>
+          </header>
+          <div class="chapters">
+            <aside>
+              <button class="chapter-toggle" type="button" aria-label="In this story" aria-controls="chapters" hidden>
+                <svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M1 4h2m3 0h13M1 10h2m3 0h13M1 16h2m3 0h13"/></svg>
+                In this story
+              </button>
+              <nav id="chapters" aria-label="On this page">
+                <div class="kicker">In this story</div>
+                {chapters.map(({slug,text},i)=><a href={'#'+slug}><span>{numberLabel(i+1)}</span>{text}</a>)}
+                {!preview && <ShareButtons title={data.title} url={seriesPath+'/'+story.slug}/>}
+              </nav>
+            </aside>
+            <div class="story-body">
+              <section id="try-it" class="interactive-part">
+                <div class="kicker">Make a prediction</div>
+                <h2>{lesson.predictionTitle}</h2>
+                <p>{lesson.intro}</p>
+                <lesson.Prediction/>
+                <small class="caption">{lesson.predictionNote}</small>
+              </section>
+              <section id="explore" class="interactive-part">
+                <div class="kicker">Experiment 01</div>
+                <h2>{data.challenge}</h2>
+                <p>{data.instructions}</p>
+                <lesson.Experiment/>
+                <small class="caption">{lesson.labNote}</small>
+              </section>
+              <div class="reading"><Content/></div>
+              <section id="experiment" class="interactive-part">
+                <div class="kicker">Experiment 02</div>
+                <h2>{data.secondTitle}</h2>
+                <p>{data.secondIntro}</p>
+                <lesson.Experiment second/>
+              </section>
+              <section id="practice" class="interactive-part">
+                <div class="kicker">Check your understanding</div>
+                <h2>Try a new case</h2>
+                <p>Three short questions. If you get stuck, try the experiment again and come back.</p>
+                <Practice cases={lesson.cases} recap={lesson.recap}/>
+              </section>
+              <section class="closing-note">
+                <div class="kicker">What I’d take away</div>
+                <p>{data.takeaway}</p>
+              </section>
+              <section id="notes">
+                <h2>Sources and limits</h2>
+                {data.sources.map((source,i)=><div class="source-note">
+                  <span>[{numberLabel(i+1)}]</span>
+                  <div><a href={source.url} target="_blank" rel="noopener noreferrer">{source.title} ↗</a>
+                  <p>{source.note}</p></div>
+                </div>)}
+              </section>
+            </div>
+          </div>
+          <nav class="page-turn" aria-label="Continue reading">
+            <a href={previous ? seriesPath+'/'+previous.slug : seriesPath}>
+              <span class="kicker">← {previous?'Previous story':'All stories'}</span>
+              <strong>{previous?.data.title ?? seriesTitle}</strong>
+            </a>
+            <a href={next ? seriesPath+'/'+next.slug : '/series/demystifying-ai'}>
+              <span class="kicker">{next?'Next story':'From the archive'} →</span>
+              <strong>{next?.data.title ?? 'Demystifying AI in 5 Minutes'}</strong>
+            </a>
+          </nav>
+        </article>
+      ) : (
+        <>
+          <div class="edition-line">
+            <a href="/#series">← All series</a>
+            <span>{preview && 'Preview · '}January / February 2027</span>
+          </div>
+          <section class="issue-mast">
+            <div class="mast-copy">
+              <div class="kicker"><span class="dash"></span>Interactive AI series</div>
+              <h1>The Engineering<br/><em>Behind It</em></h1>
+              <p class="standfirst">Change one input, watch what happens and try to explain why. Each story lets you experiment with an idea from a recent AI release.</p>
+              <div class="mast-actions">
+                <a class="action" href={seriesPath+'/'+stories[0].slug}>Start with story 01 <span aria-hidden="true">→</span></a>
+                <a class="author" href="/#contact"><img src={profile.src} width="30" height="30" alt=""/>Mohammed Imran Khan</a>
+              </div>
+            </div>
+            <img src="/engineering-art/issue.webp" alt="A neural network suspended above the layers of a processor." class="issue-plate" width="1400" height="894" fetchpriority="high"/>
+          </section>
+          <StoryList stories={stories}/>
+          <section class="editor-note">
+            <div class="kicker">A note from Imran</div>
+            <div><h2>Why I’m building these</h2>
+              <p>When a chatbot gives me the exact answer I expected, my first question is usually, “Would it still get this right if I changed one thing?”</p>
+              <p>After 72 essays on AI, I wanted to give you a way to try that for yourself. Each story explores one idea in AI, machine learning, generative AI or agentic AI. The examples run in your browser so you can repeat them, inspect the inputs and challenge the result.</p>
+            </div>
+          </section>
+          <a class="archive-link" href="/series/demystifying-ai">
+            <span class="kicker">Archive / 72 episodes</span>
+            <strong>Demystifying AI in 5 Minutes</strong><span aria-hidden="true">↗</span>
+          </a>
+        </>
+      )}
+    </div>
+  </div>
+</BaseLayout>
+<script>
+  const toc = document.querySelectorAll<HTMLAnchorElement>('.chapters aside nav > a');
+  if (toc.length) {
+    const menu = document.querySelector<HTMLButtonElement>('.chapter-toggle')!;
+    menu.setAttribute('aria-expanded','false');
+    menu.hidden = false;
+    menu.addEventListener('click', () => {
+      menu.setAttribute('aria-expanded', String(menu.getAttribute('aria-expanded') !== 'true'));
+    });
+    toc.forEach(link => link.addEventListener('click', () => menu.setAttribute('aria-expanded','false')));
+    const sections = Array.from(toc, link => document.getElementById(link.hash.slice(1)));
+    let current = -1;
+    const follow = () => {
+      let active = 0;
+      sections.forEach((section,i) => {
+        if (section && section.getBoundingClientRect().top <= 130) active = i;
+      });
+      if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2) active = toc.length-1;
+      if (active !== current) {
+        toc[current]?.removeAttribute('aria-current');
+        toc[active].setAttribute('aria-current', 'location');
+        current=active;
+      }
+    };
+    follow();
+    document.addEventListener('scroll', follow, {passive:true});
+    window.addEventListener('resize', follow);
+  }
+</script>

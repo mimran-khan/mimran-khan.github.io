@@ -36,7 +36,34 @@ const achievements = defineCollection({
   }),
 });
 
+const engineering = defineCollection({
+  type: 'content',
+  schema: z.object({
+    number: z.number().int().positive(),
+    title: z.string(),
+    topic: z.string(),
+    intro: z.string(),
+    summary: z.string(),
+    challenge: z.string(),
+    instructions: z.string(),
+    secondTitle: z.string(),
+    secondIntro: z.string(),
+    takeaway: z.string(),
+    demo: z.enum(['ngrams', 'tools']),
+    area: z.enum(['AI', 'Machine learning', 'Generative AI', 'Agentic AI']),
+    teaser: z.string().trim().min(1).max(170).optional(),
+    status: z.enum(['draft', 'announced', 'scheduled', 'published']).default('draft'),
+    date: z.string().datetime({ offset: true }),
+    sources: z.array(z.object({
+      title: z.string(),
+      url: z.string().url().startsWith('https://'),
+      note: z.string(),
+    })).min(1),
+  }),
+});
+
 export const collections = {
+  engineering,
   experience,
   projects,
   achievements,

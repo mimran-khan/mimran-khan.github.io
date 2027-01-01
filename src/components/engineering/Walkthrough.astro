@@ -1,0 +1,120 @@
+---
+interface Props { captions:string[]; label:string }
+const {captions,label}=Astro.props;
+---
+<figure class="lesson-film" data-frame="0" aria-label={label}>
+  <div class="film-label"><span>How it works</span><span class="frame-count">01 / 04</span></div>
+  <svg class="stage" viewBox="0 0 420 220" aria-hidden="true">
+    <defs>
+      <pattern id="pin-grid" width="15" height="15" patternUnits="userSpaceOnUse">
+        <circle cx="7" cy="7" r=".85" fill="#3f5267" opacity=".62"/>
+      </pattern>
+      <linearGradient id="beam"><stop stop-color="currentColor" stop-opacity="0"/><stop offset="1" stop-color="currentColor" stop-opacity=".4"/></linearGradient>
+    </defs>
+    <rect width="420" height="220" fill="url(#pin-grid)"/>
+    <slot/>
+  </svg>
+  <figcaption>{captions.map((line,i)=><span hidden={i!==0}>{line}</span>)}</figcaption>
+  <div class="transport" hidden>
+    <button type="button" class="toggle">Play</button>
+    <div class="segments">
+      {captions.map((_,i)=><button type="button" aria-label={'Step '+(i+1)} aria-pressed={i===0}><i></i></button>)}
+    </div>
+    <button type="button" class="next">Next →</button>
+  </div>
+  <noscript><ol>{captions.slice(1).map(line=><li>{line}</li>)}</ol></noscript>
+</figure>
+<script>
+  document.querySelectorAll<HTMLElement>('.lesson-film').forEach(film=>{
+    const toggle=film.querySelector<HTMLButtonElement>('.toggle')!;
+    const next=film.querySelector<HTMLButtonElement>('.next')!;
+    const segments=film.querySelectorAll<HTMLButtonElement>('.segments button');
+    const captions=film.querySelectorAll<HTMLElement>('figcaption span');
+    const motion=matchMedia('(prefers-reduced-motion: reduce)');
+    let current=0, playing=!motion.matches, visible=false, timer=0;
+    const end=segments.length-1;
+    function schedule(){
+      clearTimeout(timer);
+      toggle.textContent=playing?'Pause':current===end?'Replay':'Play';
+      if(playing && visible && !document.hidden){
+        timer=window.setTimeout(()=>show(current+1,true),4800);
+      }
+    }
+    function show(index:number,auto=false){
+      current=index;
+      playing=auto && index<end;
+      film.dataset.frame=String(current);
+      segments.forEach((b,i)=>{
+        b.setAttribute('aria-pressed',String(i===current));
+        b.classList.toggle('seen',i<current);
+        captions[i].hidden=i!==current;
+      });
+      film.querySelector('.frame-count')!.textContent='0'+(current+1)+' / 04';
+      next.textContent=current===end?'Start ↺':'Next →';
+      schedule();
+    }
+    toggle.onclick=()=>{
+      if(current===end) show(0,true);
+      else {playing=!playing;schedule()}
+    };
+    next.onclick=()=>show((current+1)%segments.length);
+    segments.forEach((b,i)=>b.onclick=()=>show(i));
+    motion.addEventListener('change',()=>{if(motion.matches){playing=false;schedule()}});
+    document.addEventListener('visibilitychange',schedule);
+    new IntersectionObserver(([entry])=>{
+      const enough=entry.intersectionRatio>=.75;
+      if(enough!==visible){visible=enough;schedule()}
+    },{threshold:.75}).observe(film);
+    film.querySelector<HTMLElement>('.transport')!.hidden=false;
+    show(0,playing);
+  });
+</script>
+<style>
+  .lesson-film{color:var(--ink);background:radial-gradient(ellipse at 50% 29%,var(--tone),#101923 70%);border:1px solid #344355;border-radius:1.15rem;overflow:hidden;min-width:0;box-shadow:0 12px 60px #02060b3d}
+  .film-label,.transport:not([hidden]),.segments{display:flex;align-items:center;justify-content:space-between;gap:.7rem}
+  .film-label{font:500 .72rem var(--mono);letter-spacing:.1em;text-transform:uppercase;padding:1rem 1.2rem .45rem}
+  .frame-count{color:#b9cadc}
+  .stage{width:100%;max-width:30rem;margin:auto;display:block}
+  .lesson-film :global(text){fill:#e6edf8;text-anchor:middle;font:560 15px 'Geist',sans-serif}
+  .lesson-film :global(.big){font-size:19px;font-weight:620}
+  .lesson-film :global(.piece rect),.lesson-film :global(.tool-icon rect){fill:#172539;stroke:#576b85}
+  .lesson-film :global(.piece-3 rect){stroke:var(--ink);fill:var(--tone)}
+  .lesson-film :global(.piece-3 text){fill:var(--ink)}
+  .lesson-film :global(.branch path){fill:none;stroke:currentColor;stroke-width:2.2;stroke-dasharray:560;transition:stroke-dashoffset .8s ease}
+  .lesson-film :global(.branch circle){fill:currentColor}
+  .lesson-film :global(.pair),.lesson-film :global(.pair-path){color:#7eeee0}
+  .lesson-film :global(.triple),.lesson-film :global(.triple-path){color:var(--ink)}
+  .lesson-film :global(.table),.lesson-film :global(.branch),.lesson-film :global(.tool-icon),.lesson-film :global(.row-select),.lesson-film :global(.tool-icon rect),.lesson-film :global(.query-box){transition:opacity .4s,transform .55s,fill .5s,stroke .4s}
+  .lesson-film :global(.piece){animation:arrive .5s ease-out backwards;animation-delay:calc(var(--n)*90ms)}
+  .lesson-film :global(.pair .row-select){transform:translateY(19px)}
+  .lesson-film :global(.triple .row-select){transform:translateY(0)}
+  .lesson-film[data-frame="3"] :global(.triple .row-select){transform:translateY(38px)}
+  .lesson-film[data-frame="0"] :global(.table),.lesson-film[data-frame="1"] :global(.triple){opacity:.52}
+  .lesson-film[data-frame="0"] :global(:is(.row-select,.branch,.query-box)),.lesson-film[data-frame="1"] :global(:is(.triple .row-select,.triple-path)),.lesson-film :global(.revised),.lesson-film :global(.delivered),.lesson-film :global(.scan){opacity:0}
+  .lesson-film[data-frame="0"] :global(.branch path),.lesson-film[data-frame="1"] :global(.triple-path path){stroke-dashoffset:560}
+  .lesson-film[data-frame="3"] :global(.piece-1 rect),.lesson-film[data-frame="2"] :global(.piece-1 rect){fill:#504177;stroke:var(--ink)}
+  .lesson-film[data-frame]:not([data-frame="0"]) :global(.piece-2 rect){fill:#1b484a;stroke:#7eeee0}
+  .lesson-film[data-frame="3"] :global(.original),.lesson-film[data-frame="2"] :global(.query-box .original),.lesson-film[data-frame="3"] :global(.query-box){opacity:0}
+  .lesson-film[data-frame="2"] :global(.query-box .revised),.lesson-film[data-frame="3"] :global(.revised),.lesson-film[data-frame="3"] :global(.delivered){opacity:1;animation:arrive .4s ease-out}
+  .lesson-film[data-frame="1"] :global(.scan),.lesson-film[data-frame="2"] :global(.scan){animation:sweep 1s ease-in-out}
+  .lesson-film[data-frame="2"] :global(.scan){animation-name:find}
+  .lesson-film[data-frame="2"] :global(.target rect),.lesson-film[data-frame="3"] :global(.target rect){stroke:#7ae8c9;fill:#193d3a}
+  .lesson-film[data-frame="3"] :global(.tool-icon:not(.target)){opacity:.4}
+  .lesson-film[data-frame="3"] :global(.target){transform:translateY(-6px)}
+  figcaption{padding:.9rem 1.2rem .6rem;color:#e0e9f5;font-size:.96rem;line-height:1.5;min-height:6.1rem}
+  figcaption span:not([hidden]){display:block;animation:arrive .35s ease-out}
+  .transport{border-top:1px solid var(--line);padding:.25rem .85rem}
+  button{min-height:44px;min-width:3.4rem;font-weight:580;font-size:.89rem}
+  button:hover{color:white}
+  .segments{flex:1;gap:0}
+  .segments button{flex:1;min-width:0;padding:.15rem}
+  .segments i{display:block;height:5px;border-radius:4px;background:#465565}
+  .segments .seen i{background:var(--ink);opacity:.5}
+  .segments [aria-pressed=true] i{background:var(--ink)}
+  @keyframes arrive{from{opacity:0;transform:translateY(5px)}}
+  @keyframes sweep{0%{opacity:0;transform:translateX(-50px)}30%,75%{opacity:1}100%{opacity:0;transform:translateX(355px)}}
+  @keyframes find{0%{opacity:0;transform:translateX(-50px)}40%{opacity:1}100%{opacity:0;transform:translateX(155px)}}
+  @media(max-width:480px){figcaption{padding:.7rem .95rem;min-height:6rem;font-size:.91rem}.film-label{padding:.9rem 1rem .45rem}}
+  @media(max-width:370px){figcaption{min-height:7rem}}
+  @media(prefers-reduced-motion:reduce){.lesson-film *{animation:none!important;transition:none!important}}
+</style>

@@ -1,0 +1,188 @@
+---
+import {tokens,lookup} from './model.mjs';
+const {second:gate=false}=Astro.props;
+const initial=lookup([0,0,0,0]);
+const banks = [
+  [0,1].map(color=>lookup([0,0,color,0])[0]),
+  [0,1,2,3].map(index=>lookup([0,Math.floor(index/2),index%2,0])[1])
+];
+---
+<div class="lab ngram" data-demo={gate?'gate':'lookup'}>
+  <div class="trial">
+    <div class="head"><div class="tag">Swap a word</div><button class="interactive reset" type="button" aria-label="Reset sentence"><span>Reset</span></button></div>
+    <div class="words interactive">
+      {tokens.slice(0,3).map(([first])=><button type="button" aria-pressed="false">{first}</button>)}<strong>boxes</strong>
+      {!gate && <>
+        <div class="brace two">Last two</div>
+        <div class="brace three">Last three</div>
+      </>}
+    </div>
+    <noscript>We ship red boxes</noscript>
+    {gate? <>
+      <div class="signals">
+        {initial.map(entry=><div class="read"><b>{entry.pattern}</b><code>[{entry.vector.join(', ')}]</code></div>)}
+        <div class="read"><strong>Added together</strong><code class="sum">[0.50, 0.30]</code></div>
+      </div>
+      <label for="gate">How much gets through? <output for="gate">50%</output></label>
+      <input class="interactive" type="range" min="0" max="100" step="5" value="50" id="gate"/>
+      <div class="presets interactive">
+        {['Closed','Halfway','Fully open'].map((text,i)=><button type="button" data-value={i*50}>{text}</button>)}
+      </div>
+      <div class="chart">
+        <div class="legend"><span>Starting point</span><span>Result</span></div>
+        {[0,1].map((i)=><div class="axis" style={i===0?"--base:57%;--value:65.75%":"--base:46.5%;--value:51.75%"}>
+          <div>Number {i+1}</div>
+          <div class="track" aria-hidden="true"><i></i><em></em><b></b></div>
+          <code>{i===0?'0.45':'0.05'}</code>
+        </div>)}
+        <div class="math"><div>0.20 + 0.50 × 0.50 = 0.45</div><div>−0.10 + 0.50 × 0.30 = 0.05</div></div>
+      </div>
+    </> : <>
+      <div class="discovery interactive">
+        <span>Rows explored</span>
+        <div aria-hidden="true">{banks.flat().map(()=><i></i>)}</div>
+        <strong>2 of 6</strong>
+      </div>
+      <div class="banks">
+        {banks.map((bank,i)=><div class="bank">
+        <div class="tag">{i?'Three tokens':'Two tokens'}</div>
+        {bank.map(entry=><div class:list={['entry',{selected:entry.row===0}]}>
+          <strong>{entry.pattern}</strong>
+          <code>[{entry.vector.join(', ')}]</code>
+          <span class="sr-only">{entry.row===0?'Selected':''}</span>
+        </div>)}
+        </div>)}
+      </div>
+    </>}
+  </div>
+  <p class="result" role="status">{gate?'Half of each extra number gets added to the starting pair.':'Read across a highlighted row. The numbers on the right belong to the words on the left.'}</p>
+</div>
+<script>
+  import {lookup,blend,tokens} from './model.mjs';
+  document.querySelectorAll<HTMLElement>('.ngram').forEach(lab=>{
+    const buttons=lab.querySelectorAll<HTMLButtonElement>('.words button');
+    const slider=lab.querySelector('input');
+    const choices=[0,0,0,0];
+    const result=lab.querySelector('.result')!;
+    const visited=new Set<number>();
+    const markers=lab.querySelectorAll('.discovery i');
+    const presets=lab.querySelectorAll<HTMLButtonElement>('.presets button');
+    const format=(v:number[])=>'['+v.map(x=>x.toFixed(2)).join(', ')+']';
+    const position=(v:number)=>(50+v*35)+'%';
+    function render(change=-1){
+      const entries=lookup(choices);
+      buttons.forEach((button,i)=>{
+        button.textContent=tokens[i][choices[i]];
+        button.setAttribute('aria-pressed',String(Boolean(choices[i])));
+        button.title='Swap for '+tokens[i][1-choices[i]];
+      });
+      if(slider){
+        const g=slider.valueAsNumber/100;
+        const output=blend(choices,g);
+        const sum=entries[0].vector.map((v:number,i:number)=>v+entries[1].vector[i]);
+        lab.querySelectorAll('.signals .read').forEach((row,i)=>{
+          if(i<2){
+            row.querySelector('b')!.textContent=entries[i].pattern;
+            row.querySelector('code')!.textContent=format(entries[i].vector);
+          }
+        });
+        lab.querySelector('.sum')!.textContent=format(sum);
+        lab.querySelector('output')!.textContent=slider.value+'%';
+        slider.setAttribute('aria-valuetext',slider.value+' percent');
+        presets.forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.value===slider.value)));
+        const base=blend(choices,0);
+        lab.querySelectorAll<HTMLElement>('.axis').forEach((axis,i)=>{
+          axis.style.setProperty('--base',position(base[i]));
+          axis.style.setProperty('--value',position(output[i]));
+          axis.querySelector('code')!.textContent=output[i].toFixed(2);
+          const sign=sum[i]<0?' − ':' + ';
+          lab.querySelectorAll('.math div')[i].textContent=base[i].toFixed(2)+sign+g.toFixed(2)+' × '+Math.abs(sum[i]).toFixed(2)+' = '+output[i].toFixed(2);
+        });
+        result.textContent=g===0?'Both dots are back at the starting points. Swap “'+tokens[1][choices[1]]+'”. The rows change, but the closed gate keeps their numbers out.':
+          change===0?'The first word is outside both endings, so the output stays the same.':
+          slider.value+'% of each extra number gets added. The result is '+format(output)+'.';
+      }else{
+        const before=visited.size;
+        lab.querySelectorAll('.bank').forEach((bank,i)=>{
+          bank.querySelectorAll('.entry').forEach((row,j)=>{
+            const selected=entries[i].row===j;
+            const key=i*2+j;
+            if(selected)visited.add(key);
+            const seen=visited.has(key);
+            row.classList.toggle('selected',selected);
+            row.classList.toggle('seen',seen);
+            markers[key].classList.toggle('seen',seen);
+            row.querySelector('span')!.textContent=selected?'Selected':seen?'Explored':'Unexplored';
+          });
+        });
+        lab.querySelector('.discovery strong')!.textContent=visited.size+' of '+markers.length;
+        const word=change<0?'':tokens[change][choices[change]];
+        result.textContent=[
+          '“'+word+'” is outside both endings. Neither highlighted row moved.',
+          'Only the longer ending changes. The last two words are still “'+entries[0].pattern+'”.',
+          'Both rows move because “'+word+'” appears in both endings.'
+        ][change]??'Try swapping “ship”. A check mark stays beside every row you’ve visited.';
+        if(before<markers.length && visited.size===markers.length){
+          result.textContent+=' All six found! Two colours and two verbs made four longer endings. The first word never mattered for these rows.';
+        }
+      }
+      lab.dataset.state=choices.join('')+'-'+(slider?.value??'');
+    }
+    buttons.forEach((b,i)=>b.onclick=()=>{choices[i]=1-choices[i];render(i)});
+    if(slider){
+      slider.oninput=()=>render();
+      presets.forEach(b=>b.onclick=()=>{slider.value=b.dataset.value!;render()});
+    }
+    lab.querySelector('.reset')!.addEventListener('click',()=>{visited.clear();choices.fill(0);if(slider)slider.value='50';render()});
+    render();lab.dataset.ready='true';
+  });
+</script>
+<style>
+  .trial {padding:clamp(.9rem,3vw,1.6rem);padding-top:.75rem}
+  .head,.read,label,.presets,.legend {display:flex;align-items:center;gap:.45rem;flex-wrap:wrap;justify-content:space-between}
+  .words {display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.85rem .5rem;margin:.7rem 0 1.45rem;align-items:center;text-align:center}
+  .ngram .words button {border:1px solid #71669d;min-height:46px;padding:.55rem .1rem}
+  .words button:after {content:' ⇄';color:inherit}
+  .words strong {color:var(--ink)}
+  .brace{position:relative;border-top:2px solid currentColor;padding-top:.3rem;font:500 .82rem var(--mono)}
+  .brace:before,.brace:after{content:'';position:absolute;top:-7px;height:7px;border-left:2px solid currentColor}
+  .brace:before{left:0}.brace:after{right:0}
+  .two {grid-column:3/5;color:#7de0cf}
+  .three {grid-column:2/5;color:var(--ink)}
+  .bank:first-child {--ice:#7de0cf}
+  .discovery,.discovery div {display:flex;gap:.5rem;align-items:center}
+  .discovery {font-size:.85rem;color:#ccdbef;justify-content:space-between;margin:0 0 1rem}
+  .discovery div {flex:1;gap:.22rem;max-width:12rem}
+  .discovery i {height:5px;background:#37475b;border-radius:2px;flex:1;transition:background .25s}
+  .discovery i.seen {background:var(--ink)}
+  .discovery i.seen:nth-child(-n+2){background:#7de0cf}
+  .entry.seen strong:before{content:'✓ ';color:var(--ice)}
+  .banks {display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+  .bank .tag{margin-bottom:.6rem;color:var(--ice)}
+  .entry {display:flex;gap:.4rem;align-items:center;flex-wrap:wrap;justify-content:space-between;border:1px solid transparent;padding:.55rem .65rem;border-radius:.45rem;color:#a9b8cc;font-size:.91rem;transition:background .35s}
+  .entry strong{font-weight:500}
+  .entry.selected {background:color-mix(in srgb,var(--ice) 10%,#101723);border-color:var(--ice);color:var(--ice);animation:selectRow .53s ease-out}
+  @keyframes selectRow{from{transform:translateX(-6px);box-shadow:inset 5px 0 currentColor}}
+  .read {margin:.55rem 0}
+  .signals{padding:.45rem 1rem;background:#0e151f;border-radius:.7rem;margin-bottom:1.3rem}
+  .read:last-child{border-top:1px solid var(--line);padding-top:.65rem;color:var(--ink)}
+  code,output {font:.88rem var(--mono)}
+  label {font-weight:550}
+  input {width:100%}
+  .presets button {flex:1;border:1px solid #435369}
+  .chart {margin-top:1.3rem}
+  .legend {font-size:.8rem;justify-content:center;gap:1.3rem;margin:1rem 0;color:#c1ccdb}
+  .legend span:before{content:'';display:inline-block;border-left:3px solid white;height:12px;vertical-align:middle;margin-right:.45rem}
+  .legend span+span:before{width:12px;background:var(--ink);border-radius:50%;border:0}
+  .axis{display:grid;font-size:.85rem;gap:.85rem;grid-template-columns:auto 1fr 3.1rem;align-items:center;margin:1.3rem 0}
+  .axis code{text-align:right;color:var(--ink)}
+  .track{position:relative;background:#364659;height:6px;border-radius:5px}
+  .track>* {position:absolute;top:50%;transform:translate(-50%,-50%)}
+  .track i{left:var(--base);height:20px;border-left:3px solid white}
+  .track b{left:var(--value);border-radius:50%;background:var(--ink);width:14px;height:14px;box-shadow:0 0 11px #c8b9ff70;transition:left .2s}
+  .track em{left:min(var(--base),var(--value));width:calc(max(var(--base),var(--value)) - min(var(--base),var(--value)));background:var(--ink);height:4px;transform:translateY(-50%);transition:left .2s,width .2s}
+  .math{font:.88rem/1.9 var(--mono);color:#d9cee9;text-align:center}
+  @media(max-width:1100px){.banks{grid-template-columns:1fr}}
+  @media(max-width:530px){.words{column-gap:.3rem}.words button,.entry,.ngram .presets button{font-size:.84rem;padding:.55rem .22rem}.entry{padding-inline:.45rem}code{font-size:.78rem}.math{font-size:.77rem}.signals{font-size:.87rem;padding:.3rem .55rem}}
+  @media(max-width:360px){.words button:after{content:''}.entry{font-size:.79rem}.entry code{font-size:.72rem}}
+</style>

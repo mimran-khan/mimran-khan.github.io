@@ -1,5 +1,6 @@
 ---
-const seriesLink = '/series/demystifying-ai';
+import { engineeringStories } from '../lib/engineering';
+const seriesLink = (await engineeringStories()).length ? '/#series' : '/series/demystifying-ai';
 const navLinks = [
   { href: '/#research', label: 'Publications' },
   { href: '/#experience', label: 'Experience' },
